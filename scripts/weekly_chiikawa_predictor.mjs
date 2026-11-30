@@ -62,6 +62,71 @@ function saveCurrentSpotStatus(spotData) {
   }
 }
 
+const GROUND_SIGHTING_META = {
+  remote_stand: {
+    label: '沖止め駐機（待機・予備機）',
+    defaultNote: '羽田空港の沖止め（オープンスポット）にて駐機が目撃されています。重整備ドックではなく予備機待機・1日休止の可能性が高いため、翌日の実運航復帰が期待されます。'
+  },
+  hangar: {
+    label: '整備場・格納庫（ドック入り）',
+    defaultNote: '羽田空港の整備エリア・格納庫付近での目撃情報があります。定期整備（Aチェック等）による複数日運休となる可能性があります。'
+  }
+};
+
+// 地上目撃ステータス（沖止め / 整備場）の解決と永続化
+// CLI: --ground=remote_stand | --ground=hangar | --ground=clear [--ground-note="..."]
+function resolveGroundSighting(todayStr, todayFlights) {
+  const existing = loadCurrentSpotStatus() || {};
+  const gArg = process.argv.find(a => a.startsWith('--ground='));
+  const gIdx = process.argv.indexOf('--ground');
+  const cliStatusRaw = gArg
+    ? gArg.split('=')[1]?.trim()
+    : (gIdx !== -1 && process.argv[gIdx + 1] ? process.argv[gIdx + 1].trim() : null);
+
+  const noteArg = process.argv.find(a => a.startsWith('--ground-note='));
+  const noteIdx = process.argv.indexOf('--ground-note');
+  const cliNote = noteArg
+    ? noteArg.slice('--ground-note='.length).trim()
+    : (noteIdx !== -1 && process.argv[noteIdx + 1] ? process.argv[noteIdx + 1].trim() : null);
+
+  // CLI指定があれば保存更新
+  if (cliStatusRaw) {
+    const normalized = cliStatusRaw.toLowerCase();
+    if (normalized === 'clear' || normalized === 'none' || normalized === 'unknown') {
+      const nextSpot = { ...existing, groundSighting: null, updatedAt: new Date().toISOString() };
+      saveCurrentSpotStatus(nextSpot);
+      console.log('🧹 地上目撃ステータスをクリアしました');
+      return null;
+    }
+    const meta = GROUND_SIGHTING_META[normalized];
+    if (meta) {
+      const gs = {
+        status: normalized,
+        label: meta.label,
+        airport: 'HND',
+        dateStr: todayStr,
+        note: cliNote || meta.defaultNote,
+        updatedAt: new Date().toISOString()
+      };
+      const nextSpot = { ...existing, groundSighting: gs, updatedAt: new Date().toISOString() };
+      saveCurrentSpotStatus(nextSpot);
+      console.log(`👀 地上目撃ステータスを保存: [${gs.status}] ${gs.label} (${todayStr})`);
+      return gs;
+    }
+  }
+
+  // 本日すでに実運航が開始されていれば、過去の地上目撃は自動失効
+  if (todayFlights && todayFlights.length > 0) {
+    return null;
+  }
+
+  const saved = existing.groundSighting;
+  if (saved && saved.status && saved.dateStr === todayStr) {
+    return saved;
+  }
+  return null;
+}
+
 // 羽田スポット/ピア連動評価（同一番号・クイックターン同ピアを穏当に加点）
 export function evaluateHndSpotAffinity(currentSpot, candidateDepGate, turnaroundMin = null) {
   return evaluateHndSpotAffinityEnhanced(currentSpot, candidateDepGate, turnaroundMin);
@@ -492,6 +557,7 @@ export function buildLearnedModel(fleetDb, cutoffDateStr = null, seasonStartDate
   const overnightArrivalTransitions = {}; // airport -> prevLastFn -> nextFirstFn -> count
   const prevDayStartTransitions = {};     // airport -> prevStartAirport(-2d泊) -> nextFirstFn -> count
   const prevDayFirstTransitions = {};     // airport -> prevFirstFn(-1d初便) -> nextFirstFn -> count
+  const idleResumeTransitions = { standby: {}, maintenance: {}, all: {} }; // 休止明け復帰初便: mode -> airport -> nextFirstFn -> count
   const fullDaySequences = {}; // fullDaySequences[startAirport]['NH661>NH664>...'] = count
   const prefixSequences = {};  // prefixSequences[startAirport]['NH661>NH664>NH27'] = count
   const stayTransitions = {};  // stayTransitions[startAirport][endAirport] = count
@@ -608,6 +674,15 @@ export function buildLearnedModel(fleetDb, cutoffDateStr = null, seasonStartDate
               prevDayFirstTransitions[firstF.orig][prevFirstF.normFn][firstF.normFn] =
                 (prevDayFirstTransitions[firstF.orig][prevFirstF.normFn][firstF.normFn] || 0) + 1;
             }
+          } else if (dayDiffMs >= 2 * 86400000 && dayDiffMs <= 14 * 86400000 && prevLastF.dest === firstF.orig) {
+            // 1日以上休止（沖止め待機 gap=1 / 整備ドック gap>=2）後の復帰初便を学習
+            const gapDays = Math.round(dayDiffMs / 86400000) - 1;
+            const bucket = gapDays === 1 ? 'standby' : 'maintenance';
+            for (const key of [bucket, 'all']) {
+              if (!idleResumeTransitions[key][firstF.orig]) idleResumeTransitions[key][firstF.orig] = {};
+              idleResumeTransitions[key][firstF.orig][firstF.normFn] =
+                (idleResumeTransitions[key][firstF.orig][firstF.normFn] || 0) + 1;
+            }
           }
         }
 
@@ -712,6 +787,7 @@ export function buildLearnedModel(fleetDb, cutoffDateStr = null, seasonStartDate
     overnightArrivalTransitions,
     prevDayStartTransitions,
     prevDayFirstTransitions,
+    idleResumeTransitions,
     fullDaySequences,
     prefixSequences,
     stayTransitions,
@@ -1591,6 +1667,9 @@ export function generateDayPlansViaBeamSearch(priorStays, targetDateStr, anaFlee
   const overnightArrivalTransitions = learnedModel.overnightArrivalTransitions || {};
   const prevDayStartTransitions = learnedModel.prevDayStartTransitions || {};
   const prevDayFirstTransitions = learnedModel.prevDayFirstTransitions || {};
+  const idleResumeTransitions = learnedModel.idleResumeTransitions || { standby: {}, maintenance: {}, all: {} };
+  const idleContext = firstFlightOptions.idleContext || null;
+  const isIdleResumeDay = Boolean(idleContext?.isIdleToday);
   const fullDaySequences = learnedModel.fullDaySequences || {};
   const prefixSequences = learnedModel.prefixSequences || {};
   const stayTransitions = learnedModel.stayTransitions || {};
@@ -1760,7 +1839,7 @@ export function generateDayPlansViaBeamSearch(priorStays, targetDateStr, anaFlee
         score *= (0.75 + Math.min(exactDowRate * 1.8, 0.85));
       }
 
-      // 💡 前夜最終到着便 -> 翌朝初便の直接相関（例: NH1078->NH1077 60%, NH266->NH245, NH630->NH661 等）
+      // 💡 前夜最終到着便 -> 翌朝初便の直接相関（休止日挟み時はトーイング移動を考慮し減衰適用）
       if (stayPrevArrival && stayPrevArrival.flightNo) {
         const prevLastFnNorm = normalizeFlightNo(stayPrevArrival.flightNo);
         const arrTransMap = overnightArrivalTransitions[startAirport]?.[prevLastFnNorm];
@@ -1769,14 +1848,16 @@ export function generateDayPlansViaBeamSearch(priorStays, targetDateStr, anaFlee
           if (arrTransTotal >= 3) {
             const pairCnt = arrTransMap[df.flightNo] || 0;
             const pairRate = (pairCnt + 0.35) / (arrTransTotal + 1.8);
-            score *= (0.65 + Math.min(pairRate * 2.6, 1.55));
+            const rawMult = 0.65 + Math.min(pairRate * 2.6, 1.55);
+            // 休止日を挟む場合は直接相関を50%減衰してソフト引き継ぎ（ゼロリセット防止）
+            score *= isIdleResumeDay ? (1.0 + 0.5 * (rawMult - 1.0)) : rawMult;
           }
         }
       }
 
       // 💡 -2d宿泊地(=前日始発空港) ＆ -1d初便名 -> 翌朝羽田初便のベイズ平滑化Lift補正
       // 実データ検証: -2d広島泊(-1d NH672始発)経由の羽田泊翌朝はNH661が極端に低く(8%)、NH619/NH245/NH583へシフトする等
-      // (-3d以前はLOO正答率がベースラインを下回るノイズのため不採用)
+      // 休止日(今日0便)は直近最終稼働日の文脈を減衰係数0.55でソフト引き継ぎ
       if (startAirport === 'HND') {
         const totalHndBase = Object.values(stayHistMap).reduce((a, b) => a + b, 0);
         const baseFnProb = totalHndBase >= 8
@@ -1784,6 +1865,7 @@ export function generateDayPlansViaBeamSearch(priorStays, targetDateStr, anaFlee
           : null;
         const resolvedPrevStartAp = firstFlightOptions.prevStartAirport
           || (prevFirstFlightNo ? flightMeta[normalizeFlightNo(prevFirstFlightNo)]?.orig : null);
+        const decayFactor = isIdleResumeDay ? 0.55 : 1.0;
 
         if (baseFnProb && resolvedPrevStartAp) {
           const startMap = prevDayStartTransitions['HND']?.[resolvedPrevStartAp];
@@ -1792,7 +1874,7 @@ export function generateDayPlansViaBeamSearch(priorStays, targetDateStr, anaFlee
             if (startTot >= 5) {
               const condProb = ((startMap[df.flightNo] || 0) + 0.6) / (startTot + 4.0);
               const lift = condProb / baseFnProb;
-              const dampened = 1.0 + 0.45 * (lift - 1.0);
+              const dampened = 1.0 + (0.45 * decayFactor) * (lift - 1.0);
               score *= Math.max(0.72, Math.min(1.38, dampened));
             }
           }
@@ -1806,9 +1888,33 @@ export function generateDayPlansViaBeamSearch(priorStays, targetDateStr, anaFlee
             if (pfTot >= 4) {
               const condProb = ((pfMap[df.flightNo] || 0) + 0.6) / (pfTot + 4.0);
               const lift = condProb / baseFnProb;
-              const dampened = 1.0 + 0.35 * (lift - 1.0);
+              const dampened = 1.0 + (0.35 * decayFactor) * (lift - 1.0);
               score *= Math.max(0.78, Math.min(1.30, dampened));
             }
+          }
+        }
+
+        // 💡 休止明け（沖止め待機 gap=1 / 整備明け gap>=2）の実績Lift補正
+        // 過去76P実測: 1日休止(沖止め/スタンバイ)明けは NH245(40%)・NH661(20%)、整備明けは NH1079(67%) へ偏る傾向
+        if (isIdleResumeDay && baseFnProb) {
+          const gsStatus = idleContext?.groundSightingStatus || 'unknown';
+          const idleDays = idleContext?.idleDays || 1;
+          const useMaintBucket = (gsStatus === 'hangar') || (gsStatus !== 'remote_stand' && idleDays >= 2);
+          const modeMap = (useMaintBucket ? idleResumeTransitions.maintenance?.['HND'] : idleResumeTransitions.standby?.['HND']) || {};
+          const allMap = idleResumeTransitions.all?.['HND'] || {};
+          const modeTot = Object.values(modeMap).reduce((a, b) => a + b, 0);
+          const allTot = Object.values(allMap).reduce((a, b) => a + b, 0);
+          const weightedTot = modeTot * 1.5 + allTot * 0.5;
+          if (weightedTot >= 3) {
+            const weightedCnt = (modeMap[df.flightNo] || 0) * 1.5 + (allMap[df.flightNo] || 0) * 0.5;
+            const resumeProb = (weightedCnt + 0.8) / (weightedTot + 5.0);
+            const resumeLift = resumeProb / baseFnProb;
+            const dampenedResume = 1.0 + 0.50 * (resumeLift - 1.0);
+            score *= Math.max(0.78, Math.min(1.45, dampenedResume));
+          }
+          // 沖止め目撃時は翌朝トーイング準備に余裕のある 08:00〜09:10(480〜550分)帯へ緩やかに加点
+          if (gsStatus === 'remote_stand' && depM >= 480 && depM <= 550) {
+            score *= 1.12;
           }
         }
       }
@@ -2996,15 +3102,43 @@ export async function generateWeeklyPrediction() {
     });
   }
 
+  // 地上目撃ステータス（沖止め / 整備場）の解決
+  const groundSighting = resolveGroundSighting(todayStr, todayFlights);
+
   // 明日（Day 1）のプラン生成：今夜の宿泊地確率分布 nightStayProbabilities を事前分布としてビームサーチ
   const tomorrowDateStr = weeklyDays[1].dateStr;
-  const todayFirstFn = todayFlights.length > 0 ? normalizeFlightNo(todayFlights[0].flightNo) : null;
-  const todayVisitedDests = new Set(todayFlights.map(f => f.destCode || f.dest).filter(Boolean));
+  const isIdleToday = todayFlights.length === 0;
+
+  // 今日が0便（休止・待機中）のときは、直近の最終稼働日（昨日等）の文脈を自動抽出してソフト引き継ぎ
+  let lastActiveDayFlights = [];
+  let idleDaysCount = 0;
+  if (isIdleToday) {
+    const pastActiveDates = [...new Set(
+      parsedFlights
+        .filter(f => f.dateStr && f.dateStr < todayStr)
+        .map(f => f.dateStr)
+    )].sort();
+    const lastActiveDate = pastActiveDates.at(-1) || null;
+    if (lastActiveDate) {
+      lastActiveDayFlights = parsedFlights
+        .filter(f => f.dateStr === lastActiveDate)
+        .sort((a, b) => (parseTimeToMinutes(a.depTime) ?? 0) - (parseTimeToMinutes(b.depTime) ?? 0));
+      const diffDays = Math.round((Date.parse(`${todayStr}T00:00:00Z`) - Date.parse(`${lastActiveDate}T00:00:00Z`)) / 86400000);
+      idleDaysCount = Math.max(1, diffDays);
+    } else {
+      idleDaysCount = 1;
+    }
+  }
+
+  const refDayFlights = todayFlights.length > 0 ? todayFlights : lastActiveDayFlights;
+  const todayFirstFn = refDayFlights.length > 0 ? normalizeFlightNo(refDayFlights[0].flightNo) : null;
+  const todayVisitedDests = new Set(refDayFlights.map(f => f.destCode || f.dest).filter(Boolean));
   const lastTodayFlight = todayFlights.length > 0 ? todayFlights[todayFlights.length - 1] : null;
-  const tomorrowArrivalFlight = lastTodayFlight ? {
-    orig: lastTodayFlight.origCode || lastTodayFlight.origin,
-    dest: lastTodayFlight.destCode || lastTodayFlight.dest,
-    flightNo: lastTodayFlight.flightNo
+  const refLastFlight = refDayFlights.length > 0 ? refDayFlights[refDayFlights.length - 1] : null;
+  const tomorrowArrivalFlight = refLastFlight ? {
+    orig: refLastFlight.origCode || refLastFlight.origin,
+    dest: refLastFlight.destCode || refLastFlight.dest,
+    flightNo: refLastFlight.flightNo
   } : null;
   const currentArrivalGate = String(
     anaFleetData?.dates?.[todayStr.replace(/-/g, '')]?.[lastTodayFlight?.flightNo]?.arrGate || ''
@@ -3017,6 +3151,20 @@ export async function generateWeeklyPrediction() {
       flightNo: lastTodayFlight.flightNo,
       time: lastTodayFlight.actualArrTime
     } : null;
+  const idleContext = isIdleToday ? {
+    isIdleToday: true,
+    idleDays: idleDaysCount,
+    groundSightingStatus: groundSighting?.status || 'unknown',
+    groundSightingLabel: groundSighting?.label || null
+  } : null;
+  const tomorrowIdleResumeNote = isIdleToday
+    ? (groundSighting?.status === 'remote_stand'
+        ? `本日は羽田沖止め（オープンスポット）での目撃が確認されており、重整備ではなく予備機待機・1日休止の可能性が高い状態です。過去76Pの「1日休止明け復帰パターン」と最終稼働日の流れを加味して算出しています。`
+        : groundSighting?.status === 'hangar'
+          ? `本日は整備場・格納庫付近での目撃情報があり、明日も引き続き定期整備による運休となる可能性があります。復帰時の参考ルートとして整備明け実績を反映しています。`
+          : `本日はここまで羽田で未運航のため、過去76Pの「休止明け復帰パターン」と直近稼働日の流れを加味して算出しています（整備休止が続く場合は運航なしとなる可能性があります）。`)
+    : null;
+
   const tomorrowFirstRaw = [];
   const tomorrowPlans = generateDayPlansViaBeamSearch(
     nightStayProbabilities,
@@ -3030,7 +3178,8 @@ export async function generateWeeklyPrediction() {
       capture: tomorrowFirstRaw,
       arrival: tomorrowArrival,
       regionalStayStreak: maintenanceProfile.projectedRegionalStayStreak,
-      prevStartAirport: todayFlights.length > 0 ? (todayFlights[0].origCode || todayFlights[0].orig) : null
+      prevStartAirport: refDayFlights.length > 0 ? (refDayFlights[0].origCode || refDayFlights[0].orig) : null,
+      idleContext
     }
   );
 
@@ -3297,6 +3446,7 @@ export async function generateWeeklyPrediction() {
           : '今夜の最終便（19〜21時頃）で確定',
         isNightStayConfirmed,
         pendingNightStayNote,
+        idleResumeNote: tomorrowIdleResumeNote,
         isRegionalNightStay: isNightStayConfirmed && nightStayCode !== 'HND',
         confirmedFirstFlight: (isNightStayConfirmed && nightStayCode !== 'HND' && firstF) ? {
           flightNo: firstF.flightNo,
@@ -3396,6 +3546,7 @@ export async function generateWeeklyPrediction() {
       currentLocationCode: currentAirportCode,
       currentSpot: remainderPred.currentSpot || null,
       spotConfidenceNote: remainderPred.spotConfidenceNote || null,
+      groundSighting: groundSighting || null,
       isAirborne,
       nightStay: nightStayName,
       nightStayCode,

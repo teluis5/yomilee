@@ -108,6 +108,9 @@ if (allMorningPlansMissed && todayData?.dateStr) {
 }
 
 const consecutiveOperatingDays = currentData.maintenanceProfile?.ja609aConsecutiveOperatingDays || 0;
+const groundSighting = (aircraft as any).groundSighting || null;
+const isRemoteStandSighted = groundSighting?.status === 'remote_stand';
+const isHangarSighted = groundSighting?.status === 'hangar';
 
 // 既に全外れ（朝から未充当）の場合は過去になったプランB/Cを「別の候補」として誤表示しない
 const alternativePlans = allMorningPlansMissed
@@ -310,15 +313,32 @@ const pageSchema = {
 						})()}
 					</div>
 				) : allMorningPlansMissed ? (
-					<div class="unassigned-card">
+					<div class={`unassigned-card ${isHangarSighted ? 'is-hangar' : isRemoteStandSighted ? 'is-remote' : ''}`}>
 						<div class="unassigned-head">
-							<span class="unassigned-badge">未充当 / 待機中</span>
-							<h3 class="unassigned-title">本日（{todayData.dateJa}）はここまで充当が確認されていません</h3>
+							<span class={`unassigned-badge ${isHangarSighted ? 'badge-hangar' : isRemoteStandSighted ? 'badge-remote' : ''}`}>
+								{isRemoteStandSighted ? '沖止め待機中（目撃確認済）' : isHangarSighted ? '整備場・格納庫（ドック入り）' : '未充当 / 待機中'}
+							</span>
+							<h3 class="unassigned-title">
+								{isRemoteStandSighted
+									? `本日（${todayData.dateJa}）は羽田の沖止めにて駐機が目撃されています`
+									: isHangarSighted
+										? `本日（${todayData.dateJa}）は整備エリアでの駐機が確認されています`
+										: `本日（${todayData.dateJa}）はここまで充当が確認されていません`}
+							</h3>
 						</div>
 						<p class="unassigned-desc">
-							現在、ちいかわジェット（JA609A）は<strong>{aircraft.currentLocation}</strong>に駐機中とみられます。前夜に予想していた朝の候補便（プランA〜C）はいずれも出発時刻を過ぎたか機材変更となり、別機体での運航となりました。
+							{isRemoteStandSighted
+								? (groundSighting?.note || `羽田空港の沖止め（オープンスポット）にて駐機が目撃されています。重整備ドックではなく予備機待機・1日休止の可能性が高いため、明日の実運航復帰が期待されます。`)
+								: isHangarSighted
+									? (groundSighting?.note || `羽田空港の整備エリア・格納庫付近での目撃情報があり、定期整備による複数日運休となる可能性があります。`)
+									: <>現在、ちいかわジェット（JA609A）は<strong>{aircraft.currentLocation}</strong>に駐機中とみられます。前夜に予想していた朝の候補便（プランA〜C）はいずれも出発時刻を過ぎたか機材変更となり、別機体での運航となりました。</>}
 						</p>
-						{consecutiveOperatingDays >= 25 && (
+						{isRemoteStandSighted && (
+							<p class="unassigned-remote-note">
+								前夜予想の朝イチ便（プランA〜C）は他機体充当または機材変更となりました。沖止め待機のため、明日（{tomorrowData?.dateJa || '翌日'}）の復帰予想は過去76Pの「1日休止明けパターン」を加味して算出しています。
+							</p>
+						)}
+						{!isRemoteStandSighted && consecutiveOperatingDays >= 25 && (
 							<p class="unassigned-maint-note">
 								直近 <b>{consecutiveOperatingDays}日連続稼働中</b> のため、定期整備（Aチェック等）による運休・ドック入りの可能性もあります。
 							</p>
@@ -408,6 +428,9 @@ const pageSchema = {
 					<span class="sec-sub-note">{updatedAt}時点</span>
 				</div>
 				<p class="tomorrow-disclaimer">掲載便は予想です。機材変更などで実際の運航と異なる場合があります。</p>
+				{(tomorrowData as any).idleResumeNote && (
+					<p class="tomorrow-idle-note">{(tomorrowData as any).idleResumeNote}</p>
+				)}
 				{tomorrowData.pendingNightStayNote && <p class="tomorrow-note">{tomorrowData.pendingNightStayNote}</p>}
 
 				<h3 class="tomorrow-plans-heading">1日の運航プラン</h3>
@@ -1096,6 +1119,25 @@ const pageSchema = {
 		padding: 0.2rem 0.65rem;
 		border-radius: 999px;
 		letter-spacing: 0.04em;
+	}
+	.unassigned-badge.badge-hangar {
+		background: #b45309;
+		color: #ffffff;
+	}
+	.unassigned-card.is-hangar {
+		background: #fffbeb;
+		border-color: #fcd34d;
+	}
+	.unassigned-remote-note,
+	.tomorrow-idle-note {
+		font-size: 0.83rem;
+		line-height: 1.55;
+		color: #0f2d59;
+		background: #eff6ff;
+		border: 1px solid #bfdbfe;
+		border-radius: 8px;
+		padding: 0.6rem 0.85rem;
+		margin: 0 0 0.85rem;
 	}
 	.unassigned-title {
 		font-size: 1rem !important;
