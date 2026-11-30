@@ -703,12 +703,9 @@
     details.appendChild(body);
     host.appendChild(details);
 
-    const titleEl = article.querySelector('.title');
-    if (titleEl && titleEl.parentNode) {
-      titleEl.parentNode.insertBefore(host, titleEl.nextSibling);
-    } else {
-      article.prepend(host);
-    }
+    // The article heading lives outside <article>; never match content or product titles.
+    // Insert before the article body so the panel cannot appear inside an affiliate card.
+    article.prepend(host);
 
     const refs = { host, details, summary, body };
     let currentAuth = null;
