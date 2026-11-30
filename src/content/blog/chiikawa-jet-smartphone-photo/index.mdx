@@ -2,11 +2,13 @@
 title: "ちいかわジェットをスマホで撮るコツ7選｜望遠レンズの選び方"
 description: "ちいかわジェットをスマホできれいに撮るための場所選び、カメラ設定、手ブレ対策を紹介。クリップ式と専用ケース装着式の望遠レンズの違いや、購入前に確認したい対応機種も解説します。"
 pubDate: "2026-11-30"
+heroImage: "./hero.jpg"
 categories: ["ちいかわ", "旅行"]
 ---
 import ProblemBox from '../../../components/ProblemBox.astro';
 import ConclusionBox from '../../../components/ConclusionBox.astro';
 import ProductLink from '../../../components/ProductLink.astro';
+import VariantProductLink from '../../../components/VariantProductLink.astro';
 
 <ProblemBox>
 - ちいかわジェットをスマホで大きく撮るには？
@@ -80,27 +82,21 @@ APEXELの36倍望遠レンズは、対応ケースのネジ穴に固定できる
 
 36倍は販売ページの表記です。高倍率では画面が大きく揺れ、飛行機を視野に入れて追うのも難しくなります。まず標準カメラで位置を確認し、明るい場所で両手を支えて撮影しましょう。
 
-<div class="not-prose" style="margin:2rem 0;padding:20px;border:1px solid #e2e8f0;border-radius:8px;color:#1e293b;">
-  <div style="font-size:0.75rem;color:#475569;text-align:right;">PR</div>
-  <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-    <img src="https://m.media-amazon.com/images/I/7185ejuE9DL._AC_SX679_.jpg" alt="APEXEL 36倍スマホ望遠レンズと専用ケース" loading="lazy" style="width:120px;height:120px;object-fit:contain;" />
-    <div style="flex:1;min-width:180px;">
-      <p style="margin:0 0 8px;font-size:1rem;font-weight:700;line-height:1.5;">APEXEL 36倍スマホ望遠レンズ 専用ケース付き</p>
-      <p style="margin:0;font-size:0.875rem;line-height:1.6;color:#475569;">ケースにねじ込んで固定。対応するiPhoneの機種を選んでください。</p>
-    </div>
-  </div>
-  <div style="margin-top:20px;padding-top:16px;border-top:1px solid #e2e8f0;">
-    <p style="margin:0 0 12px;font-size:0.9rem;font-weight:700;">ケースの対応機種から選ぶ <span style="font-size:0.8rem;font-weight:400;">（Amazon）</span></p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;">
-      <a href="https://www.amazon.co.jp/dp/B0GKZVLHZH?tag=teluis-22" target="_blank" rel="sponsored noopener noreferrer" style="display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;color:#1e293b;background:#fff;font-size:0.88rem;font-weight:700;text-align:center;text-decoration:none;">iPhone 17</a>
-      <a href="https://www.amazon.co.jp/dp/B0GL11P774?tag=teluis-22" target="_blank" rel="sponsored noopener noreferrer" style="display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;color:#1e293b;background:#fff;font-size:0.88rem;font-weight:700;text-align:center;text-decoration:none;">iPhone 17 Pro</a>
-      <a href="https://www.amazon.co.jp/dp/B0GKZTF177?tag=teluis-22" target="_blank" rel="sponsored noopener noreferrer" style="display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;color:#1e293b;background:#fff;font-size:0.88rem;font-weight:700;text-align:center;text-decoration:none;">iPhone 17 Pro Max</a>
-      <a href="https://www.amazon.co.jp/dp/B0GKZX2K3M?tag=teluis-22" target="_blank" rel="sponsored noopener noreferrer" style="display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;color:#1e293b;background:#fff;font-size:0.88rem;font-weight:700;text-align:center;text-decoration:none;">iPhone 16 Pro</a>
-      <a href="https://www.amazon.co.jp/dp/B0GL11HXWL?tag=teluis-22" target="_blank" rel="sponsored noopener noreferrer" style="display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;color:#1e293b;background:#fff;font-size:0.88rem;font-weight:700;text-align:center;text-decoration:none;">iPhone 15 Pro</a>
-      <a href="https://www.amazon.co.jp/dp/B0GKZX8KMY?tag=teluis-22" target="_blank" rel="sponsored noopener noreferrer" style="display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;color:#1e293b;background:#fff;font-size:0.88rem;font-weight:700;text-align:center;text-decoration:none;">iPhone 15 Pro Max</a>
-    </div>
-  </div>
-</div>
+<VariantProductLink
+  title="APEXEL 36倍スマホ望遠レンズ 専用ケース付き"
+  imageUrl="https://m.media-amazon.com/images/I/7185ejuE9DL._AC_SX679_.jpg"
+  imageAlt="APEXEL 36倍スマホ望遠レンズと専用ケース"
+  description="ケースにねじ込んで固定。対応するiPhoneの機種を選んでください。"
+  optionLabel="ケースの対応機種から選ぶ"
+  options={[
+    { label: 'iPhone 17', amazonAsin: 'B0GKZVLHZH', rakutenUrl: 'https://item.rakuten.co.jp/okaliving/gr-e9dwfsi4f4/' },
+    { label: 'iPhone 17 Pro', amazonAsin: 'B0GL11P774', rakutenUrl: 'https://item.rakuten.co.jp/vicsystore/gr-e9diuu5nnh/' },
+    { label: 'iPhone 17 Pro Max', amazonAsin: 'B0GKZTF177', rakutenUrl: 'https://item.rakuten.co.jp/sikokuiryo/b0gkztf177/' },
+    { label: 'iPhone 16 Pro', amazonAsin: 'B0GKZX2K3M', rakutenUrl: 'https://item.rakuten.co.jp/vicsystore/gr-e9dwf3qwxo/' },
+    { label: 'iPhone 15 Pro', amazonAsin: 'B0GL11HXWL' },
+    { label: 'iPhone 15 Pro Max', amazonAsin: 'B0GKZX8KMY', rakutenUrl: 'https://item.rakuten.co.jp/okaliving/gr-e9dwf3twoa/' },
+  ]}
+/>
 
 ※2026年11月30日時点で商品ページの商品名を確認しています。色の選択により機種が変わる場合があるため、注文前にケースの機種名を再確認してください。
 
@@ -149,6 +145,5 @@ APEXELの36倍望遠レンズは、対応ケースのネジ穴に固定できる
 - [ANA「ちいかわ×ANA」公式ページ](https://cad.www.ana.co.jp/ja/jp/domestic/theme/chiikawa-jet/)
 - [APEXEL ケース付き望遠レンズの商品情報](https://www.amazon.co.jp/dp/B0GL11P774/)
 - [クリップ式望遠レンズの商品情報](https://www.amazon.co.jp/dp/B0HR7X78RT/)
-
 
 
