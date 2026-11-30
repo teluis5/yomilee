@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import Layout from '../../../layouts/BlogPost.astro';
 import predictionData from '../../../data/chiikawa_weekly_prediction.json';
 import dailyPredictionsSnapshot from '../../../../data/daily_predictions_snapshot.json';
@@ -21,10 +23,99 @@ const lastObserved = observedFlights.at(-1);
 const upcomingFlights = (todayData?.flights || []).filter(f => f.isPredicted || (!f.isLive && !f.isLanded));
 const liveFlights = observedFlights.filter(f => f.isLive);
 const observedFlightNumbers = new Set(observedFlights.map(f => f.flightNo));
-const alternativePlans = (todayData?.plans || []).slice(1).map(plan => ({
-	...plan,
-	remainingFlights: (plan.flights || []).filter(f => !observedFlightNumbers.has(f.flightNo))
-})).filter(plan => plan.remainingFlights.length > 0);
+
+// 更新時刻（JST）を分単位で算出
+function parseHHMMToMin(str?: string | null): number | null {
+	if (!str) return null;
+	const m = String(str).match(/(\d{1,2}):(\d{2})/);
+	if (!m) return null;
+	return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+}
+const updatedNowMin = parseHHMMToMin(updatedAt) ?? (() => {
+	const d = currentData.updatedAtIso ? new Date(currentData.updatedAtIso) : new Date();
+	const jst = new Date(d.getTime() + 9 * 60 * 60 * 1000);
+	return jst.getUTCHours() * 60 + jst.getUTCMinutes();
+})();
+
+// 前夜予想A・B・Cの初便時刻がすべて過ぎているのに、朝から1便も充当が確認されていないか判定
+const todayAllPlans = todayData?.plans || [];
+const todayPlanFirstSummaries = todayAllPlans.map((plan: any, idx: number) => {
+	const firstFl = plan.flights?.[0];
+	const depStr = firstFl?.depTime || firstFl?.time?.match(/\d{1,2}:\d{2}/)?.[0] || '';
+	const depMin = parseHHMMToMin(depStr);
+	const compRow = (todayData?.todayComparison || [])[0];
+	const compKey = idx === 0 ? 'planA' : idx === 1 ? 'planB' : 'planC';
+	const compUpdate = compRow?.[compKey]?.update || null;
+	const isPast = depMin !== null && updatedNowMin >= depMin + 10;
+	return {
+		label: `プラン${String.fromCharCode(65 + idx)}`,
+		flightNo: firstFl?.flightNo || '',
+		route: firstFl?.route || '',
+		depTime: depStr,
+		update: compUpdate,
+		isPast,
+	};
+}).filter(item => item.flightNo);
+
+const allMorningPlansMissed =
+	observedFlights.length === 0 &&
+	upcomingFlights.length === 0 &&
+	!aircraft.isNightStayConfirmed &&
+	todayPlanFirstSummaries.length > 0 &&
+	todayPlanFirstSummaries.every(p => p.isPast || Boolean(p.update));
+
+const isBeforeFirstFlight =
+	observedFlights.length === 0 &&
+	upcomingFlights.length === 0 &&
+	!aircraft.isNightStayConfirmed &&
+	!allMorningPlansMissed;
+
+// 朝から未充当（A/B/C全外れ）時は、本日これからの現在地発 B767(76P) 予定便をODPTから抽出
+const AIRPORT_CODE_NAMES: Record<string, string> = {
+	HND: '東京(羽田)', ITM: '大阪(伊丹)', KIX: '大阪(関空)', CTS: '札幌(新千歳)',
+	FUK: '福岡', NGO: '名古屋(中部)', OKA: '沖縄(那覇)', HIJ: '広島', NGS: '長崎',
+	MYJ: '松山', KOJ: '鹿児島', KMJ: '熊本', TAK: '高松', OKJ: '岡山',
+	KMI: '宮崎', OIT: '大分', HKD: '函館', AKJ: '旭川', MMY: '宮古', ISG: '石垣',
+};
+let laterToday76PFlights: Array<{ flightNo: string; depTime: string; arrTime: string; destName: string; depGate: string | null }> = [];
+if (allMorningPlansMissed && todayData?.dateStr) {
+	try {
+		const fleetFile = path.resolve(process.cwd(), 'src/data/ana_fleet_status.json');
+		if (fs.existsSync(fleetFile)) {
+			const fleetJson = JSON.parse(fs.readFileSync(fleetFile, 'utf-8'));
+			const dateKey = String(todayData.dateStr).replace(/-/g, '');
+			const dayMap = fleetJson?.dates?.[dateKey] || {};
+			const curCode = aircraft.currentLocationCode || 'HND';
+			laterToday76PFlights = Object.entries(dayMap)
+				.map(([fno, info]: [string, any]) => ({ fno, info }))
+				.filter(({ info }) => {
+					if (!info || !info.is76P || info.isCancelled) return false;
+					if (info.origin !== curCode) return false;
+					const dm = parseHHMMToMin(info.depTime);
+					return dm !== null && dm >= updatedNowMin + 15;
+				})
+				.sort((a, b) => (parseHHMMToMin(a.info.depTime) || 0) - (parseHHMMToMin(b.info.depTime) || 0))
+				.slice(0, 6)
+				.map(({ fno, info }) => ({
+					flightNo: fno,
+					depTime: info.depTime || '',
+					arrTime: info.arrTime || '',
+					destName: AIRPORT_CODE_NAMES[info.dest] || info.dest || '',
+					depGate: info.depGate || null,
+				}));
+		}
+	} catch {}
+}
+
+const consecutiveOperatingDays = currentData.maintenanceProfile?.ja609aConsecutiveOperatingDays || 0;
+
+// 既に全外れ（朝から未充当）の場合は過去になったプランB/Cを「別の候補」として誤表示しない
+const alternativePlans = allMorningPlansMissed
+	? []
+	: (todayData?.plans || []).slice(1).map(plan => ({
+		...plan,
+		remainingFlights: (plan.flights || []).filter(f => !observedFlightNumbers.has(f.flightNo))
+	})).filter(plan => plan.remainingFlights.length > 0);
 const changedFlights = (todayData?.todayComparison || [])
 	.map(row => row.planA)
 	.filter(flight => flight?.flightNo && flight.update);
@@ -218,8 +309,54 @@ const pageSchema = {
 							);
 						})()}
 					</div>
+				) : allMorningPlansMissed ? (
+					<div class="unassigned-card">
+						<div class="unassigned-head">
+							<span class="unassigned-badge">未充当 / 待機中</span>
+							<h3 class="unassigned-title">本日（{todayData.dateJa}）はここまで充当が確認されていません</h3>
+						</div>
+						<p class="unassigned-desc">
+							現在、ちいかわジェット（JA609A）は<strong>{aircraft.currentLocation}</strong>に駐機中とみられます。前夜に予想していた朝の候補便（プランA〜C）はいずれも出発時刻を過ぎたか機材変更となり、別機体での運航となりました。
+						</p>
+						{consecutiveOperatingDays >= 25 && (
+							<p class="unassigned-maint-note">
+								直近 <b>{consecutiveOperatingDays}日連続稼働中</b> のため、定期整備（Aチェック等）による運休・ドック入りの可能性もあります。
+							</p>
+						)}
+
+						<div class="unassigned-block">
+							<h4 class="unassigned-subhead">前夜予想（プランA〜C）の朝イチ便結果</h4>
+							<ul class="missed-plan-list">
+								{todayPlanFirstSummaries.map((item) => (
+									<li class="missed-plan-item">
+										<span class="mp-label">{item.label}</span>
+										<b class="mp-fno">{item.flightNo}</b>
+										<span class="mp-route">{item.depTime}発 {item.route}</span>
+										<span class="mp-reason">{item.update ? item.update : '他機体充当（出発済）'}</span>
+									</li>
+								))}
+							</ul>
+						</div>
+
+						{laterToday76PFlights.length > 0 && (
+							<div class="unassigned-block">
+								<h4 class="unassigned-subhead">午後以降に稼働する場合の注目便（{aircraft.currentLocation}発 76P予定便）</h4>
+								<p class="unassigned-subnote">整備運休でなく途中から稼働する場合、以下の同型機（B767-300ER / 76P）予定便へ充当される可能性があります。充当を検知次第、当ページとX（@TELU_is）で自動更新します。</p>
+								<div class="later-76p-list">
+									{laterToday76PFlights.map((fl) => (
+										<div class="later-76p-row">
+											<span class="l76-time">{fl.depTime}発</span>
+											<b class="l76-fno">{fl.flightNo}</b>
+											<span class="l76-dest">{aircraft.currentLocation} ➔ {fl.destName}</span>
+											{fl.depGate && <span class="l76-gate">{fl.depGate}番</span>}
+										</div>
+									))}
+								</div>
+							</div>
+						)}
+					</div>
 				) : (
-					<p class="today-empty">{aircraft.isNightStayConfirmed ? '本日の今後の運航予想はありません。' : '今後の運航予想を確認中です。'}</p>
+					<p class="today-empty">{aircraft.isNightStayConfirmed ? '本日の今後の運航予想はありません。' : isBeforeFirstFlight ? '本日の初便の充当確認待ちです。出発時刻が近づき次第、最新便を反映します。' : '今後の運航予想を確認中です。'}</p>
 				)}
 				{alternativePlans.length > 0 && (
 					<details class="today-alternatives">
@@ -934,6 +1071,152 @@ const pageSchema = {
 	}
 	.change-reasons p {
 		margin: 4px 0 0;
+	}
+
+	/* 朝から未充当・A/B/C全外れ時の専用ステータスカード */
+	.unassigned-card {
+		background: #f8fbff;
+		border: 1.5px solid #bfdbfe;
+		border-radius: 12px;
+		padding: 1.1rem 1.25rem;
+		margin-top: 0.5rem;
+	}
+	.unassigned-head {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		flex-wrap: wrap;
+		margin-bottom: 0.65rem;
+	}
+	.unassigned-badge {
+		background: #0f2d59;
+		color: #f8d37e;
+		font-size: 0.74rem;
+		font-weight: 800;
+		padding: 0.2rem 0.65rem;
+		border-radius: 999px;
+		letter-spacing: 0.04em;
+	}
+	.unassigned-title {
+		font-size: 1rem !important;
+		font-weight: 800;
+		color: #0f2d59;
+	}
+	.unassigned-desc {
+		font-size: 0.88rem;
+		line-height: 1.65;
+		color: #334155;
+		margin: 0 0 0.6rem;
+	}
+	.unassigned-maint-note {
+		font-size: 0.84rem;
+		line-height: 1.55;
+		color: #92400e;
+		background: #fffbeb;
+		border: 1px solid #fde68a;
+		border-radius: 8px;
+		padding: 0.6rem 0.85rem;
+		margin: 0 0 0.9rem;
+	}
+	.unassigned-block {
+		margin-top: 0.9rem;
+		padding-top: 0.85rem;
+		border-top: 1px solid #dbeafe;
+	}
+	.unassigned-subhead {
+		font-size: 0.86rem !important;
+		font-weight: 800;
+		color: #0f2d59;
+		margin-bottom: 0.45rem !important;
+	}
+	.unassigned-subnote {
+		font-size: 0.8rem;
+		line-height: 1.55;
+		color: #475569;
+		margin: 0 0 0.65rem;
+	}
+	.missed-plan-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+	}
+	.missed-plan-item {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		font-size: 0.83rem;
+		padding: 0.45rem 0.65rem;
+		background: #ffffff;
+		border: 1px solid #e2e8f0;
+		border-radius: 8px;
+	}
+	.mp-label {
+		font-size: 0.72rem;
+		font-weight: 800;
+		color: #475569;
+		background: #f1f5f9;
+		padding: 0.1rem 0.45rem;
+		border-radius: 4px;
+	}
+	.mp-fno {
+		color: #0f2d59;
+	}
+	.mp-route {
+		color: #334155;
+	}
+	.mp-reason {
+		margin-left: auto;
+		font-size: 0.76rem;
+		font-weight: 700;
+		color: #64748b;
+	}
+	.later-76p-list {
+		display: flex;
+		flex-direction: column;
+		background: #ffffff;
+		border: 1px solid #e2e8f0;
+		border-radius: 8px;
+		overflow: hidden;
+	}
+	.later-76p-row {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		flex-wrap: wrap;
+		padding: 0.5rem 0.75rem;
+		border-bottom: 1px solid #f1f5f9;
+		font-size: 0.84rem;
+	}
+	.later-76p-row:last-child {
+		border-bottom: none;
+	}
+	.l76-time {
+		font-weight: 700;
+		color: #0369a1;
+		font-variant-numeric: tabular-nums;
+		min-width: 54px;
+	}
+	.l76-fno {
+		color: #0f2d59;
+		min-width: 60px;
+	}
+	.l76-dest {
+		color: #1e293b;
+		font-weight: 600;
+	}
+	.l76-gate {
+		margin-left: auto;
+		font-size: 0.74rem;
+		font-weight: 700;
+		color: #0f2d59;
+		background: #eff6ff;
+		border: 1px solid #bfdbfe;
+		padding: 0.1rem 0.45rem;
+		border-radius: 4px;
 	}
 
 	/* 本日のフライト一覧 */
