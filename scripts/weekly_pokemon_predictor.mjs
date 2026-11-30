@@ -24,7 +24,7 @@ const OUTPUT_JSON_FILE = path.join(DATA_DIR, 'pokemon_weekly_prediction.json');
 const SRC_OUTPUT_JSON_FILE = path.join(SRC_DATA_DIR, 'pokemon_weekly_prediction.json');
 const SNAPSHOT_FILE = path.join(DATA_DIR, 'pokemon_prediction_snapshots.json');
 
-// 全日本空輸 (ANA) ポケモンジェット フリートマスター
+// 全日本空輸 (ANA) ポケモンジェット フリートマスター（国内線: 赤・青 / 国際線: NH・イーブイ・緑）
 export const POKEMON_JET_FLEET = [
   {
     id: 'pokemon-red',
@@ -34,12 +34,29 @@ export const POKEMON_JET_FLEET = [
     type: 'domestic',
     aircraftType: 'Boeing 787-8 Dreamliner',
     modelCode: 'B788',
+    odptModelPattern: '^(78P|788)$',
     category: '国内線仕様機',
     badge: '国内線 (最も会いやすい！)',
-    theme: 'ポケモン30周年記念（赤・カントー御三家：リザードン・フシギバナ・カメックス）',
+    theme: 'ポケモン30周年記念（赤・ほのおタイプパートナー）',
     routesSummary: '羽田 ➔ 福岡 / 新千歳 / 伊丹 / 松山 / 函館 / 那覇 / 宮古 / 石垣 / 長崎',
     color: '#ef4444',
     serviceStart: '2026-07-29'
+  },
+  {
+    id: 'pokemon-blue',
+    reg: 'JA56AN',
+    name: 'ポケモンジェット 青',
+    nameEn: 'Pokemon Jet Blue',
+    type: 'domestic',
+    aircraftType: 'Boeing 737-800',
+    modelCode: 'B738',
+    odptModelPattern: '^738$',
+    category: '国内線仕様機',
+    badge: '12/12就航予定 (国内線738)',
+    theme: 'ポケモン30周年記念（青・みずタイプパートナー / 初便: 羽田〜能登）',
+    routesSummary: '羽田 / 伊丹 / 新千歳 / 福岡 / 那覇 / 地方空港全般',
+    color: '#2563eb',
+    serviceStart: '2026-12-12'
   },
   {
     id: 'pikachu-nh',
@@ -81,25 +98,10 @@ export const POKEMON_JET_FLEET = [
     modelCode: 'B789',
     category: '国際線仕様機',
     badge: '国際線 中長距離',
-    theme: 'ポケモン30周年記念（緑・草タイプ・フシギバナモチーフ）',
-    routesSummary: '羽田/成田 ➔ シアトル / 欧州 / 北米 / バンコク / アジア幹線',
+    theme: 'ポケモン30周年記念（緑・くさタイプパートナー）',
+    routesSummary: '羽田/成田 ➔ ホノルル / 北米 / 欧州 / アジア幹線',
     color: '#22c55e',
     serviceStart: '2026-09-18'
-  },
-  {
-    id: 'pikachu-legacy',
-    reg: 'JA872A',
-    name: 'ピカチュウジェット NH (前期)',
-    nameEn: 'Pikachu Jet NH (Initial)',
-    type: 'international',
-    aircraftType: 'Boeing 787-9 Dreamliner',
-    modelCode: 'B789',
-    category: '国際線仕様機',
-    badge: '国際線',
-    theme: 'そらとぶピカチュウプロジェクト（B787-9前期運用機）',
-    routesSummary: '羽田/成田 ➔ フランクフルト / パリ / ロサンゼルス / アジア',
-    color: '#f59e0b',
-    serviceStart: '2023-06-04'
   }
 ];
 
@@ -258,19 +260,24 @@ function normalizeTo100Percent(items, weightKey = 'weight', minFloor = 5) {
 }
 
 // ============================================================================
-// 国内線仕様機（JA819A）の本日残り便＆今夜ステイ先予測エンジン
+// 国内線仕様機（JA819A 赤 / JA56AN 青）の本日残り便＆今夜ステイ先予測エンジン
 // ============================================================================
-function predictDomesticTodayRemainder(todayFlights, todayStr, odptData) {
+function predictDomesticTodayRemainder(todayFlights, todayStr, odptData, modelRegex = /78P|788/, fallbackAirport = 'HND') {
   const dKey = todayStr.replace(/-/g, '');
   const dayFlights = odptData?.dates?.[dKey] || {};
   const lastFl = todayFlights.length > 0 ? todayFlights[todayFlights.length - 1] : null;
+  const nowJst = new Date(Date.now() + 9 * 3600 * 1000);
+  const nowMin = nowJst.getUTCHours() * 60 + nowJst.getUTCMinutes();
 
   if (!lastFl || Object.keys(dayFlights).length === 0) {
+    const stayCode = fallbackAirport || 'HND';
+    const stayName = shortAirportName(stayCode);
+    const confirmedIdle = !lastFl && nowMin >= 1230;
     return {
-      nightStayName: '確認中',
-      nightStayCode: null,
-      isNightStayConfirmed: false,
-      nightStayProbabilities: [],
+      nightStayName: confirmedIdle ? `${stayName} (確定)` : `${stayName} (待機見込)`,
+      nightStayCode: stayCode,
+      isNightStayConfirmed: confirmedIdle,
+      nightStayProbabilities: [{ airport: stayName, code: stayCode, probability: 100 }],
       predictedRemainingToday: [],
       todayPlans: []
     };
@@ -279,8 +286,6 @@ function predictDomesticTodayRemainder(todayFlights, todayStr, odptData) {
   const startAirport = lastFl.destCode;
   const startArrMin = parseTimeToMinutes(lastFl.arrTime) ?? 900;
   const alreadyFlownSet = new Set(todayFlights.map(f => f.flightNo));
-  const nowJst = new Date(Date.now() + 9 * 3600 * 1000);
-  const nowMin = nowJst.getUTCHours() * 60 + nowJst.getUTCMinutes();
 
   // DFS探索で残りの全有効パスを探索
   const completedPaths = [];
@@ -308,23 +313,16 @@ function predictDomesticTodayRemainder(todayFlights, todayStr, odptData) {
     const minTurn = curAirport === 'HND' ? 35 : 30;
     const maxTurn = curAirport === 'HND' ? 240 : 180;
 
-    let candidates = Object.values(dayFlights).filter(df => {
+    const candidates = Object.values(dayFlights).filter(df => {
       if (df.origin !== curAirport || df.isCancelled) return false;
       if (/^(Departed|InAir|Arrived|Landed|TakeOff)$/i.test(String(df.status || ''))) return false;
       if (alreadyFlownSet.has(df.flightNo)) return false;
       if (pathFlights.some(pf => pf.flightNo === df.flightNo)) return false;
-
-      // B787系（78P / 788 / 789等）を対象
-      const is78 = Boolean(df.model && (df.model.includes('78') || df.model === '78P' || df.model === '788'));
-      if (!is78) return false;
+      if (!df.model || !modelRegex.test(String(df.model))) return false;
 
       const depM = parseTimeToMinutes(df.actDepTime || df.depTime);
       return depM !== null && depM >= nowMin && depM >= curArrMin + minTurn && depM <= curArrMin + maxTurn;
     });
-
-    // 78P/788を最優先
-    const p78 = candidates.filter(df => df.model === '78P' || df.model === '788' || df.model?.includes('788'));
-    if (p78.length > 0) candidates = p78;
 
     if (candidates.length === 0) {
       completedPaths.push({
@@ -475,11 +473,11 @@ function predictDomesticTodayRemainder(todayFlights, todayStr, odptData) {
 }
 
 // ============================================================================
-// 国内線仕様機（JA819A）の翌日3大プラン予測エンジン
+// 国内線仕様機（JA819A 赤 / JA56AN 青）の翌日3大プラン予測エンジン
 // ============================================================================
-function predictTomorrowDomesticPlans(priorStays, targetDateStr, odptData, history) {
+function predictTomorrowDomesticPlans(priorStays, targetDateStr, odptData, history, modelRegex = /78P|788/) {
   const flights = Object.values(odptData?.dates?.[targetDateStr.replace(/-/g, '')] || {})
-    .filter(f => !f.isCancelled && /78P|788/.test(String(f.model || '')) &&
+    .filter(f => !f.isCancelled && modelRegex.test(String(f.model || '')) &&
       f.origin && f.dest && parseTimeToMinutes(f.depTime) !== null && parseTimeToMinutes(f.arrTime) !== null);
   if (!flights.length || !priorStays.length) return [];
 
@@ -653,6 +651,7 @@ export async function generatePokemonWeeklyPrediction() {
 
     rawJetsData.push({
       ...jetMeta,
+      isPreService: todayStr < (jetMeta.serviceStart || '2000-01-01'),
       flightState,
       currentLocation: curLoc,
       currentFlight: curFl,
@@ -663,45 +662,56 @@ export async function generatePokemonWeeklyPrediction() {
     console.log(`✅ [${flightState}] ${curLoc}`);
   }
 
-  // 国内線（JA819A ポケモン赤）の深層予測
-  const redJet = rawJetsData.find(j => j.id === 'pokemon-red');
-  let domesticPrediction = null;
+  // 国内線（JA819A 赤 / JA56AN 青）の深層予測
+  const tomorrowDate = new Date(jstNow.getTime() + 24 * 3600 * 1000);
+  const tmrStr = `${tomorrowDate.getFullYear()}-${String(tomorrowDate.getMonth() + 1).padStart(2, '0')}-${String(tomorrowDate.getDate()).padStart(2, '0')}`;
 
-  if (redJet) {
-    const observed = redJet.todayFlights.filter(f => f.isLive || f.isLanded);
-    const todayRemainder = predictDomesticTodayRemainder(observed, todayStr, odptData);
+  let snapshots = {};
+  if (fs.existsSync(SNAPSHOT_FILE)) {
+    try {
+      snapshots = JSON.parse(fs.readFileSync(SNAPSHOT_FILE, 'utf-8'));
+    } catch (error) {
+      console.warn(`⚠️ 前夜予想スナップショット読み込み警告: ${error.message}`);
+      snapshots = {};
+    }
+  }
 
-    // 翌日（明日）の予測
-    const tomorrowDate = new Date(jstNow.getTime() + 24 * 3600 * 1000);
-    const tmrStr = `${tomorrowDate.getFullYear()}-${String(tomorrowDate.getMonth() + 1).padStart(2, '0')}-${String(tomorrowDate.getDate()).padStart(2, '0')}`;
-    const tomorrowPlans = predictTomorrowDomesticPlans(todayRemainder.nightStayProbabilities, tmrStr, odptData, redJet.history);
+  const domesticPredictions = {};
+  const dayFlights = odptData?.dates?.[todayStr.replace(/-/g, '')] || {};
 
-    let snapshots = {};
-    if (fs.existsSync(SNAPSHOT_FILE)) {
-      try {
-        snapshots = JSON.parse(fs.readFileSync(SNAPSHOT_FILE, 'utf-8'));
-      } catch (error) {
-        throw new Error(`前夜予想の記録を読み込めません: ${error.message}`);
+  for (const jet of rawJetsData.filter(j => j.type === 'domestic')) {
+    const modelRegex = new RegExp(jet.odptModelPattern || '^(78P|788)$');
+    const observed = jet.todayFlights.filter(f => f.isLive || f.isLanded);
+    const lastKnownAirport = jet.recentFlights.find(f => f.isLanded && f.destCode)?.destCode || 'HND';
+    const todayRemainder = predictDomesticTodayRemainder(observed, todayStr, odptData, modelRegex, lastKnownAirport);
+    const tomorrowPlans = predictTomorrowDomesticPlans(todayRemainder.nightStayProbabilities, tmrStr, odptData, jet.history, modelRegex);
+
+    const snapKey = `${jet.id}:${todayStr}`;
+    const snapTmrKey = `${jet.id}:${tmrStr}`;
+    const previous = snapshots[snapKey] || (jet.id === 'pokemon-red' ? snapshots[todayStr] : null) || null;
+    if (tomorrowPlans.length > 0) {
+      snapshots[snapTmrKey] = { updatedAtIso: new Date().toISOString(), plans: tomorrowPlans };
+      if (jet.id === 'pokemon-red') {
+        snapshots[tmrStr] = snapshots[snapTmrKey];
       }
     }
-    const previous = snapshots[todayStr] || null;
-    if (tomorrowPlans.length > 0) {
-      snapshots[tmrStr] = { updatedAtIso: new Date().toISOString(), plans: tomorrowPlans };
-      fs.writeFileSync(SNAPSHOT_FILE, JSON.stringify(snapshots, null, 2), 'utf-8');
-    }
-    const dayFlights = odptData?.dates?.[todayStr.replace(/-/g, '')] || {};
+
     const todayComparison = (previous?.plans?.[0]?.flights || []).map((flight, index) => {
       const reported = dayFlights[flight.flightNo];
       let update = null;
       if (reported?.isCancelled && reported.status) update = '当日情報で欠航';
-      else if (reported?.status && reported.model && !/78P|788/.test(reported.model)) {
+      else if (reported?.status && reported.model && !modelRegex.test(reported.model)) {
         update = `当日の機種は${reported.model}`;
       }
       const actual = observed[index] || null;
       return { predicted: flight, actual, update };
     });
 
-    domesticPrediction = {
+    domesticPredictions[jet.id] = {
+      id: jet.id,
+      reg: jet.reg,
+      name: jet.name,
+      isPreService: jet.isPreService,
       ...todayRemainder,
       tomorrowDate: tmrStr,
       tomorrowPlans,
@@ -710,13 +720,17 @@ export async function generatePokemonWeeklyPrediction() {
     };
   }
 
+  fs.writeFileSync(SNAPSHOT_FILE, JSON.stringify(snapshots, null, 2), 'utf-8');
+  const domesticPrediction = domesticPredictions['pokemon-red'] || null;
+
   for (const jet of rawJetsData) delete jet.history;
   const result = {
     updatedAt: nowJa,
     updatedAtIso: new Date().toISOString(),
     totalJets: rawJetsData.length,
     jets: rawJetsData,
-    domesticPrediction
+    domesticPrediction,
+    domesticPredictions
   };
 
   fs.mkdirSync(path.dirname(OUTPUT_JSON_FILE), { recursive: true });

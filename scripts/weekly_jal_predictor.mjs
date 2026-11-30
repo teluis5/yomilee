@@ -1,0 +1,454 @@
+#!/usr/bin/env node
+/**
+ * weekly_jal_predictor.mjs
+ * JAL 特別塗装機（JAL Jubilee Express / JA339J / B737-800 `73H`）
+ * リアルタイム運航追跡 ＆ 本日残り便・翌日3大プラン予測エンジン
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execSync } from 'node:child_process';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const YOMILEE_ROOT = path.resolve(__dirname, '..');
+const DATA_DIR = path.join(YOMILEE_ROOT, 'data');
+const SRC_DATA_DIR = path.join(YOMILEE_ROOT, 'src', 'data');
+const JAL_FLEET_STATUS_FILE = path.join(DATA_DIR, 'jal_fleet_status.json');
+const OUTPUT_JSON_FILE = path.join(DATA_DIR, 'jal_weekly_prediction.json');
+const SRC_OUTPUT_JSON_FILE = path.join(SRC_DATA_DIR, 'jal_weekly_prediction.json');
+const SNAPSHOT_FILE = path.join(DATA_DIR, 'jal_prediction_snapshots.json');
+
+export const JAL_SPECIAL_FLEET = [
+  {
+    id: 'jal-jubilee',
+    reg: 'JA339J',
+    name: 'JAL Jubilee Express',
+    nameEn: 'JAL Jubilee Express',
+    type: 'domestic',
+    aircraftType: 'Boeing 737-800',
+    modelCode: 'B738',
+    odptModelPattern: '^(73H|738)$',
+    category: '国内線仕様機',
+    badge: '東京ディズニーシー25周年',
+    theme: '東京ディズニーシー25周年“スパークリング・ジュビリー”特別塗装機',
+    routesSummary: '羽田 / 伊丹 ➔ 三沢 / 大分 / 函館 / 福岡 / 札幌 / 沖縄 等 737-800幹線・地方線',
+    color: '#0284c7',
+    serviceStart: '2026-06-04'
+  }
+];
+
+const AIRPORT_NAMES = {
+  HND: '東京(羽田)', NRT: '東京(成田)', ITM: '大阪(伊丹)', KIX: '大阪(関空)', UKB: '神戸',
+  NGO: '名古屋(中部)', CTS: '札幌(新千歳)', FUK: '福岡', OKA: '沖縄(那覇)', ISG: '石垣',
+  MMY: '宮古', MYJ: '松山', NGS: '長崎', KMJ: '熊本', KOJ: '鹿児島', HIJ: '広島',
+  TAK: '高松', KCZ: '高知', HKD: '函館', AXT: '秋田', AOJ: '青森', MSJ: '三沢',
+  HNA: '花巻', SDJ: '仙台', SYO: '庄内', TOY: '富山', KMQ: '小松', FSZ: '静岡',
+  UBJ: '山口宇部', TKS: '徳島', KMI: '宮崎', OIT: '大分', ASJ: '奄美', HSG: '佐賀',
+  HAC: '八丈島', NTQ: '能登', OKJ: '岡山', IZO: '出雲', YGJ: '米子', AKJ: '旭川',
+  MMB: '女満別', OBO: '帯広', KUH: '釧路', KKJ: '北九州', SHM: '南紀白浜', GAJ: '山形'
+};
+
+function formatAirport(code) {
+  if (!code) return '';
+  return AIRPORT_NAMES[code] ? `${AIRPORT_NAMES[code]} (${code})` : code;
+}
+
+function shortAirportName(code) {
+  if (!code) return '';
+  const fullName = AIRPORT_NAMES[code] || code;
+  return fullName.replace(/東京\(|\)|大阪\(|札幌\(|沖縄\(/g, '').trim();
+}
+
+function parseTimeToMinutes(t) {
+  if (!t || typeof t !== 'string') return null;
+  const m = t.match(/(\d{1,2}):(\d{2})/);
+  if (!m) return null;
+  return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+}
+
+function getTodayJstDateStr() {
+  const now = new Date();
+  const jst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60 * 1000);
+  const yyyy = jst.getFullYear();
+  const mm = String(jst.getMonth() + 1).padStart(2, '0');
+  const dd = String(jst.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+function fetchAircraftFlightsFR24(reg, limit = 40) {
+  const url = `https://api.flightradar24.com/common/v1/flight/list.json?query=${reg}&fetchBy=reg&page=1&limit=${limit}`;
+  try {
+    const cmd = `curl.exe -s -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" "${url}"`;
+    const stdout = execSync(cmd, { encoding: 'utf-8', maxBuffer: 10 * 1024 * 1024, timeout: 15000 });
+    const json = JSON.parse(stdout);
+    return json.result?.response?.data || [];
+  } catch (e) {
+    console.warn(`⚠️ [FR24] ${reg} 取得失敗: ${e.message}`);
+    return [];
+  }
+}
+
+function loadJalOdptData() {
+  if (!fs.existsSync(JAL_FLEET_STATUS_FILE)) return null;
+  try {
+    const data = JSON.parse(fs.readFileSync(JAL_FLEET_STATUS_FILE, 'utf-8'));
+    const updated = Date.parse(data.updatedAt || '');
+    if (Number.isFinite(updated) && Date.now() - updated <= 3 * 60 * 60 * 1000) return data;
+    console.warn('⚠️ JAL機材データが古いため保留します。');
+  } catch {}
+  return null;
+}
+
+function normalizeTo100Percent(items, weightKey = 'weight', minFloor = 5) {
+  if (!items || items.length === 0) return [];
+  const total = items.reduce((sum, it) => sum + (it[weightKey] || 0), 0);
+  if (total <= 0) {
+    const eq = Math.floor(100 / items.length);
+    return items.map((it, idx) => ({ ...it, probability: idx === 0 ? 100 - eq * (items.length - 1) : eq }));
+  }
+  const rawList = items.map((it, index) => {
+    const rawVal = ((it[weightKey] || 0) / total) * 100;
+    const floored = Math.max(minFloor, Math.floor(rawVal));
+    return { ...it, floored, remainder: rawVal - floored, originalIndex: index };
+  });
+  let allocated = rawList.reduce((sum, it) => sum + it.floored, 0);
+  let diff = 100 - allocated;
+  rawList.sort((a, b) => b.remainder - a.remainder);
+  for (let i = 0; i < diff; i++) rawList[i % rawList.length].floored += 1;
+  return rawList.sort((a, b) => a.originalIndex - b.originalIndex).map(it => ({ ...it, probability: it.floored }));
+}
+
+function predictTodayRemainder(todayFlights, todayStr, odptData, modelRegex = /^(73H|738)$/, fallbackAirport = 'HND') {
+  const dKey = todayStr.replace(/-/g, '');
+  const dayFlights = odptData?.dates?.[dKey] || {};
+  const lastFl = todayFlights.length > 0 ? todayFlights[todayFlights.length - 1] : null;
+  const nowJst = new Date(Date.now() + 9 * 3600 * 1000);
+  const nowMin = nowJst.getUTCHours() * 60 + nowJst.getUTCMinutes();
+
+  if (!lastFl || Object.keys(dayFlights).length === 0) {
+    const stayCode = fallbackAirport || 'HND';
+    const stayName = shortAirportName(stayCode);
+    const confirmedIdle = !lastFl && nowMin >= 1230;
+    return {
+      nightStayName: confirmedIdle ? `${stayName} (確定)` : `${stayName} (待機見込)`,
+      nightStayCode: stayCode,
+      isNightStayConfirmed: confirmedIdle,
+      nightStayProbabilities: [{ airport: stayName, code: stayCode, probability: 100 }],
+      predictedRemainingToday: [],
+      todayPlans: []
+    };
+  }
+
+  const startAirport = lastFl.destCode;
+  const startArrMin = parseTimeToMinutes(lastFl.arrTime) ?? 900;
+  const alreadyFlownSet = new Set(todayFlights.map(f => f.flightNo));
+  const completedPaths = [];
+
+  function dfs(curAirport, curArrMin, pathFlights, pathWeight, depth) {
+    if (depth >= 4 || curArrMin >= 1380) {
+      completedPaths.push({ remFlights: [...pathFlights], finalStayCode: curAirport, weight: pathWeight });
+      return;
+    }
+    if ((curAirport === 'HND' || curAirport === 'ITM') && curArrMin >= 1080) {
+      const factor = curArrMin >= 1200 ? 2.5 : (curArrMin >= 1140 ? 1.0 : 0.45);
+      completedPaths.push({ remFlights: [...pathFlights], finalStayCode: curAirport, weight: pathWeight * factor });
+    }
+    const minTurn = curAirport === 'HND' ? 35 : 30;
+    const maxTurn = curAirport === 'HND' ? 240 : 180;
+    const candidates = Object.values(dayFlights).filter(df => {
+      if (df.origin !== curAirport || df.isCancelled) return false;
+      if (/^(Departed|InAir|Arrived|Landed|TakeOff)$/i.test(String(df.status || ''))) return false;
+      if (alreadyFlownSet.has(df.flightNo)) return false;
+      if (pathFlights.some(pf => pf.flightNo === df.flightNo)) return false;
+      if (!df.model || !modelRegex.test(String(df.model))) return false;
+      const depM = parseTimeToMinutes(df.actDepTime || df.depTime);
+      return depM !== null && depM >= nowMin && depM >= curArrMin + minTurn && depM <= curArrMin + maxTurn;
+    });
+
+    if (candidates.length === 0) {
+      completedPaths.push({ remFlights: [...pathFlights], finalStayCode: curAirport, weight: pathWeight * 0.6 });
+      return;
+    }
+    for (const df of candidates.slice(0, 4)) {
+      const depM = parseTimeToMinutes(df.depTime) ?? (curArrMin + 50);
+      const arrM = parseTimeToMinutes(df.arrTime) ?? (depM + 85);
+      const turn = depM - curArrMin;
+      let edgeWeight = turn >= 45 && turn <= 85 ? 1.8 : (turn > 120 ? 0.35 : 1.0);
+      const nextFlightObj = {
+        flightNo: df.flightNo,
+        orig: df.origin,
+        dest: df.dest,
+        origCode: df.origin,
+        destCode: df.dest,
+        route: `${AIRPORT_NAMES[df.origin] || df.origin} ➔ ${AIRPORT_NAMES[df.dest] || df.dest}`,
+        depTime: df.depTime,
+        arrTime: df.arrTime,
+        time: `${df.depTime}発 - ${df.arrTime}着`,
+        model: df.model
+      };
+      dfs(df.dest, arrM, [...pathFlights, nextFlightObj], pathWeight * edgeWeight, depth + 1);
+    }
+  }
+
+  dfs(startAirport, startArrMin, [], 1.0, 0);
+
+  if (completedPaths.length === 0) {
+    const stayName = shortAirportName(startAirport);
+    return {
+      nightStayName: `${stayName} (確定)`,
+      nightStayCode: startAirport,
+      isNightStayConfirmed: true,
+      nightStayProbabilities: [{ airport: stayName, code: startAirport, probability: 100 }],
+      predictedRemainingToday: [],
+      todayPlans: []
+    };
+  }
+
+  const stayWeightMap = new Map();
+  for (const p of completedPaths) {
+    stayWeightMap.set(p.finalStayCode, (stayWeightMap.get(p.finalStayCode) || 0) + p.weight);
+  }
+  const rawStayItems = [...stayWeightMap.entries()]
+    .map(([code, weight]) => ({ code, airport: shortAirportName(code), weight }))
+    .sort((a, b) => b.weight - a.weight)
+    .slice(0, 4);
+  const nightStayProbabilities = normalizeTo100Percent(rawStayItems, 'weight', 5);
+  const topStay = nightStayProbabilities[0];
+
+  const pathMap = new Map();
+  for (const p of completedPaths) {
+    const key = `${p.remFlights.map(f => f.flightNo).join('>')}|${p.finalStayCode}`;
+    if (!pathMap.has(key)) pathMap.set(key, { ...p });
+    else pathMap.get(key).weight += p.weight;
+  }
+  const uniquePaths = [...pathMap.values()].sort((a, b) => b.weight - a.weight);
+  const bestPath = uniquePaths[0];
+  const predictedRemainingToday = (bestPath?.remFlights || []).map((rf, idx) => ({
+    ...rf,
+    time: `${rf.depTime}発 - ${rf.arrTime}着 (予想)`,
+    status: idx === bestPath.remFlights.length - 1 ? `予想 (${topStay.airport}泊候補)` : '後続便候補',
+    isPredicted: true
+  }));
+
+  const isNightStayConfirmed = nightStayProbabilities.length === 1 && topStay.probability === 100 && (uniquePaths[0]?.remFlights?.length || 0) === 0;
+  return {
+    nightStayName: isNightStayConfirmed ? `${topStay.airport} (確定)` : `${topStay.airport} (${topStay.probability}%)`,
+    nightStayCode: topStay.code,
+    isNightStayConfirmed,
+    nightStayProbabilities,
+    predictedRemainingToday,
+    todayPlans: []
+  };
+}
+
+function predictTomorrowPlans(priorStays, targetDateStr, odptData, history, modelRegex = /^(73H|738)$/) {
+  const flights = Object.values(odptData?.dates?.[targetDateStr.replace(/-/g, '')] || {})
+    .filter(f => !f.isCancelled && modelRegex.test(String(f.model || '')) &&
+      f.origin && f.dest && parseTimeToMinutes(f.depTime) !== null && parseTimeToMinutes(f.arrTime) !== null);
+  if (!flights.length || !priorStays.length) return [];
+
+  const counts = new Map();
+  const transitions = new Map();
+  const past = history.filter(f => f.dateJst < targetDateStr && (f.isLanded || f.isLive))
+    .sort((a, b) => a.dateJst.localeCompare(b.dateJst) || a.depTime.localeCompare(b.depTime));
+  for (let i = 0; i < past.length; i++) {
+    const f = past[i];
+    counts.set(f.flightNo, (counts.get(f.flightNo) || 0) + 1);
+    const prev = past[i - 1];
+    if (prev && prev.dateJst === f.dateJst && prev.destCode === f.origCode) {
+      const k = `${prev.flightNo}>${f.flightNo}`;
+      transitions.set(k, (transitions.get(k) || 0) + 1);
+    }
+  }
+
+  const completed = [];
+  for (const stay of priorStays) {
+    const morning = flights.filter(f => f.origin === stay.code &&
+      parseTimeToMinutes(f.depTime) >= 360 && parseTimeToMinutes(f.depTime) <= 660);
+    const morningWeights = morning.map(f => ({ flights: [f], weight: 1 + Math.min(counts.get(f.flightNo) || 0, 5) }));
+    const totalW = morningWeights.reduce((s, it) => s + it.weight, 0);
+    let beam = morningWeights.map(it => ({ flights: it.flights, score: (stay.probability / 100) * it.weight / totalW }))
+      .sort((a, b) => b.score - a.score).slice(0, 12);
+
+    for (let step = 1; step < 8 && beam.length; step++) {
+      const nextBeam = [];
+      for (const state of beam) {
+        const last = state.flights[state.flights.length - 1];
+        const arrival = parseTimeToMinutes(last.arrTime);
+        if (arrival >= 1020) completed.push(state);
+        const next = flights.filter(f => {
+          const dep = parseTimeToMinutes(f.depTime);
+          const turn = dep - arrival;
+          return f.origin === last.dest && turn >= (last.dest === 'HND' ? 35 : 30) &&
+            turn <= (last.dest === 'HND' ? 270 : 180) && !state.flights.some(p => p.flightNo === f.flightNo);
+        }).map(f => {
+          const turn = parseTimeToMinutes(f.depTime) - arrival;
+          const tr = transitions.get(`${last.flightNo}>${f.flightNo}`) || 0;
+          return { flight: f, weight: (1 + Math.min(tr, 5)) * (turn <= 90 ? 1.5 : 1) };
+        }).sort((a, b) => b.weight - a.weight).slice(0, 8);
+        if (!next.length) { completed.push(state); continue; }
+        const tot = next.reduce((s, it) => s + it.weight, 0);
+        for (const it of next) nextBeam.push({ flights: [...state.flights, it.flight], score: state.score * it.weight / tot });
+      }
+      beam = nextBeam.sort((a, b) => b.score - a.score).slice(0, 24);
+    }
+    completed.push(...beam);
+  }
+
+  const seen = new Set();
+  const candidates = completed.sort((a, b) => b.score - a.score).filter(p => {
+    const k = p.flights.map(f => f.flightNo).join('>');
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  }).slice(0, 3);
+  const normalized = normalizeTo100Percent(candidates, 'score', 0);
+
+  return normalized.map((plan, idx) => {
+    const pathF = plan.flights;
+    const routeSummary = [pathF[0].origin, ...pathF.map(f => f.dest)].map(shortAirportName).join(' ➔ ');
+    return {
+      planId: `tomorrow-plan-${idx + 1}`,
+      planName: `プラン${['A', 'B', 'C'][idx]}`,
+      stayCode: pathF[pathF.length - 1].dest,
+      rank: ['本命', '候補', '候補'][idx],
+      probability: plan.probability,
+      routeSummary,
+      flights: pathF.map((f, i) => ({
+        step: `第${i + 1}便`,
+        flightNo: f.flightNo,
+        orig: f.origin,
+        dest: f.dest,
+        route: `${AIRPORT_NAMES[f.origin] || f.origin} ➔ ${AIRPORT_NAMES[f.dest] || f.dest}`,
+        time: `${f.depTime}発 - ${f.arrTime}着`,
+        tag: '予想'
+      }))
+    };
+  });
+}
+
+export async function generateJalWeeklyPrediction() {
+  console.log('⚡ === JAL 特別塗装機 (Jubilee Express) 追跡＆週間予測エンジン ===');
+  const now = new Date();
+  const jstNow = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60 * 1000);
+  const nowJa = `${jstNow.getFullYear()}年${jstNow.getMonth() + 1}月${jstNow.getDate()}日 ${String(jstNow.getHours()).padStart(2, '0')}:${String(jstNow.getMinutes()).padStart(2, '0')}`;
+  const todayStr = getTodayJstDateStr();
+  const odptData = loadJalOdptData();
+  const rawJetsData = [];
+
+  for (const jetMeta of JAL_SPECIAL_FLEET) {
+    process.stdout.write(`📡 [${jetMeta.reg}] ${jetMeta.name} の最新フライトを取得中... `);
+    const rawFls = fetchAircraftFlightsFR24(jetMeta.reg, 40);
+    const todayFlights = [];
+    const recentFlights = [];
+    let curFl = null;
+    let flightState = '確認中';
+    let curLoc = '確認中';
+
+    for (const f of rawFls) {
+      const flightNo = f.identification?.number?.default || f.identification?.callsign || '';
+      const orig = f.airport?.origin?.code?.iata || '';
+      const dest = f.airport?.destination?.code?.iata || '';
+      const statusText = f.status?.text || '';
+      const isLanded = Boolean(f.time?.real?.arrival) || /Landed/i.test(statusText);
+      const isLive = !isLanded && Boolean(f.time?.real?.departure);
+      const depTs = f.time?.real?.departure || f.time?.scheduled?.departure || f.time?.estimated?.departure;
+      const arrTs = f.time?.real?.arrival || f.time?.scheduled?.arrival || f.time?.estimated?.arrival;
+      const depStr = depTs ? new Date(depTs * 1000 + 9 * 3600 * 1000).toISOString().substr(11, 5) : '';
+      const arrStr = arrTs ? new Date(arrTs * 1000 + 9 * 3600 * 1000).toISOString().substr(11, 5) : '';
+      const dateStr = depTs ? new Date(depTs * 1000 + 9 * 3600 * 1000).toISOString().substr(0, 10) : '';
+
+      const flObj = {
+        flightNo, origin: orig, dest, originName: formatAirport(orig), destinationName: formatAirport(dest),
+        origCode: orig, destCode: dest, route: `${AIRPORT_NAMES[orig] || orig} ➔ ${AIRPORT_NAMES[dest] || dest}`,
+        depTime: depStr, arrTime: arrStr, timeRange: `${depStr} - ${arrStr}`, dateJst: dateStr,
+        status: statusText, isLive, isLanded, isToday: dateStr === todayStr
+      };
+      if (flObj.isToday) todayFlights.push(flObj);
+      recentFlights.push(flObj);
+      if (isLive && !curFl) {
+        curFl = flObj;
+        flightState = '飛行中 🟢';
+        curLoc = `${formatAirport(orig)} ➔ ${formatAirport(dest)}`;
+      }
+    }
+
+    const landedFlights = todayFlights.filter(f => f.isLanded);
+    if (!curFl && landedFlights.length > 0) {
+      const last = landedFlights[0];
+      curLoc = formatAirport(last.dest);
+      flightState = '着陸済・駐機中 🟡';
+    } else if (!curFl && recentFlights.length > 0) {
+      const lastRecent = recentFlights.find(f => f.isLanded && f.destCode);
+      if (lastRecent) {
+        curLoc = formatAirport(lastRecent.destCode);
+        flightState = '駐機待機中 🟡';
+      }
+    }
+
+    rawJetsData.push({
+      ...jetMeta,
+      flightState,
+      currentLocation: curLoc,
+      currentFlight: curFl,
+      todayFlights: todayFlights.reverse(),
+      recentFlights: recentFlights.slice(0, 6),
+      history: recentFlights
+    });
+    console.log(`✅ [${flightState}] ${curLoc}`);
+  }
+
+  const tomorrowDate = new Date(jstNow.getTime() + 24 * 3600 * 1000);
+  const tmrStr = `${tomorrowDate.getFullYear()}-${String(tomorrowDate.getMonth() + 1).padStart(2, '0')}-${String(tomorrowDate.getDate()).padStart(2, '0')}`;
+  let snapshots = {};
+  if (fs.existsSync(SNAPSHOT_FILE)) {
+    try { snapshots = JSON.parse(fs.readFileSync(SNAPSHOT_FILE, 'utf-8')); } catch {}
+  }
+
+  const domesticPredictions = {};
+  for (const jet of rawJetsData) {
+    const modelRegex = new RegExp(jet.odptModelPattern || '^(73H|738)$');
+    const observed = jet.todayFlights.filter(f => f.isLive || f.isLanded);
+    const lastKnownAirport = jet.recentFlights.find(f => f.isLanded && f.destCode)?.destCode || 'HND';
+    const todayRemainder = predictTodayRemainder(observed, todayStr, odptData, modelRegex, lastKnownAirport);
+    const tomorrowPlans = predictTomorrowPlans(todayRemainder.nightStayProbabilities, tmrStr, odptData, jet.history, modelRegex);
+    if (tomorrowPlans.length > 0) {
+      snapshots[`${jet.id}:${tmrStr}`] = { updatedAtIso: new Date().toISOString(), plans: tomorrowPlans };
+    }
+    domesticPredictions[jet.id] = {
+      id: jet.id,
+      reg: jet.reg,
+      name: jet.name,
+      ...todayRemainder,
+      tomorrowDate: tmrStr,
+      tomorrowPlans
+    };
+  }
+
+  fs.writeFileSync(SNAPSHOT_FILE, JSON.stringify(snapshots, null, 2), 'utf-8');
+  for (const jet of rawJetsData) delete jet.history;
+
+  const result = {
+    updatedAt: nowJa,
+    updatedAtIso: new Date().toISOString(),
+    totalJets: rawJetsData.length,
+    jets: rawJetsData,
+    domesticPredictions
+  };
+  fs.mkdirSync(path.dirname(OUTPUT_JSON_FILE), { recursive: true });
+  fs.writeFileSync(OUTPUT_JSON_FILE, JSON.stringify(result, null, 2), 'utf-8');
+  if (fs.existsSync(SRC_DATA_DIR)) {
+    fs.writeFileSync(SRC_OUTPUT_JSON_FILE, JSON.stringify(result, null, 2), 'utf-8');
+  }
+  console.log(`💾 JAL予測データを保存しました: ${OUTPUT_JSON_FILE}`);
+  return result;
+}
+
+if (process.argv[1] && process.argv[1].endsWith('weekly_jal_predictor.mjs')) {
+  generateJalWeeklyPrediction().catch(err => {
+    console.error('Fatal Error:', err);
+    process.exit(1);
+  });
+}
