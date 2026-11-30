@@ -9,6 +9,9 @@ import { defineConfig, fontProviders } from 'astro/config';
 export default defineConfig({
 	site: 'https://yomileeblog.com',
 	trailingSlash: 'always',
+	redirects: {
+		'/blog/chiikawa-jet-smartphone-photo/': 'https://teluis.com/blog/chiikawa-jet-smartphone-photo/',
+	},
 	build: {
 		inlineStylesheets: 'always',
 	},
