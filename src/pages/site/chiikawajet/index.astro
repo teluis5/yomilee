@@ -428,7 +428,41 @@ const pageSchema = {
 					<span class="sec-sub-note">{updatedAt}時点</span>
 				</div>
 				<p class="tomorrow-disclaimer">掲載便は予想です。機材変更などで実際の運航と異なる場合があります。</p>
-				{(tomorrowData as any).idleResumeNote && (
+				{(tomorrowData as any).idleResumeAnalysis ? (
+					<div class="peer-resume-card">
+						<div class="peer-resume-head">
+							<span class="peer-resume-badge">休止明け復帰見込み {(tomorrowData as any).idleResumeAnalysis.resumeProbabilityPct}%</span>
+							<strong class="peer-resume-verdict">{(tomorrowData as any).idleResumeAnalysis.resumeVerdict}</strong>
+						</div>
+						<p class="peer-resume-note">{(tomorrowData as any).idleResumeAnalysis.summaryNote}</p>
+						<div class="peer-metrics-grid">
+							<div class="peer-metric">
+								<span class="pm-label">本日稼働の他76P</span>
+								<b class="pm-val">{(tomorrowData as any).idleResumeAnalysis.activePeerCount}機</b>
+							</div>
+							<div class="peer-metric">
+								<span class="pm-label">今夜羽田泊の他機体</span>
+								<b class="pm-val">{(tomorrowData as any).idleResumeAnalysis.estimatedPeerHndStays}機</b>
+							</div>
+							<div class="peer-metric">
+								<span class="pm-label">明朝羽田発76P枠</span>
+								<b class="pm-val">{(tomorrowData as any).idleResumeAnalysis.tomorrowMorningHndDemand}枠</b>
+							</div>
+						</div>
+						{((tomorrowData as any).idleResumeAnalysis.peerSummaries || []).length > 0 && (
+							<details class="peer-list-details">
+								<summary>本日の同型機（76P）稼働状況を見る（{(tomorrowData as any).idleResumeAnalysis.peerSummaries.length}機）</summary>
+								<div class="peer-chips">
+									{((tomorrowData as any).idleResumeAnalysis.peerSummaries || []).map((peer: any) => (
+										<span class={`peer-chip ${peer.isEveningFinal && peer.lastDest === 'HND' ? 'is-hnd' : ''}`}>
+											<b>{peer.reg}</b> {peer.statusLabel}
+										</span>
+									))}
+								</div>
+							</details>
+						)}
+					</div>
+				) : (tomorrowData as any).idleResumeNote && (
 					<p class="tomorrow-idle-note">{(tomorrowData as any).idleResumeNote}</p>
 				)}
 				{tomorrowData.pendingNightStayNote && <p class="tomorrow-note">{tomorrowData.pendingNightStayNote}</p>}
@@ -1138,6 +1172,92 @@ const pageSchema = {
 		border-radius: 8px;
 		padding: 0.6rem 0.85rem;
 		margin: 0 0 0.85rem;
+	}
+	/* 同型機(76P)フリート需給＆休止明け復帰見通しカード */
+	.peer-resume-card {
+		background: #f8fbff;
+		border: 1.5px solid #bfdbfe;
+		border-radius: 12px;
+		padding: 0.95rem 1.1rem;
+		margin: 0.5rem 0 1rem;
+	}
+	.peer-resume-head {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		flex-wrap: wrap;
+		margin-bottom: 0.45rem;
+	}
+	.peer-resume-badge {
+		background: #0f2d59;
+		color: #f8d37e;
+		font-size: 0.76rem;
+		font-weight: 800;
+		padding: 0.2rem 0.7rem;
+		border-radius: 999px;
+	}
+	.peer-resume-verdict {
+		font-size: 0.95rem;
+		color: #0f2d59;
+	}
+	.peer-resume-note {
+		font-size: 0.82rem;
+		line-height: 1.55;
+		color: #334155;
+		margin: 0 0 0.7rem;
+	}
+	.peer-metrics-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.5rem;
+	}
+	.peer-metric {
+		background: #ffffff;
+		border: 1px solid #dbeafe;
+		border-radius: 8px;
+		padding: 0.5rem 0.65rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+	}
+	.pm-label {
+		font-size: 0.7rem;
+		font-weight: 700;
+		color: #64748b;
+	}
+	.pm-val {
+		font-size: 1rem;
+		font-weight: 800;
+		color: #0f2d59;
+	}
+	.peer-list-details {
+		margin-top: 0.65rem;
+		font-size: 0.8rem;
+		color: #475569;
+	}
+	.peer-list-details summary {
+		cursor: pointer;
+		font-weight: 700;
+		color: #0369a1;
+	}
+	.peer-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin-top: 0.5rem;
+	}
+	.peer-chip {
+		background: #ffffff;
+		border: 1px solid #e2e8f0;
+		border-radius: 6px;
+		padding: 0.25rem 0.55rem;
+		font-size: 0.76rem;
+		color: #334155;
+	}
+	.peer-chip.is-hnd {
+		background: #eff6ff;
+		border-color: #93c5fd;
+		color: #0f2d59;
 	}
 	.unassigned-title {
 		font-size: 1rem !important;

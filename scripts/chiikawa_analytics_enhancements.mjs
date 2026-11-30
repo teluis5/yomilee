@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { execSync } from 'node:child_process';
 import { atomicWriteFileSync } from './file_safety.mjs';
 
 function normalizeFlightNo(raw) {
@@ -782,4 +783,303 @@ export function summarizeFailureBreakdown(evalRecords) {
     };
   }
   return result;
+}
+
+// ============================================================================
+// 6. 他76P同型機フリート需給による休止明け（復帰）判定 ＆ 競合枠調整
+// ============================================================================
+const ANA_PEER_76P_REGS = [
+  'JA608A', 'JA610A', 'JA611A', 'JA612A',
+  'JA614A', 'JA615A', 'JA616A', 'JA617A', 'JA618A'
+];
+
+const PEER_AIRPORT_SHORT = {
+  HND: '羽田', ITM: '伊丹', KIX: '関空', CTS: '新千歳', FUK: '福岡',
+  NGO: '中部', OKA: '那覇', HIJ: '広島', NGS: '長崎', MYJ: '松山',
+  KOJ: '鹿児島', KMJ: '熊本', KMI: '宮崎', HKD: '函館', MMY: '宮古', ISG: '石垣'
+};
+
+function toJstDateStrFromEpoch(sec) {
+  if (!sec) return '';
+  const jst = new Date(sec * 1000 + 9 * 60 * 60 * 1000);
+  return jst.toISOString().slice(0, 10);
+}
+
+function toJstTimeStrFromEpoch(sec) {
+  if (!sec) return '';
+  const jst = new Date(sec * 1000 + 9 * 60 * 60 * 1000);
+  return jst.toISOString().slice(11, 16);
+}
+
+/**
+ * ANA国内線76Pの他機体（JA609A除く9機）の本日リアルタイム状況を取得（15分キャッシュ付き）。
+ * 通常稼働日には呼ばず、JA609Aが休止中（0便）のときのみ軽量に実行する。
+ */
+export function fetchPeer76PFleetSnapshot(todayStr, cacheFilePath, options = {}) {
+  const ttlMs = options.ttlMs ?? 15 * 60 * 1000;
+  const force = Boolean(options.force);
+
+  if (!force && cacheFilePath && fs.existsSync(cacheFilePath)) {
+    try {
+      const cached = JSON.parse(fs.readFileSync(cacheFilePath, 'utf-8'));
+      const age = Date.now() - Date.parse(cached.fetchedAt || '');
+      if (cached.dateStr === todayStr && Number.isFinite(age) && age >= 0 && age < ttlMs && Array.isArray(cached.peers)) {
+        return cached;
+      }
+    } catch {}
+  }
+
+  const peers = [];
+  for (const reg of ANA_PEER_76P_REGS) {
+    const url = `https://api.flightradar24.com/common/v1/flight/list.json?query=${reg}&fetchBy=reg&page=1&limit=8`;
+    let rawFlights = [];
+    try {
+      const cmd = `curl.exe -s -m 10 -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" "${url}"`;
+      const stdout = execSync(cmd, { encoding: 'utf-8', maxBuffer: 5 * 1024 * 1024 });
+      rawFlights = JSON.parse(stdout)?.result?.response?.data || [];
+    } catch {
+      peers.push({ reg, fetchError: true, isActiveToday: false, todayFlights: [], lastActiveDate: null });
+      continue;
+    }
+
+    const todayFlights = [];
+    let lastActiveDate = null;
+    let lastHistoricalFlight = null;
+
+    for (const f of rawFlights) {
+      const fno = normalizeFlightNo(f?.identification?.number?.default || f?.identification?.callsign || '');
+      if (!fno || !fno.startsWith('NH')) continue;
+      const orig = f?.airport?.origin?.code?.iata || '';
+      const dest = f?.airport?.destination?.code?.iata || '';
+      const depTs = f?.time?.scheduled?.departure || f?.time?.real?.departure || 0;
+      const arrTs = f?.time?.scheduled?.arrival || f?.time?.estimated?.arrival || f?.time?.real?.arrival || 0;
+      if (!depTs) continue;
+      const dStr = toJstDateStrFromEpoch(depTs);
+      const depTime = toJstTimeStrFromEpoch(depTs);
+      const arrTime = toJstTimeStrFromEpoch(arrTs);
+      const statusText = f?.status?.text || '';
+      const rec = { flightNo: fno, orig, dest, dateStr: dStr, depTime, arrTime, statusText };
+
+      if (dStr === todayStr) {
+        todayFlights.push(rec);
+      } else if (dStr < todayStr && !lastActiveDate) {
+        lastActiveDate = dStr;
+        lastHistoricalFlight = rec;
+      }
+    }
+
+    todayFlights.sort((a, b) => (parseTimeToMinutes(a.depTime) ?? 0) - (parseTimeToMinutes(b.depTime) ?? 0));
+    const isActiveToday = todayFlights.length > 0;
+    const lastToday = isActiveToday ? todayFlights[todayFlights.length - 1] : null;
+    const lastArrMin = lastToday ? parseTimeToMinutes(lastToday.arrTime || lastToday.depTime) : null;
+    const isEveningFinal = lastArrMin !== null && lastArrMin >= 1080; // 18:00以降の最終到着
+
+    peers.push({
+      reg,
+      fetchError: false,
+      isActiveToday,
+      todayFlightsCount: todayFlights.length,
+      lastFlightNo: lastToday?.flightNo || lastHistoricalFlight?.flightNo || null,
+      lastOrig: lastToday?.orig || lastHistoricalFlight?.orig || null,
+      lastDest: lastToday?.dest || lastHistoricalFlight?.dest || null,
+      lastDepTime: lastToday?.depTime || null,
+      lastArrTime: lastToday?.arrTime || null,
+      isEveningFinal,
+      lastActiveDate: isActiveToday ? todayStr : lastActiveDate,
+      todayRouteBrief: todayFlights.map(x => `${x.flightNo}(${PEER_AIRPORT_SHORT[x.orig] || x.orig}→${PEER_AIRPORT_SHORT[x.dest] || x.dest})`).join(' / ')
+    });
+  }
+
+  const snapshot = {
+    dateStr: todayStr,
+    fetchedAt: new Date().toISOString(),
+    peers
+  };
+
+  if (cacheFilePath) {
+    try {
+      atomicWriteFileSync(cacheFilePath, JSON.stringify(snapshot, null, 2), 'utf-8');
+    } catch {}
+  }
+  return snapshot;
+}
+
+/**
+ * 他76P同型機のリアルタイム状況・ODPT需給・地上目撃（沖止め vs 整備場）を統合して
+ * 翌日の休止明け復帰確率と他機体競合倍率を算出する。
+ */
+export function evaluateIdleResumeWithPeers(
+  peerSnapshot,
+  todayStr,
+  tomorrowDateStr,
+  anaFleetData,
+  learnedModel,
+  groundSighting = null,
+  idleDays = 1
+) {
+  const peers = peerSnapshot?.peers || [];
+  const activePeers = peers.filter(p => p.isActiveToday);
+  const inactivePeers = peers.filter(p => !p.isActiveToday && !p.fetchError);
+
+  // 1. 明日（tomorrowDateStr）の羽田発76P朝枠需要（09:30以前＝羽田泊必須枠、11:30以前＝午前参考枠）
+  const tmrKey = String(tomorrowDateStr || '').replace(/-/g, '');
+  const tmrDayMap = anaFleetData?.dates?.[tmrKey] || {};
+  const tmrHnd76PAll = Object.values(tmrDayMap).filter(f => f && !f.isCancelled && f.origin === 'HND' && f.is76P);
+  const tmrMorningFlights = tmrHnd76PAll
+    .filter(f => {
+      const dm = parseTimeToMinutes(f.depTime);
+      return dm !== null && dm >= 360 && dm <= 570; // 06:00〜09:30
+    })
+    .sort((a, b) => (parseTimeToMinutes(a.depTime) ?? 0) - (parseTimeToMinutes(b.depTime) ?? 0));
+  const tmrMorningDemand = tmrMorningFlights.length;
+
+  // 2. 本日ODPT 76Pの夜間羽田到着便数（18:00〜23:30羽田着＝今夜羽田泊となる総機数の物理目安）
+  const todayKey = String(todayStr || '').replace(/-/g, '');
+  const todayDayMap = anaFleetData?.dates?.[todayKey] || {};
+  const todayEveningHndArrivals = Object.values(todayDayMap).filter(f => {
+    if (!f || f.isCancelled || f.dest !== 'HND' || !f.is76P) return false;
+    const am = parseTimeToMinutes(f.arrTime || f.actArrTime);
+    return am !== null && am >= 1080; // 18:00以降羽田着
+  });
+  // 18:00以降羽田着のうち、19:00以降に再び羽田発へ出ていく地方泊便を差し引いた純羽田泊数（下限0）
+  const todayLateHndDeps = Object.values(todayDayMap).filter(f => {
+    if (!f || f.isCancelled || f.origin !== 'HND' || !f.is76P) return false;
+    const dm = parseTimeToMinutes(f.depTime);
+    return dm !== null && dm >= 1140; // 19:00以降羽田発（地方泊行き）
+  });
+
+  // 3. FR24実測による他機体の宿泊先分類
+  const confirmedHndPeers = activePeers.filter(p => p.isEveningFinal && p.lastDest === 'HND');
+  const confirmedRegionalPeers = activePeers.filter(p => p.isEveningFinal && p.lastDest && p.lastDest !== 'HND');
+  const inProgressPeers = activePeers.filter(p => !p.isEveningFinal);
+
+  // 夜間（確定機が多いとき）はFR24実測を重視、昼間はODPTの夜間羽田着見込数と整合をとって推定
+  const odptNetHndStayPeers = Math.max(0, todayEveningHndArrivals.length - Math.max(0, todayLateHndDeps.length - 1));
+  const hasEveningConfirmation = confirmedHndPeers.length + confirmedRegionalPeers.length >= Math.max(2, Math.floor(activePeers.length * 0.6));
+  const estimatedPeerHndStays = hasEveningConfirmation
+    ? confirmedHndPeers.length
+    : Math.max(confirmedHndPeers.length, Math.min(activePeers.length, odptNetHndStayPeers));
+
+  // 4. 需給バランス ＆ 地上目撃（沖止め vs 整備場）による復帰確率判定
+  const gsStatus = groundSighting?.status || 'unknown';
+  const surplus = estimatedPeerHndStays - tmrMorningDemand; // <0: 羽田枠不足(復帰濃厚), 0: 均衡, >0: 他機体余剰
+  let resumeProbabilityPct = 65;
+  let resumeVerdict = '復帰有力';
+  let balanceLabel = '需給均衡';
+
+  if (surplus < 0) {
+    balanceLabel = `他機体不足（羽田泊見込${estimatedPeerHndStays}機 ＜ 明朝${tmrMorningDemand}枠）`;
+  } else if (surplus === 0) {
+    balanceLabel = `需給均衡（羽田泊見込${estimatedPeerHndStays}機 ＝ 明朝${tmrMorningDemand}枠）`;
+  } else {
+    balanceLabel = `羽田やや余剰（羽田泊見込${estimatedPeerHndStays}機 ＞ 明朝${tmrMorningDemand}枠）`;
+  }
+
+  if (gsStatus === 'hangar') {
+    resumeProbabilityPct = surplus < 0 ? 40 : 25;
+    resumeVerdict = '整備運休継続の可能性高';
+  } else if (gsStatus === 'remote_stand') {
+    if (surplus < 0) {
+      resumeProbabilityPct = 92;
+      resumeVerdict = '明日復帰 濃厚';
+    } else if (surplus === 0) {
+      resumeProbabilityPct = 78;
+      resumeVerdict = '明日復帰 有力';
+    } else if (surplus === 1) {
+      resumeProbabilityPct = 65;
+      resumeVerdict = '明日復帰 やや有力（玉突き交代）';
+    } else {
+      resumeProbabilityPct = 50;
+      resumeVerdict = '五分五分（玉突き交代次第）';
+    }
+  } else {
+    if (surplus < 0) {
+      resumeProbabilityPct = 75;
+      resumeVerdict = '復帰有力（他機体不足）';
+    } else if (surplus === 0) {
+      resumeProbabilityPct = 58;
+      resumeVerdict = '復帰やや有力（整備確認要）';
+    } else {
+      resumeProbabilityPct = 42;
+      resumeVerdict = '待機・整備継続の可能性あり';
+    }
+  }
+
+  // 5. 他機体の羽田着便との競合倍率（ソフト二部マッチング）
+  // 既に羽田泊が確定した他機体の前夜到着便が、明日朝の特定便と強い固定ペアを持つ場合は他機体占有とみなしてソフト減衰
+  const peerCompetitionMultipliers = {};
+  const arrTrans = learnedModel?.overnightArrivalTransitions?.['HND'] || {};
+  if (confirmedHndPeers.length > 0 && tmrMorningFlights.length >= 2) {
+    const claimScores = {};
+    for (const mf of tmrMorningFlights) {
+      claimScores[mf.flightNo] = 0;
+    }
+    for (const peer of confirmedHndPeers) {
+      if (!peer.lastFlightNo) continue;
+      const tMap = arrTrans[peer.lastFlightNo];
+      if (!tMap) continue;
+      const tot = Object.values(tMap).reduce((a, b) => a + b, 0);
+      if (tot < 3) continue;
+      for (const mf of tmrMorningFlights) {
+        const rate = (tMap[mf.flightNo] || 0) / tot;
+        claimScores[mf.flightNo] = Math.max(claimScores[mf.flightNo] || 0, rate);
+      }
+    }
+    const vals = Object.values(claimScores);
+    const maxClaim = Math.max(...vals, 0);
+    if (maxClaim >= 0.25) {
+      const avgClaim = vals.reduce((a, b) => a + b, 0) / vals.length;
+      for (const mf of tmrMorningFlights) {
+        const diff = (claimScores[mf.flightNo] || 0) - avgClaim;
+        // 他機体が強く吸い込む便は 0.84〜0.98 へソフト減衰、競合が弱い残余枠は 1.02〜1.16 へソフト加点
+        const mult = Math.max(0.84, Math.min(1.16, 1.0 - diff * 0.45));
+        peerCompetitionMultipliers[mf.flightNo] = Number(mult.toFixed(3));
+      }
+    }
+  }
+
+  const peerSummaries = activePeers.map(p => ({
+    reg: p.reg,
+    lastFlightNo: p.lastFlightNo,
+    lastDest: p.lastDest,
+    lastDestName: PEER_AIRPORT_SHORT[p.lastDest] || p.lastDest || '運航中',
+    lastArrTime: p.lastArrTime,
+    isEveningFinal: p.isEveningFinal,
+    statusLabel: p.isEveningFinal
+      ? `${PEER_AIRPORT_SHORT[p.lastDest] || p.lastDest}泊確定`
+      : `運航中（現在→${PEER_AIRPORT_SHORT[p.lastDest] || p.lastDest}）`
+  }));
+
+  const summaryNote =
+    `同型機(76P)フリート分析：本日稼働中の他機体 ${activePeers.length}機 / 今夜羽田泊見込 ${estimatedPeerHndStays}機に対し、明朝の羽田発76Pは ${tmrMorningDemand}枠（${tmrMorningFlights.map(f => `${f.depTime} ${f.flightNo}`).join('・') || '確認中'}）。` +
+    (gsStatus === 'remote_stand'
+      ? `沖止め待機確認済みのため、${resumeVerdict}（見込み ${resumeProbabilityPct}%）と判定しています。`
+      : gsStatus === 'hangar'
+        ? `整備場目撃のため、${resumeVerdict}（復帰見込み ${resumeProbabilityPct}%）と判定しています。`
+        : `${balanceLabel}のため、${resumeVerdict}（復帰見込み ${resumeProbabilityPct}%）と判定しています。`);
+
+  return {
+    dateStr: todayStr,
+    tomorrowDateStr,
+    activePeerCount: activePeers.length,
+    inactivePeerCount: inactivePeers.length,
+    estimatedPeerHndStays,
+    confirmedPeerHndStays: confirmedHndPeers.length,
+    hasEveningConfirmation,
+    tomorrowMorningHndDemand: tmrMorningDemand,
+    tomorrowMorningFlights: tmrMorningFlights.map(f => ({
+      flightNo: f.flightNo,
+      depTime: f.depTime,
+      dest: f.dest,
+      destName: PEER_AIRPORT_SHORT[f.dest] || f.dest
+    })),
+    balanceLabel,
+    resumeProbabilityPct,
+    resumeVerdict,
+    groundSightingStatus: gsStatus,
+    idleDays,
+    peerCompetitionMultipliers,
+    peerSummaries,
+    summaryNote
+  };
 }

@@ -17,7 +17,9 @@ import {
   updateWeeklyPredictionsArchive,
   evaluateWeeklyArchiveAccuracy,
   classifyEvaluationFailure,
-  summarizeFailureBreakdown
+  summarizeFailureBreakdown,
+  fetchPeer76PFleetSnapshot,
+  evaluateIdleResumeWithPeers
 } from './chiikawa_analytics_enhancements.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -1916,6 +1918,11 @@ export function generateDayPlansViaBeamSearch(priorStays, targetDateStr, anaFlee
           if (gsStatus === 'remote_stand' && depM >= 480 && depM <= 550) {
             score *= 1.12;
           }
+          // 他76P同型機との競合枠ソフト調整（他機体が強く吸い込みそうな枠を減衰、残余枠を加点）
+          const peerMult = idleContext?.peerCompetitionMultipliers?.[df.flightNo];
+          if (peerMult && Number.isFinite(peerMult)) {
+            score *= peerMult;
+          }
         }
       }
 
@@ -3151,18 +3158,41 @@ export async function generateWeeklyPrediction() {
       flightNo: lastTodayFlight.flightNo,
       time: lastTodayFlight.actualArrTime
     } : null;
+  // 今日0便（休止・待機中）のときは、他76P同型機のリアルタイム動向＆明朝の羽田枠需給を統合評価
+  let idleResumeAnalysis = null;
+  if (isIdleToday) {
+    try {
+      const peerCacheFile = path.join(DATA_DIR, 'ana_76p_peer_snapshot.json');
+      const peerSnapshot = fetchPeer76PFleetSnapshot(todayStr, peerCacheFile, { ttlMs: 15 * 60 * 1000 });
+      idleResumeAnalysis = evaluateIdleResumeWithPeers(
+        peerSnapshot,
+        todayStr,
+        tomorrowDateStr,
+        anaFleetData,
+        learnedModel,
+        groundSighting,
+        idleDaysCount
+      );
+      console.log(`🛩️ 他76Pフリート需給分析: 稼働中=${idleResumeAnalysis.activePeerCount}機 / 羽田泊見込=${idleResumeAnalysis.estimatedPeerHndStays}機 vs 明朝羽田=${idleResumeAnalysis.tomorrowMorningHndDemand}枠 ➔ ${idleResumeAnalysis.resumeVerdict} (${idleResumeAnalysis.resumeProbabilityPct}%)`);
+    } catch (e) {
+      console.warn('⚠️ 他76Pフリート需給分析スキップ:', e.message);
+    }
+  }
+
   const idleContext = isIdleToday ? {
     isIdleToday: true,
     idleDays: idleDaysCount,
     groundSightingStatus: groundSighting?.status || 'unknown',
-    groundSightingLabel: groundSighting?.label || null
+    groundSightingLabel: groundSighting?.label || null,
+    peerCompetitionMultipliers: idleResumeAnalysis?.peerCompetitionMultipliers || {}
   } : null;
   const tomorrowIdleResumeNote = isIdleToday
-    ? (groundSighting?.status === 'remote_stand'
-        ? `本日は羽田沖止め（オープンスポット）での目撃が確認されており、重整備ではなく予備機待機・1日休止の可能性が高い状態です。過去76Pの「1日休止明け復帰パターン」と最終稼働日の流れを加味して算出しています。`
-        : groundSighting?.status === 'hangar'
-          ? `本日は整備場・格納庫付近での目撃情報があり、明日も引き続き定期整備による運休となる可能性があります。復帰時の参考ルートとして整備明け実績を反映しています。`
-          : `本日はここまで羽田で未運航のため、過去76Pの「休止明け復帰パターン」と直近稼働日の流れを加味して算出しています（整備休止が続く場合は運航なしとなる可能性があります）。`)
+    ? (idleResumeAnalysis?.summaryNote
+        || (groundSighting?.status === 'remote_stand'
+            ? `本日は羽田沖止め（オープンスポット）での目撃が確認されており、重整備ではなく予備機待機・1日休止の可能性が高い状態です。過去76Pの「1日休止明け復帰パターン」と最終稼働日の流れを加味して算出しています。`
+            : groundSighting?.status === 'hangar'
+              ? `本日は整備場・格納庫付近での目撃情報があり、明日も引き続き定期整備による運休となる可能性があります。復帰時の参考ルートとして整備明け実績を反映しています。`
+              : `本日はここまで羽田で未運航のため、過去76Pの「休止明け復帰パターン」と直近稼働日の流れを加味して算出しています（整備休止が続く場合は運航なしとなる可能性があります）。`))
     : null;
 
   const tomorrowFirstRaw = [];
@@ -3447,6 +3477,7 @@ export async function generateWeeklyPrediction() {
         isNightStayConfirmed,
         pendingNightStayNote,
         idleResumeNote: tomorrowIdleResumeNote,
+        idleResumeAnalysis: idleResumeAnalysis || null,
         isRegionalNightStay: isNightStayConfirmed && nightStayCode !== 'HND',
         confirmedFirstFlight: (isNightStayConfirmed && nightStayCode !== 'HND' && firstF) ? {
           flightNo: firstF.flightNo,
