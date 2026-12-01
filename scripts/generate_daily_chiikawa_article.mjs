@@ -79,12 +79,43 @@ export function generateDailyChiikawaArticle(predictionData = null, options = {}
     return null;
   }
 
-  const dateCompact = todayData.dateStr.replace(/-/g, '');
-  const slug = `${dateCompact}-chiikawa-jet-schedule`;
+  const slug = 'chiikawa-jet-schedule';
   const targetDir = path.join(YOMILEE_ROOT, 'src', 'content', 'blog', slug);
   const indexPath = path.join(targetDir, 'index.mdx');
   const heroPath = path.join(targetDir, 'hero.jpg');
   const templateHero = path.join(YOMILEE_ROOT, 'src', 'content', 'blog', 'ana-chiikawa-jet-schedule-guide', 'hero.jpg');
+  const historyPath = path.join(YOMILEE_ROOT, 'data', 'chiikawa_jet_history.json');
+
+  // 運航履歴JSONを更新（直近30日分を保持）
+  let historyList = [];
+  if (fs.existsSync(historyPath)) {
+    try {
+      historyList = JSON.parse(fs.readFileSync(historyPath, 'utf-8'));
+    } catch {
+      historyList = [];
+    }
+  }
+  const routeSummary = (todayData.flights || [])
+    .map((f) => `${f.flightNo || ''} ${f.from || ''}→${f.to || ''}`.trim())
+    .filter(Boolean)
+    .join(' / ') || '運航なし・整備または確認中';
+  historyList = historyList.filter((h) => h.date !== todayData.dateStr);
+  historyList.unshift({
+    date: todayData.dateStr,
+    flightsCount: (todayData.flights || []).length,
+    routes: routeSummary,
+    nightStay: data.aircraft?.nightStay || '確認中',
+  });
+  historyList = historyList.slice(0, 30);
+  fs.mkdirSync(path.dirname(historyPath), { recursive: true });
+  fs.writeFileSync(historyPath, JSON.stringify(historyList, null, 2), 'utf-8');
+
+  const historyRows = historyList
+    .map((h) => `| ${h.date} | ${h.flightsCount}便 | ${h.routes} | ${h.nightStay} |`)
+    .join('\n');
+  const historySection = historyRows
+    ? `| 日付 | 便数 | 主な運航ルート | 駐機先 |\n| :--- | :---: | :--- | :--- |\n${historyRows}`
+    : '直近の運航履歴を集計中です。';
 
   if (!fs.existsSync(targetDir)) {
     fs.mkdirSync(targetDir, { recursive: true });
@@ -107,7 +138,7 @@ export function generateDailyChiikawaArticle(predictionData = null, options = {}
   const mdxContent = `---
 title: "${escapeYaml(title)}"
 description: "${escapeYaml(description)}"
-pubDate: "${todayData.dateStr}"
+pubDate: "2026-10-26"
 updatedDate: "${todayData.dateStr}"
 heroImage: "./hero.jpg"
 categories: ["ちいかわ", "旅行"]
@@ -149,6 +180,12 @@ ${buildTodayTable(todayData.flights)}
 ANA同型機（B767-300ER）の実績データと今夜の駐機先見通しをもとに算出した、明日の運航シナリオです（検証期間の初便的中率: ${accuracy.firstFlightHitRate ?? '-'}% / 1日通し的中率: ${accuracy.dailyFullHitRate ?? '-'}%）。
 
 ${buildTomorrowPlans(tomorrowData?.plans, tomorrowMd)}
+
+## 📜 ちいかわジェット（JA609A）過去の運航履歴アーカイブ
+
+直近の運航実績・路線・駐機先の履歴一覧です（毎日自動追記・直近30日分を掲載）。
+
+${historySection}
 
 <ConclusionBox>
 - 本日（${todayMd}）の現在地は「**${aircraft.currentLocation || '確認中'}**」、今夜の駐機先は「**${nightStayStatus}**」です。

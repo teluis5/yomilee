@@ -103,8 +103,7 @@ export function generateDailyPokemonArticle(predictionData = null, options = {})
   const data = predictionData || JSON.parse(fs.readFileSync(jsonPath, 'utf-8'));
 
   const todayStr = getTodayJstStr();
-  const dateCompact = todayStr.replace(/-/g, '');
-  const slug = `${dateCompact}-pokemon-jet-schedule`;
+  const slug = 'pokemon-jet-schedule';
   const targetDir = path.join(YOMILEE_ROOT, 'src', 'content', 'blog', slug);
   const indexPath = path.join(targetDir, 'index.mdx');
   const heroPath = path.join(targetDir, 'hero.jpg');
@@ -135,7 +134,7 @@ export function generateDailyPokemonArticle(predictionData = null, options = {})
   const mdxContent = `---
 title: "${escapeYaml(title)}"
 description: "${escapeYaml(description)}"
-pubDate: "${todayStr}"
+pubDate: "2026-11-18"
 updatedDate: "${todayStr}"
 heroImage: "./hero.jpg"
 categories: ["ポケモン", "旅行"]
