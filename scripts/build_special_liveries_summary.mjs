@@ -97,7 +97,8 @@ export function buildSpecialLiveriesSummary() {
         rareDomesticAlert: Boolean(mon?.rareDomesticAlert),
         todayRareDomesticFlights: mon?.todayRareDomesticFlights || [],
         recentRareDomesticFlights: mon?.recentRareDomesticFlights || [],
-        recentFlights: mon?.recentFlights || []
+        recentFlights: mon?.recentFlights || [],
+        predictedNextFlights: mon?.predictedNextFlights || []
       });
     } else {
       items.push({ ...meta, flightState: '未取得', tomorrowPlans: [] });
