@@ -1,0 +1,164 @@
+---
+import Layout from '../../../layouts/BlogPost.astro';
+import summaryData from '../../../data/special_liveries_predictions.json';
+
+const title = '日本の特別塗装機 11機 運航予想・現在地まとめ';
+const description =
+	'ANA（ちいかわ・ポケモン赤/青/緑/ピカチュウNH/イーブイNH）・JAL（Jubilee Express）・AIRDO（ロコン）・スカイマーク（ピカチュウBC1/BC2）・ソラシド（ナッシー）の計11機の現在地・今夜のステイ・明日の運航ルート予想を一覧で確認できます。';
+
+const aircraft = summaryData.aircraft || [];
+const domestic = aircraft.filter((a) => a.scope === 'domestic');
+const international = aircraft.filter((a) => a.scope === 'international');
+const updatedLabel = (summaryData.updatedAt || '').slice(0, 16).replace('T', ' ');
+---
+
+<Layout
+	title={title}
+	description={description}
+	pubDate={new Date('2026-12-01')}
+	updatedDate={new Date()}
+>
+	<div class="sl-wrap">
+		<div class="sl-top-nav">
+			<a href="/site/special-liveries-map/" class="sl-pill-link">🗺️ リアルタイム現在地MAPへ</a>
+			<a href="/site/chiikawajet/" class="sl-pill-link primary">🎀 ちいかわジェット詳細予想</a>
+			<a href="/site/pokemonjet/" class="sl-pill-link">⚡ ポケモンジェット詳細</a>
+		</div>
+
+		<p class="sl-intro">
+			国内で追いかけるべき主要特別塗装機 <strong>計{aircraft.length}機</strong>（国内線8機・国際線3機）の現在地、今夜の駐機先予想、明日の本命運航ルートを毎時自動で更新しています。
+		</p>
+		<p class="sl-meta">最終更新: {updatedLabel} (UTC基準JSON)</p>
+
+		<h2 class="sl-h2">国内線 特別塗装機（8機）｜明日の運航予想</h2>
+		<div class="sl-grid">
+			{domestic.map((item) => {
+				const plans = item.tomorrowPlans || [];
+				const planA = plans[0];
+				return (
+					<article class="sl-card">
+						<div class="sl-card-head">
+							<div class="sl-badges">
+								<span class="sl-airline" style={`background:${item.color || '#005BAC'}`}>{item.airline}</span>
+								<span class="sl-reg">{item.reg}</span>
+								{item.isPreService && <span class="sl-pre">12/12就航予定</span>}
+							</div>
+							<span class="sl-model">{item.model}</span>
+						</div>
+
+						<h3 class="sl-name">{item.name}</h3>
+
+						<div class="sl-stats">
+							<div><span class="sl-k">現在地</span><strong>{item.currentLocation || '確認中'}</strong></div>
+							<div><span class="sl-k">今夜ステイ</span><strong>{item.nightStayName || '確認中'}</strong></div>
+						</div>
+
+						{planA ? (
+							<div class="sl-plan-a">
+								<div class="sl-plan-head">
+									<span class="sl-prob">本命 {planA.probability}%</span>
+									<span class="sl-route-sum">{planA.routeSummary}</span>
+								</div>
+								{planA.flights && planA.flights.length > 0 && (
+									<details class="sl-details">
+										<summary>便名・時刻の内訳を見る（{planA.flights.length}便）</summary>
+										<ul class="sl-flights">
+											{planA.flights.map((fl) => (
+												<li>
+													<span class="fl-no">{fl.flightNo}</span>
+													<span class="fl-rt">{fl.route}</span>
+													<span class="fl-tm">{fl.time}</span>
+												</li>
+											))}
+										</ul>
+									</details>
+								)}
+							</div>
+						) : (
+							<div class="sl-empty">次回運航ダイヤを解析中です</div>
+						)}
+
+						{plans.length > 1 && (
+							<div class="sl-alts">
+								{plans.slice(1, 3).map((p) => (
+									<div class="sl-alt-line">
+										<span class="sl-alt-tag">{p.planName} {p.probability}%</span>
+										<span>{p.routeSummary}</span>
+									</div>
+								))}
+							</div>
+						)}
+					</article>
+				);
+			})}
+		</div>
+
+		<h2 class="sl-h2">国際線 特別塗装機（3機）｜国内線レア投入監視</h2>
+		<div class="sl-grid">
+			{international.map((item) => (
+				<article class="sl-card intl">
+					<div class="sl-card-head">
+						<div class="sl-badges">
+							<span class="sl-airline" style={`background:${item.color || '#16A34A'}`}>{item.airline}</span>
+							<span class="sl-reg">{item.reg}</span>
+						</div>
+						<span class="sl-model">{item.model}</span>
+					</div>
+					<h3 class="sl-name">{item.name}</h3>
+					<div class="sl-stats">
+						<div><span class="sl-k">最新運航</span><strong>{item.currentLocation || '確認中'}</strong></div>
+						<div>
+							<span class="sl-k">国内投入</span>
+							<strong class={item.rareDomesticAlert ? 'alert-yes' : ''}>
+								{item.rareDomesticAlert ? '🚨 本日国内線投入あり！' : '通常（国際線運用）'}
+							</strong>
+						</div>
+					</div>
+				</article>
+			))}
+		</div>
+	</div>
+</Layout>
+
+<style>
+	.sl-wrap { max-width: 1040px; margin: 0 auto; padding: 8px 0 32px; }
+	.sl-top-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+	.sl-pill-link {
+		display: inline-block; padding: 8px 16px; border-radius: 999px;
+		background: #eef5fc; color: #0f2d59; font-weight: 800; font-size: 0.9rem; text-decoration: none;
+	}
+	.sl-pill-link.primary { background: #0f2d59; color: #ffffff; }
+	.sl-intro { font-size: 1rem; line-height: 1.7; margin-bottom: 6px; color: #1f2937; }
+	.sl-meta { font-size: 0.85rem; color: #64748b; margin-bottom: 24px; }
+	.sl-h2 { font-size: 1.3rem; font-weight: 900; color: #0f2d59; margin: 28px 0 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+	.sl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+	.sl-card {
+		background: #ffffff; border: 1px solid #dbe7f3; border-radius: 16px; padding: 16px 18px;
+		box-shadow: 0 4px 14px rgba(15, 45, 89, 0.05); display: flex; flex-direction: column; gap: 10px;
+	}
+	.sl-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+	.sl-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+	.sl-airline { color: #fff; font-size: 0.75rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; }
+	.sl-reg { background: #0f2d59; color: #fff; font-size: 0.78rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+	.sl-pre { background: #fef3c7; color: #92400e; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+	.sl-model { font-size: 0.78rem; color: #64748b; font-weight: 700; }
+	.sl-name { font-size: 1.08rem; font-weight: 900; color: #0f2d59; margin: 0; }
+	.sl-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #f8fbff; padding: 10px 12px; border-radius: 10px; font-size: 0.84rem; }
+	.sl-k { display: block; font-size: 0.72rem; color: #64748b; font-weight: 700; margin-bottom: 2px; }
+	.sl-plan-a { background: #f0f7ff; border-radius: 10px; padding: 10px 12px; }
+	.sl-plan-head { display: flex; flex-direction: column; gap: 4px; }
+	.sl-prob { display: inline-block; width: fit-content; background: #e5a93c; color: #0f2d59; font-size: 0.75rem; font-weight: 900; padding: 2px 10px; border-radius: 999px; }
+	.sl-route-sum { font-size: 0.9rem; font-weight: 800; color: #0f2d59; }
+	.sl-details { margin-top: 8px; font-size: 0.82rem; }
+	.sl-details summary { cursor: pointer; color: #1d558f; font-weight: 800; }
+	.sl-flights { list-style: none; padding: 8px 0 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+	.sl-flights li { display: flex; justify-content: space-between; gap: 6px; border-top: 1px solid #dceaf8; padding-top: 4px; font-size: 0.78rem; }
+	.fl-no { font-weight: 800; color: #0f2d59; }
+	.fl-rt { flex: 1; color: #334155; }
+	.fl-tm { color: #1d6fa5; font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.sl-alts { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: #475569; }
+	.sl-alt-line { display: flex; gap: 6px; align-items: baseline; }
+	.sl-alt-tag { background: #eef5fc; color: #0f2d59; font-weight: 800; padding: 1px 7px; border-radius: 999px; font-size: 0.72rem; white-space: nowrap; }
+	.sl-empty { font-size: 0.85rem; color: #64748b; padding: 8px 0; }
+	.alert-yes { color: #dc2626; }
+</style>

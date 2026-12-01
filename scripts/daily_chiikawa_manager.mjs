@@ -4,6 +4,9 @@ import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
 import { generateWeeklyPrediction } from './weekly_chiikawa_predictor.mjs';
 import { generatePokemonWeeklyPrediction } from './weekly_pokemon_predictor.mjs';
+import { generateJalWeeklyPrediction } from './weekly_jal_predictor.mjs';
+import { generateRegionalAndIntlPrediction } from './weekly_regional_intl_predictor.mjs';
+import { buildSpecialLiveriesSummary } from './build_special_liveries_summary.mjs';
 import { generateDailyChiikawaArticle } from './generate_daily_chiikawa_article.mjs';
 import { generateDailyPokemonArticle } from './generate_daily_pokemon_article.mjs';
 
@@ -47,6 +50,26 @@ function performAutoPush(updatedAt) {
       if (fs.existsSync(path.join(YOMILEE_ROOT, 'data', 'chiikawa_first_flight_history.json'))) {
         execSync('git add data/chiikawa_first_flight_history.json', { cwd: YOMILEE_ROOT, stdio: 'inherit' });
       }
+      const extraTargets = [
+        'data/jal_fleet_status.json',
+        'src/data/jal_fleet_status.json',
+        'data/jal_weekly_prediction.json',
+        'src/data/jal_weekly_prediction.json',
+        'data/jal_prediction_snapshots.json',
+        'data/regional_intl_weekly_prediction.json',
+        'src/data/regional_intl_weekly_prediction.json',
+        'data/special_liveries_predictions.json',
+        'src/data/special_liveries_predictions.json',
+        'data/special_liveries_registry.json',
+        'public/data/special_liveries.json',
+        'public/brand/special_cards',
+        'src/pages/site/special-liveries'
+      ];
+      for (const rel of extraTargets) {
+        if (fs.existsSync(path.join(YOMILEE_ROOT, rel))) {
+          execSync(`git add "${rel}"`, { cwd: YOMILEE_ROOT, stdio: 'inherit' });
+        }
+      }
     }
 
     const commitMsg = isQuick
@@ -87,6 +110,27 @@ async function main() {
       }
     } catch (err) {
       console.warn('⚠️ ポケモンジェットの予想・記事・画像更新に失敗しました:', err.message);
+    }
+
+    // JAL Jubilee・中堅4機・国際3機・11機統合サマリー・個別カード生成
+    try {
+      await generateJalWeeklyPrediction();
+    } catch (err) {
+      console.warn('⚠️ JAL特別塗装機の予想更新に失敗しました:', err.message);
+    }
+    try {
+      await generateRegionalAndIntlPrediction();
+    } catch (err) {
+      console.warn('⚠️ 中堅国内・国際線特別塗装機の予想更新に失敗しました:', err.message);
+    }
+    try {
+      buildSpecialLiveriesSummary();
+      const specialCardsScript = path.resolve(YOMILEE_ROOT, '..', '..', '5_script', 'generate_special_livery_cards.py');
+      if (fs.existsSync(specialCardsScript)) {
+        execSync(`python "${specialCardsScript}"`, { stdio: 'inherit' });
+      }
+    } catch (err) {
+      console.warn('⚠️ 11機統合サマリー・個別カード画像生成に失敗しました:', err.message);
     }
 
     // 運行予想インフォグラフィック画像（Twitterカード/OGP）を最新データで自動生成
