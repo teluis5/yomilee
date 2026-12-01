@@ -37,7 +37,7 @@ export const REGIONAL_FLEET = [
     name: 'ピカチュウジェット BC1',
     aircraftType: 'Boeing 737-800',
     color: '#eab308',
-    peerRegs: [],
+    peerRegs: ['JA73NG', 'JA73AA'],
     homeHubs: ['HND', 'OKA', 'UKB', 'FUK']
   },
   {
@@ -47,7 +47,7 @@ export const REGIONAL_FLEET = [
     name: 'ピカチュウジェット BC2',
     aircraftType: 'Boeing 737-800',
     color: '#ca8a04',
-    peerRegs: [],
+    peerRegs: ['JA73AB', 'JA73AA'],
     homeHubs: ['HND', 'OKA', 'UKB', 'FUK']
   },
   {
@@ -383,6 +383,109 @@ function predictRegionalJet(jetMeta, ownFlights, peerFlights, todayStr, tmrStr) 
   };
 }
 
+function buildIntlRecentAndPredicted(parsed, todayStr) {
+  // FR24は新しい順で返る: 予定(未出発), 飛行中, 着陸済
+  const scheduled = parsed.filter(f => !f.isLive && !f.isLanded)
+    .sort((a, b) => a.dateJst.localeCompare(b.dateJst) || a.depTime.localeCompare(b.depTime));
+  const completedOrLive = parsed.filter(f => f.isLive || f.isLanded);
+  const recent2 = completedOrLive.slice(0, 2);
+
+  // 過去履歴から折り返しペア・羽田/成田発次便を学習
+  const ordered = [...completedOrLive].sort((a, b) =>
+    a.dateJst.localeCompare(b.dateJst) || a.depTime.localeCompare(b.depTime)
+  );
+  const nextPairMap = new Map();
+  const hubOutMap = new Map();
+  for (let i = 0; i < ordered.length - 1; i++) {
+    const cur = ordered[i];
+    const nxt = ordered[i + 1];
+    if (cur.dest === nxt.origin) {
+      const k = `${cur.flightNo}>${nxt.flightNo}`;
+      if (!nextPairMap.has(cur.flightNo)) nextPairMap.set(cur.flightNo, new Map());
+      const m = nextPairMap.get(cur.flightNo);
+      const prevCnt = m.get(nxt.flightNo)?.count || 0;
+      m.set(nxt.flightNo, { ...nxt, count: prevCnt + 1 });
+    }
+    if (nxt.origin === 'HND' || nxt.origin === 'NRT') {
+      const hk = nxt.origin;
+      if (!hubOutMap.has(hk)) hubOutMap.set(hk, new Map());
+      const hm = hubOutMap.get(hk);
+      const prevCnt = hm.get(nxt.flightNo)?.count || 0;
+      hm.set(nxt.flightNo, { ...nxt, count: prevCnt + 1 });
+    }
+  }
+
+  const predicted = [...scheduled.slice(0, 2).map(f => ({ ...f, isPredicted: true, predTag: 'FR24予定' }))];
+  let anchor = predicted.length > 0 ? predicted[predicted.length - 1] : (recent2[0] || null);
+  let anchorDate = anchor?.dateJst || todayStr;
+
+  function addDaysStr(dStr, days) {
+    const dt = new Date(`${dStr}T00:00:00Z`);
+    dt.setUTCDate(dt.getUTCDate() + days);
+    return dt.toISOString().slice(0, 10);
+  }
+
+  while (predicted.length < 2 && anchor) {
+    let cand = null;
+    const pairM = nextPairMap.get(anchor.flightNo);
+    if (pairM && pairM.size > 0) {
+      cand = [...pairM.values()].sort((a, b) => b.count - a.count)[0];
+    } else if ((anchor.dest === 'HND' || anchor.dest === 'NRT') && hubOutMap.has(anchor.dest)) {
+      const cands = [...hubOutMap.get(anchor.dest).values()]
+        .filter(c => c.flightNo !== anchor.flightNo)
+        .sort((a, b) => b.count - a.count);
+      cand = cands[0] || null;
+    } else {
+      // 同じ海外空港から羽田/成田へ戻る過去実績便を探す
+      const retCands = ordered.filter(f => f.origin === anchor.dest && (f.dest === 'HND' || f.dest === 'NRT'));
+      if (retCands.length > 0) {
+        cand = retCands[retCands.length - 1];
+      } else if (anchor.origin === 'HND' || anchor.origin === 'NRT') {
+        // 履歴にない初路線でも折り返し便（偶数/奇数の+1便）として推論
+        const num = parseInt(String(anchor.flightNo).replace(/[^0-9]/g, ''), 10);
+        const retNo = Number.isFinite(num) ? `NH${num % 2 === 1 ? num + 1 : num - 1}` : 'NH便';
+        const depMin = (parseTimeToMinutes(anchor.arrTime) ?? 1080) + 110;
+        const wrapDepMin = depMin % 1440;
+        const wrapArrMin = (wrapDepMin + 420) % 1440;
+        const fmt = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+        cand = {
+          flightNo: retNo,
+          origin: anchor.dest,
+          dest: anchor.origin,
+          origCode: anchor.dest,
+          destCode: anchor.origin,
+          route: `${AIRPORT_NAMES[anchor.dest] || anchor.dest} ➔ ${AIRPORT_NAMES[anchor.origin] || anchor.origin}`,
+          depTime: fmt(wrapDepMin),
+          arrTime: fmt(wrapArrMin)
+        };
+      }
+    }
+    if (!cand) break;
+
+    const depM = parseTimeToMinutes(cand.depTime) ?? 600;
+    const ancArrM = parseTimeToMinutes(anchor.arrTime) ?? 600;
+    const ancDepM = parseTimeToMinutes(anchor.depTime) ?? 600;
+    // 前便の到着が翌日跨ぎ or 次便が前便より早い時刻なら+1日
+    let nextDate = anchorDate;
+    if (ancArrM < ancDepM) nextDate = addDaysStr(nextDate, 1);
+    if (depM <= ancArrM + 60) nextDate = addDaysStr(nextDate, 1);
+
+    const predObj = {
+      ...cand,
+      dateJst: nextDate,
+      isLive: false,
+      isLanded: false,
+      isPredicted: true,
+      predTag: 'ローテ予想'
+    };
+    predicted.push(predObj);
+    anchor = predObj;
+    anchorDate = nextDate;
+  }
+
+  return { recent2, predicted2: predicted.slice(0, 2) };
+}
+
 export async function generateRegionalAndIntlPrediction() {
   console.log('⚡ === グループC（中堅国内4機）＆ グループD（国際線レア国内投入監視）実行 ===');
   const todayStr = getTodayJstDateStr(0);
@@ -403,18 +506,19 @@ export async function generateRegionalAndIntlPrediction() {
     console.log(`✅ [${res.flightState}] ${res.currentLocation} | 明日プランA: ${res.tomorrowPlans[0]?.routeSummary || '解析中'}`);
   }
 
-  // グループD: 国際線3機のレア国内投入（国内空港⇔国内空港）検知
+  // グループD: 国際線3機のレア国内投入（国内空港⇔国内空港）検知＋直近2便＆予測2便
   const intlMonitors = [];
   for (const intlMeta of INTL_POKEMON_FLEET) {
     process.stdout.write(`🌏 [${intlMeta.reg}] ${intlMeta.name} 国内間合い監視中... `);
-    const raw = fetchAircraftFlightsFR24(intlMeta.reg, 20);
+    const raw = fetchAircraftFlightsFR24(intlMeta.reg, 40);
     const parsed = parseFR24List(raw, todayStr);
     const rareDomesticFlights = parsed.filter(f =>
       DOMESTIC_AIRPORTS.has(f.origin) && DOMESTIC_AIRPORTS.has(f.dest) && f.origin !== f.dest
     );
     const todayRare = rareDomesticFlights.filter(f => f.isToday);
     const curLive = parsed.find(f => f.isLive) || null;
-    const latest = curLive || parsed[0] || null;
+    const { recent2, predicted2 } = buildIntlRecentAndPredicted(parsed, todayStr);
+    const latest = curLive || recent2[0] || parsed[0] || null;
     intlMonitors.push({
       ...intlMeta,
       currentFlight: curLive,
@@ -422,7 +526,8 @@ export async function generateRegionalAndIntlPrediction() {
       rareDomesticAlert: todayRare.length > 0,
       todayRareDomesticFlights: todayRare,
       recentRareDomesticFlights: rareDomesticFlights.slice(0, 3),
-      recentFlights: parsed.slice(0, 5)
+      recentFlights: recent2,
+      predictedNextFlights: predicted2
     });
     console.log(todayRare.length > 0 ? `🚨 国内線投入検知 (${todayRare[0].flightNo} ${todayRare[0].route})` : '✅ 国際線通常運用');
   }
