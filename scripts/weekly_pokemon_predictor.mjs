@@ -50,7 +50,7 @@ export const POKEMON_JET_FLEET = [
     type: 'domestic',
     aircraftType: 'Boeing 737-800',
     modelCode: 'B738',
-    odptModelPattern: '^738$',
+    odptModelPattern: '^(738|73H)$',
     category: '国内線仕様機',
     badge: '12/12就航予定 (国内線738)',
     theme: 'ポケモン30周年記念（青・みずタイプパートナー / 初便: 羽田〜能登）',
@@ -528,26 +528,34 @@ function predictTomorrowDomesticPlans(priorStays, targetDateStr, odptData, histo
           return { flight: f, weight };
         }).sort((a, b) => b.weight - a.weight).slice(0, 8);
         if (!next.length) {
-          completed.push(state);
+          const lastArr = parseTimeToMinutes(last.arrTime) ?? 0;
+          const legFactor = state.flights.length >= 3 && lastArr >= 960 ? 1.0 : 0.08;
+          completed.push({ ...state, score: state.score * legFactor });
           continue;
         }
         const total = next.reduce((sum, item) => sum + item.weight, 0);
         for (const item of next) nextBeam.push({
           flights: [...state.flights, item.flight],
-          score: state.score * item.weight / total
+          score: state.score * (item.weight / total) * 1.15
         });
       }
       beam = nextBeam.sort((a, b) => b.score - a.score).slice(0, 24);
     }
-    completed.push(...beam);
+    for (const st of beam) {
+      const lastArr = parseTimeToMinutes(st.flights[st.flights.length - 1]?.arrTime) ?? 0;
+      const legFactor = st.flights.length >= 3 && lastArr >= 960 ? 1.0 : 0.15;
+      completed.push({ ...st, score: st.score * legFactor });
+    }
   }
   const seen = new Set();
-  const candidates = completed.sort((a, b) => b.score - a.score).filter(plan => {
+  const sortedAll = completed.sort((a, b) => b.score - a.score).filter(plan => {
     const key = plan.flights.map(f => f.flightNo).join('>');
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
-  }).slice(0, 3);
+  });
+  const multiLeg = sortedAll.filter(p => p.flights.length >= 3);
+  const candidates = (multiLeg.length >= 3 ? multiLeg : sortedAll).slice(0, 3);
   const normalized = normalizeTo100Percent(candidates, 'score', 0);
   return normalized.map((plan, idx) => {
     const path = plan.flights;

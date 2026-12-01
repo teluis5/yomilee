@@ -87,7 +87,12 @@ const AIRPORT_NAMES = {
   MMB: '女満別', OBO: '帯広', KUH: '釧路', KKJ: '北九州', JFK: 'ニューヨーク',
   SIN: 'シンガポール', SYD: 'シドニー', HNL: 'ホノルル', SFO: 'サンフランシスコ',
   LAX: 'ロサンゼルス', ORD: 'シカゴ', LHR: 'ロンドン', YVR: 'バンクーバー',
-  MNL: 'マニラ', CGK: 'ジャカルタ', BKK: 'バンコク', SEA: 'シアトル'
+  MNL: 'マニラ', CGK: 'ジャカルタ', BKK: 'バンコク', SEA: 'シアトル',
+  BOM: 'ムンバイ', DEL: 'デリー', ICN: 'ソウル', GMP: 'キンポ', TPE: '台北',
+  HKG: '香港', PVG: '上海', PEK: '北京', KUL: 'クアラルンプール', HAN: 'ハノイ',
+  SGN: 'ホーチミン', MUC: 'ミュンヘン', FRA: 'フランクフルト', CDG: 'パリ',
+  VIE: 'ウィーン', BRU: 'ブリュッセル', IST: 'イスタンブール', EWR: 'ニューアーク',
+  IAH: 'ヒューストン', IAD: 'ワシントン', PER: 'パース', IWJ: '石見'
 };
 
 function formatAirport(code) {
