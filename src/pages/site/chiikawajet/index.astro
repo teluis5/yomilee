@@ -462,6 +462,40 @@ const pageSchema = {
 							</details>
 						)}
 					</div>
+				) : (tomorrowData as any).peerFleetAnalysis ? (
+					<div class="peer-resume-card">
+						<div class="peer-resume-head">
+							<span class="peer-resume-badge">同型機76P需給連動</span>
+							<strong class="peer-resume-verdict">{(tomorrowData as any).peerFleetAnalysis.standbyRiskLabel}</strong>
+						</div>
+						<p class="peer-resume-note">{(tomorrowData as any).peerFleetAnalysis.summaryNote}</p>
+						<div class="peer-metrics-grid">
+							<div class="peer-metric">
+								<span class="pm-label">本日稼働の他76P</span>
+								<b class="pm-val">{(tomorrowData as any).peerFleetAnalysis.activePeerCount}機</b>
+							</div>
+							<div class="peer-metric">
+								<span class="pm-label">今夜羽田泊（自機含）</span>
+								<b class="pm-val">{(tomorrowData as any).peerFleetAnalysis.totalHndStaysInclSelf}機</b>
+							</div>
+							<div class="peer-metric">
+								<span class="pm-label">明朝羽田発76P枠</span>
+								<b class="pm-val">{(tomorrowData as any).peerFleetAnalysis.tomorrowMorningHndDemand}枠</b>
+							</div>
+						</div>
+						{((tomorrowData as any).peerFleetAnalysis.peerSummaries || []).length > 0 && (
+							<details class="peer-list-details">
+								<summary>本日の同型機（76P）稼働状況を見る（{(tomorrowData as any).peerFleetAnalysis.peerSummaries.length}機）</summary>
+								<div class="peer-chips">
+									{((tomorrowData as any).peerFleetAnalysis.peerSummaries || []).map((peer: any) => (
+										<span class={`peer-chip ${peer.isEveningFinal && peer.lastDest === 'HND' ? 'is-hnd' : ''}`}>
+											<b>{peer.reg}</b> {peer.statusLabel}
+										</span>
+									))}
+								</div>
+							</details>
+						)}
+					</div>
 				) : (tomorrowData as any).idleResumeNote && (
 					<p class="tomorrow-idle-note">{(tomorrowData as any).idleResumeNote}</p>
 				)}

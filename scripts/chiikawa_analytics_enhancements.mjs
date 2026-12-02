@@ -1083,3 +1083,260 @@ export function evaluateIdleResumeWithPeers(
     summaryNote
   };
 }
+
+// ============================================================================
+// 7. 通常運航日向け：実運行データに基づく直近同一朝一便の再出現率 ＆ 他76P同時割当・需給評価
+// ============================================================================
+/**
+ * 過去の実運行データ（ana_b767_flight_history.json）から、
+ * 羽田朝発（10:00以前）の「前回と同じ朝一便を再び飛ぶ実測率 / ランダム期待率」を算出し、
+ * 経験則ではなく実データに基づく穏当な補正倍率を返す。
+ */
+export function computeEmpiricalMorningRepeatStats(fleetDb, targetReg = 'JA609A', todayStr = '') {
+  const flights = Object.values(fleetDb?.flights || {}).filter(
+    f => f && f.reg && f.date && f.flightNo && f.flightNo.startsWith('NH') && (!todayStr || f.date <= todayStr)
+  );
+  const byRegDate = {};
+  for (const f of flights) {
+    ((byRegDate[f.reg] ||= {})[f.date] ||= []).push(f);
+  }
+  for (const reg of Object.keys(byRegDate)) {
+    for (const d of Object.keys(byRegDate[reg])) {
+      byRegDate[reg][d].sort((a, b) => (a.depTime || '').localeCompare(b.depTime || ''));
+    }
+  }
+
+  let totalHndStarts = 0;
+  let samePrev1 = 0;
+  let oppPrev1 = 0;
+  const firstCounts = {};
+  let targetRecentHndFirstFlights = [];
+
+  for (const reg of Object.keys(byRegDate)) {
+    const dates = Object.keys(byRegDate[reg]).sort();
+    const seq = [];
+    for (const d of dates) {
+      const first = byRegDate[reg][d][0];
+      if (!first) continue;
+      const orig = first.orig || first.origin;
+      const dep = first.depTime || '';
+      if (orig === 'HND' && dep && dep <= '10:00') {
+        const fn = normalizeFlightNo(first.flightNo);
+        seq.push({ date: d, fn });
+        firstCounts[fn] = (firstCounts[fn] || 0) + 1;
+      }
+    }
+    if (reg === targetReg) targetRecentHndFirstFlights = seq.slice(-5);
+    totalHndStarts += seq.length;
+    for (let i = 1; i < seq.length; i++) {
+      const dayDiff = (new Date(seq[i].date) - new Date(seq[i - 1].date)) / 86400000;
+      if (dayDiff > 0 && dayDiff <= 7) {
+        oppPrev1++;
+        if (seq[i].fn === seq[i - 1].fn) samePrev1++;
+      }
+    }
+  }
+
+  const sumCounts = Object.values(firstCounts).reduce((a, b) => a + b, 0) || 1;
+  const expectedRandomRepeat = Object.values(firstCounts).reduce((a, c) => a + Math.pow(c / sumCounts, 2), 0);
+  const actualRepeatRate = oppPrev1 > 0 ? samePrev1 / oppPrev1 : expectedRandomRepeat;
+  const empiricalRatio = expectedRandomRepeat > 0 ? actualRepeatRate / expectedRandomRepeat : 1.0;
+
+  // 過学習防止のため対数圧縮で [0.92, 1.08] の穏当な範囲に収める
+  const repeatMultiplier = Number(
+    Math.max(0.92, Math.min(1.08, 1.0 + Math.log(Math.max(0.5, Math.min(2.0, empiricalRatio))) * 0.14)).toFixed(3)
+  );
+
+  return {
+    totalHndStarts,
+    samplePairs: oppPrev1,
+    expectedRandomRepeatPct: Number((expectedRandomRepeat * 100).toFixed(1)),
+    actualRepeatPct: Number((actualRepeatRate * 100).toFixed(1)),
+    empiricalRatio: Number(empiricalRatio.toFixed(3)),
+    repeatMultiplier,
+    recentTargetFirstFlights: targetRecentHndFirstFlights
+  };
+}
+
+/**
+ * 通常運航日における他76P同型機フリート需給・競合倍率・明日待機リスクを算出する。
+ */
+export function evaluateNormalDayPeerContext(
+  peerSnapshot,
+  todayStr,
+  tomorrowDateStr,
+  anaFleetData,
+  learnedModel,
+  fleetDb,
+  ja609aInfo = {}
+) {
+  const peers = peerSnapshot?.peers || [];
+  const activePeers = peers.filter(p => p.isActiveToday);
+  const inactivePeers = peers.filter(p => !p.isActiveToday && !p.fetchError);
+
+  const myNightStay = ja609aInfo.nightStayCode || 'HND';
+  const myLastFlightNo = ja609aInfo.lastFlightNo ? normalizeFlightNo(ja609aInfo.lastFlightNo) : null;
+
+  // 1. 明日（tomorrowDateStr）の羽田発76P朝枠需要（06:00〜09:30）
+  const tmrKey = String(tomorrowDateStr || '').replace(/-/g, '');
+  const tmrDayMap = anaFleetData?.dates?.[tmrKey] || {};
+  const tmrHnd76PAll = Object.values(tmrDayMap).filter(f => f && !f.isCancelled && f.origin === 'HND' && f.is76P);
+  const tmrMorningFlights = tmrHnd76PAll
+    .filter(f => {
+      const dm = parseTimeToMinutes(f.depTime);
+      return dm !== null && dm >= 360 && dm <= 570;
+    })
+    .sort((a, b) => (parseTimeToMinutes(a.depTime) ?? 0) - (parseTimeToMinutes(b.depTime) ?? 0));
+  const tmrMorningDemand = tmrMorningFlights.length;
+
+  // 2. 本日ODPT 76Pの夜間羽田到着・出発から純羽田泊数を算出
+  const todayKey = String(todayStr || '').replace(/-/g, '');
+  const todayDayMap = anaFleetData?.dates?.[todayKey] || {};
+  const todayEveningHndArrivals = Object.values(todayDayMap).filter(f => {
+    if (!f || f.isCancelled || f.dest !== 'HND' || !f.is76P) return false;
+    const am = parseTimeToMinutes(f.arrTime || f.actArrTime);
+    return am !== null && am >= 1080;
+  });
+  const todayLateHndDeps = Object.values(todayDayMap).filter(f => {
+    if (!f || f.isCancelled || f.origin !== 'HND' || !f.is76P) return false;
+    const dm = parseTimeToMinutes(f.depTime);
+    return dm !== null && dm >= 1140;
+  });
+
+  // 3. FR24実測による他機体の宿泊先分類
+  const confirmedHndPeers = activePeers.filter(p => p.isEveningFinal && p.lastDest === 'HND');
+  const confirmedRegionalPeers = activePeers.filter(p => p.isEveningFinal && p.lastDest && p.lastDest !== 'HND');
+  const sameRegionalPeers = myNightStay !== 'HND'
+    ? confirmedRegionalPeers.filter(p => p.lastDest === myNightStay)
+    : [];
+
+  const odptNetHndStayTotal = Math.max(0, todayEveningHndArrivals.length - Math.max(0, todayLateHndDeps.length - 1));
+  const hasEveningConfirmation = confirmedHndPeers.length + confirmedRegionalPeers.length >= Math.max(2, Math.floor(activePeers.length * 0.6));
+  const estimatedPeerHndStays = hasEveningConfirmation
+    ? confirmedHndPeers.length
+    : Math.max(confirmedHndPeers.length, Math.max(0, Math.min(activePeers.length, odptNetHndStayTotal - (myNightStay === 'HND' ? 1 : 0))));
+  const totalHndStaysInclSelf = estimatedPeerHndStays + (myNightStay === 'HND' ? 1 : 0);
+
+  // 4. 需給バランスと明日おやすみ（待機）リスク判定
+  const surplus = totalHndStaysInclSelf - tmrMorningDemand;
+  let balanceLabel = '需給均衡';
+  let standbyRiskLevel = 'low';
+  let standbyRiskLabel = '稼働濃厚';
+  let probabilitySmoothingAlpha = 1.0; // 1.0 = そのまま, <1.0 = 過集中を緩和
+
+  if (myNightStay !== 'HND') {
+    balanceLabel = `${PEER_AIRPORT_SHORT[myNightStay] || myNightStay}泊（同空港の他76P: ${sameRegionalPeers.length}機）`;
+    standbyRiskLevel = 'low';
+    standbyRiskLabel = '地方泊のため稼働濃厚';
+    probabilitySmoothingAlpha = sameRegionalPeers.length > 0 ? 0.85 : 1.0;
+  } else if (surplus < 0) {
+    balanceLabel = `羽田機体不足（羽田泊計${totalHndStaysInclSelf}機 ＜ 明朝${tmrMorningDemand}枠）`;
+    standbyRiskLevel = 'low';
+    standbyRiskLabel = '稼働濃厚（枠に対して機体タイト）';
+    probabilitySmoothingAlpha = 0.92;
+  } else if (surplus === 0) {
+    balanceLabel = `需給均衡（羽田泊計${totalHndStaysInclSelf}機 ＝ 明朝${tmrMorningDemand}枠）`;
+    standbyRiskLevel = 'low';
+    standbyRiskLabel = '稼働有力（需給ぴったり）';
+    probabilitySmoothingAlpha = 0.85;
+  } else if (surplus === 1) {
+    balanceLabel = `羽田1機余剰（羽田泊計${totalHndStaysInclSelf}機 ＞ 明朝${tmrMorningDemand}枠）`;
+    standbyRiskLevel = 'medium';
+    standbyRiskLabel = 'おやすみ・駐機場待機リスクややあり';
+    probabilitySmoothingAlpha = 0.80;
+  } else {
+    balanceLabel = `羽田${surplus}機余剰（羽田泊計${totalHndStaysInclSelf}機 ＞ 明朝${tmrMorningDemand}枠）`;
+    standbyRiskLevel = 'high';
+    standbyRiskLabel = 'おやすみ・駐機場待機リスク注意';
+    probabilitySmoothingAlpha = 0.75;
+  }
+
+  // 5. 羽田泊時の他76Pとの競合倍率（ソフト二部マッチング）＋ 実運行データに基づく直近同一朝一便補正
+  const peerCompetitionMultipliers = {};
+  const arrTrans = learnedModel?.overnightArrivalTransitions?.['HND'] || {};
+  const repeatStats = computeEmpiricalMorningRepeatStats(fleetDb, 'JA609A', todayStr);
+  const lastMyHndFirstFn = repeatStats.recentTargetFirstFlights.length > 0
+    ? repeatStats.recentTargetFirstFlights[repeatStats.recentTargetFirstFlights.length - 1].fn
+    : null;
+
+  if (myNightStay === 'HND' && tmrMorningFlights.length >= 2) {
+    const claimScores = {};
+    for (const mf of tmrMorningFlights) {
+      claimScores[mf.flightNo] = 0;
+    }
+    for (const peer of confirmedHndPeers) {
+      if (!peer.lastFlightNo) continue;
+      const tMap = arrTrans[peer.lastFlightNo];
+      if (!tMap) continue;
+      const tot = Object.values(tMap).reduce((a, b) => a + b, 0);
+      if (tot < 3) continue;
+      for (const mf of tmrMorningFlights) {
+        const rate = (tMap[mf.flightNo] || 0) / tot;
+        claimScores[mf.flightNo] = Math.max(claimScores[mf.flightNo] || 0, rate);
+      }
+    }
+
+    const vals = Object.values(claimScores);
+    const maxClaim = Math.max(...vals, 0);
+    const avgClaim = vals.length > 0 ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+
+    for (const mf of tmrMorningFlights) {
+      let mult = 1.0;
+      if (maxClaim >= 0.20) {
+        const diff = (claimScores[mf.flightNo] || 0) - avgClaim;
+        // 他76Pが強く吸い込む枠は減衰、残余枠は加点
+        mult *= Math.max(0.82, Math.min(1.18, 1.0 - diff * 0.50));
+      }
+      // 実運行データに基づく前回同一朝一便の慣性/分散補正
+      if (lastMyHndFirstFn && mf.flightNo === lastMyHndFirstFn) {
+        mult *= repeatStats.repeatMultiplier;
+      }
+      peerCompetitionMultipliers[mf.flightNo] = Number(Math.max(0.78, Math.min(1.22, mult)).toFixed(3));
+    }
+  }
+
+  const peerSummaries = activePeers.map(p => ({
+    reg: p.reg,
+    lastFlightNo: p.lastFlightNo,
+    lastDest: p.lastDest,
+    lastDestName: PEER_AIRPORT_SHORT[p.lastDest] || p.lastDest || '運航中',
+    lastArrTime: p.lastArrTime,
+    isEveningFinal: p.isEveningFinal,
+    statusLabel: p.isEveningFinal
+      ? `${PEER_AIRPORT_SHORT[p.lastDest] || p.lastDest}泊確定`
+      : `運航中（現在→${PEER_AIRPORT_SHORT[p.lastDest] || p.lastDest}）`
+  }));
+
+  const summaryNote = myNightStay === 'HND'
+    ? `同型機(76P)フリート分析：本日稼働中の他機体 ${activePeers.length}機 / 今夜羽田泊はちいかわジェット含め計 ${totalHndStaysInclSelf}機見込（他${estimatedPeerHndStays}機）に対し、明朝羽田発76Pは ${tmrMorningDemand}枠（${tmrMorningFlights.map(f => `${f.depTime} ${f.flightNo}`).join('・') || '確認中'}）。${balanceLabel}のため「${standbyRiskLabel}」。`
+    : `同型機(76P)フリート分析：ちいかわジェットは${PEER_AIRPORT_SHORT[myNightStay] || myNightStay}泊予定（同空港の他76P: ${sameRegionalPeers.length}機）。本日稼働中の他76Pは ${activePeers.length}機です。`;
+
+  return {
+    mode: 'normal_day',
+    dateStr: todayStr,
+    tomorrowDateStr,
+    myNightStay,
+    myLastFlightNo,
+    activePeerCount: activePeers.length,
+    inactivePeerCount: inactivePeers.length,
+    estimatedPeerHndStays,
+    confirmedPeerHndStays: confirmedHndPeers.length,
+    totalHndStaysInclSelf,
+    hasEveningConfirmation,
+    tomorrowMorningHndDemand: tmrMorningDemand,
+    tomorrowMorningFlights: tmrMorningFlights.map(f => ({
+      flightNo: f.flightNo,
+      depTime: f.depTime,
+      dest: f.dest,
+      destName: PEER_AIRPORT_SHORT[f.dest] || f.dest
+    })),
+    balanceLabel,
+    standbyRiskLevel,
+    standbyRiskLabel,
+    probabilitySmoothingAlpha,
+    empiricalRepeatStats: repeatStats,
+    peerCompetitionMultipliers,
+    peerSummaries,
+    summaryNote
+  };
+}

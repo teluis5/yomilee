@@ -19,7 +19,8 @@ import {
   classifyEvaluationFailure,
   summarizeFailureBreakdown,
   fetchPeer76PFleetSnapshot,
-  evaluateIdleResumeWithPeers
+  evaluateIdleResumeWithPeers,
+  evaluateNormalDayPeerContext
 } from './chiikawa_analytics_enhancements.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -3158,12 +3159,16 @@ export async function generateWeeklyPrediction() {
       flightNo: lastTodayFlight.flightNo,
       time: lastTodayFlight.actualArrTime
     } : null;
-  // 今日0便（休止・待機中）のときは、他76P同型機のリアルタイム動向＆明朝の羽田枠需給を統合評価
+  // 他76P同型機のリアルタイム動向＆明朝の羽田枠需給を統合評価（休止日・通常運航日の両方で実行）
   let idleResumeAnalysis = null;
+  let normalPeerAnalysis = null;
+  const isQuickMode = process.argv.includes('--quick');
+  const jstHourNow = jstNow.getUTCHours();
+  const peerCacheTtlMs = (isIdleToday || jstHourNow >= 18) ? 15 * 60 * 1000 : 30 * 60 * 1000;
   if (isIdleToday) {
     try {
       const peerCacheFile = path.join(DATA_DIR, 'ana_76p_peer_snapshot.json');
-      const peerSnapshot = fetchPeer76PFleetSnapshot(todayStr, peerCacheFile, { ttlMs: 15 * 60 * 1000 });
+      const peerSnapshot = fetchPeer76PFleetSnapshot(todayStr, peerCacheFile, { ttlMs: peerCacheTtlMs });
       idleResumeAnalysis = evaluateIdleResumeWithPeers(
         peerSnapshot,
         todayStr,
@@ -3173,9 +3178,29 @@ export async function generateWeeklyPrediction() {
         groundSighting,
         idleDaysCount
       );
-      console.log(`🛩️ 他76Pフリート需給分析: 稼働中=${idleResumeAnalysis.activePeerCount}機 / 羽田泊見込=${idleResumeAnalysis.estimatedPeerHndStays}機 vs 明朝羽田=${idleResumeAnalysis.tomorrowMorningHndDemand}枠 ➔ ${idleResumeAnalysis.resumeVerdict} (${idleResumeAnalysis.resumeProbabilityPct}%)`);
+      console.log(`🛩️ 他76Pフリート需給分析(休止日): 稼働中=${idleResumeAnalysis.activePeerCount}機 / 羽田泊見込=${idleResumeAnalysis.estimatedPeerHndStays}機 vs 明朝羽田=${idleResumeAnalysis.tomorrowMorningHndDemand}枠 ➔ ${idleResumeAnalysis.resumeVerdict} (${idleResumeAnalysis.resumeProbabilityPct}%)`);
     } catch (e) {
       console.warn('⚠️ 他76Pフリート需給分析スキップ:', e.message);
+    }
+  } else if (!isQuickMode) {
+    try {
+      const peerCacheFile = path.join(DATA_DIR, 'ana_76p_peer_snapshot.json');
+      const peerSnapshot = fetchPeer76PFleetSnapshot(todayStr, peerCacheFile, { ttlMs: peerCacheTtlMs });
+      normalPeerAnalysis = evaluateNormalDayPeerContext(
+        peerSnapshot,
+        todayStr,
+        tomorrowDateStr,
+        anaFleetData,
+        learnedModel,
+        fleetDb,
+        {
+          nightStayCode,
+          lastFlightNo: lastTodayFlight?.flightNo || null
+        }
+      );
+      console.log(`🛩️ 他76Pフリート需給分析(通常日): 稼働中=${normalPeerAnalysis.activePeerCount}機 / 羽田泊計=${normalPeerAnalysis.totalHndStaysInclSelf}機(他${normalPeerAnalysis.estimatedPeerHndStays}機) vs 明朝羽田=${normalPeerAnalysis.tomorrowMorningHndDemand}枠 ➔ ${normalPeerAnalysis.standbyRiskLabel} (α=${normalPeerAnalysis.probabilitySmoothingAlpha}, repeatMult=${normalPeerAnalysis.empiricalRepeatStats?.repeatMultiplier})`);
+    } catch (e) {
+      console.warn('⚠️ 通常日 他76Pフリート需給分析スキップ:', e.message);
     }
   }
 
@@ -3185,7 +3210,10 @@ export async function generateWeeklyPrediction() {
     groundSightingStatus: groundSighting?.status || 'unknown',
     groundSightingLabel: groundSighting?.label || null,
     peerCompetitionMultipliers: idleResumeAnalysis?.peerCompetitionMultipliers || {}
-  } : null;
+  } : (normalPeerAnalysis ? {
+    isIdleToday: false,
+    peerCompetitionMultipliers: normalPeerAnalysis.peerCompetitionMultipliers || {}
+  } : null);
   const tomorrowIdleResumeNote = isIdleToday
     ? (idleResumeAnalysis?.summaryNote
         || (groundSighting?.status === 'remote_stand'
@@ -3212,6 +3240,23 @@ export async function generateWeeklyPrediction() {
       idleContext
     }
   );
+
+  // 通常運航日で羽田泊に他76Pが複数競合している場合、過度な1点集中（例: 80%）を温度スケーリングで較正
+  const smoothAlpha = normalPeerAnalysis?.probabilitySmoothingAlpha ?? 1.0;
+  if (!isIdleToday && smoothAlpha < 0.99 && tomorrowPlans.length >= 2) {
+    const powered = tomorrowPlans.map(p => Math.pow(Math.max(1, Number(p.probability) || 1), smoothAlpha));
+    const sumPow = powered.reduce((a, b) => a + b, 0) || 1;
+    let allocated = 0;
+    for (let i = 0; i < tomorrowPlans.length; i++) {
+      if (i === tomorrowPlans.length - 1) {
+        tomorrowPlans[i].probability = Math.max(5, 100 - allocated);
+      } else {
+        const pct = Math.max(5, Math.round((powered[i] / sumPow) * 100));
+        tomorrowPlans[i].probability = pct;
+        allocated += pct;
+      }
+    }
+  }
 
   const previousDateStr = formatDate(new Date(jstNow.getTime() - 24 * 60 * 60 * 1000));
   const previousLanded = parsedFlights
@@ -3478,6 +3523,7 @@ export async function generateWeeklyPrediction() {
         pendingNightStayNote,
         idleResumeNote: tomorrowIdleResumeNote,
         idleResumeAnalysis: idleResumeAnalysis || null,
+        peerFleetAnalysis: normalPeerAnalysis || null,
         isRegionalNightStay: isNightStayConfirmed && nightStayCode !== 'HND',
         confirmedFirstFlight: (isNightStayConfirmed && nightStayCode !== 'HND' && firstF) ? {
           flightNo: firstF.flightNo,
