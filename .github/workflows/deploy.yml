@@ -22,6 +22,37 @@ jobs:
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v4
+      - name: Heal escaped MDX attribute quotes
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          tag = re.compile(r'<[A-Za-z][^>]*>')
+          attr = re.compile(r'''=\\(["'])([^\r\n]*?)\\\1''')
+          fence_start = re.compile(r'^\s*(`{3,}|~{3,})')
+          for file in Path('src/content').rglob('*.mdx'):
+              original = file.read_bytes().decode('utf-8')
+              fence = None
+              lines = []
+              for line in original.splitlines(keepends=True):
+                  marker = fence_start.match(line)
+                  if marker:
+                      token = marker.group(1)
+                      if fence is None:
+                          fence = token
+                      elif token[0] == fence[0] and len(token) >= len(fence):
+                          fence = None
+                      lines.append(line)
+                  elif fence is not None:
+                      lines.append(line)
+                  else:
+                      lines.append(tag.sub(lambda m: attr.sub(r'=\1\2\1', m.group()), line))
+              healed = ''.join(lines)
+              if healed != original:
+                  file.write_bytes(healed.encode('utf-8'))
+                  print(f'::notice file={file}::Repaired escaped MDX attribute quotes for this build')
+          PY
       - name: Install, build, and upload your site
         uses: withastro/action@v3
         with:
