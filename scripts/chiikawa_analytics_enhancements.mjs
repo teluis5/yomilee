@@ -873,12 +873,15 @@ export function fetchPeer76PFleetSnapshot(todayStr, cacheFilePath, options = {})
     const lastToday = isActiveToday ? todayFlights[todayFlights.length - 1] : null;
     const lastArrMin = lastToday ? parseTimeToMinutes(lastToday.arrTime || lastToday.depTime) : null;
     const isEveningFinal = lastArrMin !== null && lastArrMin >= 1080; // 18:00以降の最終到着
+    const firstToday = isActiveToday ? todayFlights[0] : null;
 
     peers.push({
       reg,
       fetchError: false,
       isActiveToday,
       todayFlightsCount: todayFlights.length,
+      firstFlightNo: firstToday?.flightNo || null,
+      firstOrig: firstToday?.orig || null,
       lastFlightNo: lastToday?.flightNo || lastHistoricalFlight?.flightNo || null,
       lastOrig: lastToday?.orig || lastHistoricalFlight?.orig || null,
       lastDest: lastToday?.dest || lastHistoricalFlight?.dest || null,
@@ -1292,6 +1295,65 @@ export function evaluateNormalDayPeerContext(
         mult *= repeatStats.repeatMultiplier;
       }
       peerCompetitionMultipliers[mf.flightNo] = Number(Math.max(0.78, Math.min(1.22, mult)).toFixed(3));
+    }
+  } else if (myNightStay !== 'HND') {
+    // 地方泊（NGO / ITM / CTS / FUK / NGS 等）の朝枠（06:00〜10:30）を取得
+    const tmrRegMorningFlights = Object.values(tmrDayMap)
+      .filter(f => f && !f.isCancelled && f.origin === myNightStay && f.is76P)
+      .filter(f => {
+        const dm = parseTimeToMinutes(f.depTime);
+        return dm !== null && dm >= 360 && dm <= 630;
+      })
+      .sort((a, b) => (parseTimeToMinutes(a.depTime) ?? 0) - (parseTimeToMinutes(b.depTime) ?? 0));
+
+    const regArrTrans = learnedModel?.overnightArrivalTransitions?.[myNightStay] || {};
+    const myConsecSameAirport = Boolean(ja609aInfo.wasSameRegionalYesterday);
+    const tmrDow = tomorrowDateStr ? new Date(`${tomorrowDateStr}T00:00:00Z`).getUTCDay() : 1;
+    const isWeekendTmr = tmrDow === 0 || tmrDow === 6;
+
+    if (tmrRegMorningFlights.length >= 2) {
+      // 自機の前夜到着便からの接続親和性
+      const myTransMap = myLastFlightNo ? (regArrTrans[myLastFlightNo] || {}) : {};
+      const myTot = Object.values(myTransMap).reduce((a, b) => a + b, 0);
+
+      // 同空港に泊まる相方の他76Pが吸い込む朝枠
+      const peerClaimScores = {};
+      let anyPeerConsecSameAirport = false;
+      for (const mf of tmrRegMorningFlights) peerClaimScores[mf.flightNo] = 0;
+
+      for (const peer of sameRegionalPeers) {
+        if (peer.firstOrig === myNightStay) anyPeerConsecSameAirport = true;
+        if (!peer.lastFlightNo) continue;
+        const pMap = regArrTrans[peer.lastFlightNo];
+        if (!pMap) continue;
+        const pTot = Object.values(pMap).reduce((a, b) => a + b, 0);
+        if (pTot < 3) continue;
+        for (const mf of tmrRegMorningFlights) {
+          const rate = (pMap[mf.flightNo] || 0) / pTot;
+          peerClaimScores[mf.flightNo] = Math.max(peerClaimScores[mf.flightNo] || 0, rate);
+        }
+      }
+
+      // 平日かつ両機とも新規到着のときは定石が強く（68.8%）、連続泊・土日は入れ替わり傾向を織り込み穏やかにする
+      const bothFreshWeekday = !isWeekendTmr && !myConsecSameAirport && !anyPeerConsecSameAirport;
+      const affinityWeight = bothFreshWeekday ? 0.36 : 0.16;
+      const rivalWeight = bothFreshWeekday ? 0.30 : 0.12;
+
+      for (const mf of tmrRegMorningFlights) {
+        let mult = 1.0;
+        if (myTot >= 3) {
+          const myRate = (myTransMap[mf.flightNo] || 0) / myTot;
+          const avgMyRate = 1 / tmrRegMorningFlights.length;
+          mult *= Math.max(0.86, Math.min(1.20, 1.0 + (myRate - avgMyRate) * affinityWeight));
+        }
+        if (sameRegionalPeers.length > 0) {
+          const pVals = Object.values(peerClaimScores);
+          const avgP = pVals.reduce((a, b) => a + b, 0) / (pVals.length || 1);
+          const diffP = (peerClaimScores[mf.flightNo] || 0) - avgP;
+          mult *= Math.max(0.85, Math.min(1.15, 1.0 - diffP * rivalWeight));
+        }
+        peerCompetitionMultipliers[mf.flightNo] = Number(Math.max(0.80, Math.min(1.22, mult)).toFixed(3));
+      }
     }
   }
 

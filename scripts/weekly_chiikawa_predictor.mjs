@@ -3195,7 +3195,11 @@ export async function generateWeeklyPrediction() {
         fleetDb,
         {
           nightStayCode,
-          lastFlightNo: lastTodayFlight?.flightNo || null
+          lastFlightNo: lastTodayFlight?.flightNo || null,
+          wasSameRegionalYesterday: Boolean(
+            nightStayCode && nightStayCode !== 'HND' && refDayFlights.length > 0 &&
+            (refDayFlights[0].origCode || refDayFlights[0].orig) === nightStayCode
+          )
         }
       );
       console.log(`🛩️ 他76Pフリート需給分析(通常日): 稼働中=${normalPeerAnalysis.activePeerCount}機 / 羽田泊計=${normalPeerAnalysis.totalHndStaysInclSelf}機(他${normalPeerAnalysis.estimatedPeerHndStays}機) vs 明朝羽田=${normalPeerAnalysis.tomorrowMorningHndDemand}枠 ➔ ${normalPeerAnalysis.standbyRiskLabel} (α=${normalPeerAnalysis.probabilitySmoothingAlpha}, repeatMult=${normalPeerAnalysis.empiricalRepeatStats?.repeatMultiplier})`);
