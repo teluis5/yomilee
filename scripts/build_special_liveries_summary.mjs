@@ -10,6 +10,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { evaluateSpecialLiveries } from './evaluate_special_liveries.mjs';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const YOMILEE_ROOT = path.resolve(__dirname, '..');
@@ -118,6 +120,11 @@ export function buildSpecialLiveriesSummary() {
     fs.writeFileSync(path.join(SRC_DATA_DIR, 'special_liveries_predictions.json'), JSON.stringify(out, null, 2), 'utf-8');
   }
   console.log(`✅ 11機統合予測サマリーを保存しました: ${outPath}`);
+  try {
+    evaluateSpecialLiveries();
+  } catch (e) {
+    console.warn('⚠️ 特別塗装機 予想採点スキップ:', e.message);
+  }
   return out;
 }
 
