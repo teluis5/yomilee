@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026年12月4日 20:00",
-  "updatedAtIso": "2026-12-04T11:00:19.807Z",
+  "updatedAt": "2026年12月4日 21:00",
+  "updatedAtIso": "2026-12-04T12:00:33.313Z",
   "totalJets": 1,
   "jets": [
     {
@@ -111,9 +111,45 @@
           "isLive": false,
           "isLanded": true,
           "isToday": true
+        },
+        {
+          "flightNo": "JL267",
+          "origin": "HND",
+          "dest": "HIJ",
+          "originName": "東京(羽田) (HND)",
+          "destinationName": "広島 (HIJ)",
+          "origCode": "HND",
+          "destCode": "HIJ",
+          "route": "東京(羽田) ➔ 広島",
+          "depTime": "19:55",
+          "arrTime": "21:25",
+          "timeRange": "19:55 - 21:25",
+          "dateJst": "2026-12-04",
+          "status": "Unknown",
+          "isLive": false,
+          "isLanded": false,
+          "isToday": true
         }
       ],
       "recentFlights": [
+        {
+          "flightNo": "JL267",
+          "origin": "HND",
+          "dest": "HIJ",
+          "originName": "東京(羽田) (HND)",
+          "destinationName": "広島 (HIJ)",
+          "origCode": "HND",
+          "destCode": "HIJ",
+          "route": "東京(羽田) ➔ 広島",
+          "depTime": "19:55",
+          "arrTime": "21:25",
+          "timeRange": "19:55 - 21:25",
+          "dateJst": "2026-12-04",
+          "status": "Unknown",
+          "isLive": false,
+          "isLanded": false,
+          "isToday": true
+        },
         {
           "flightNo": "JL264",
           "origin": "HIJ",
@@ -203,24 +239,6 @@
           "isLive": false,
           "isLanded": true,
           "isToday": true
-        },
-        {
-          "flightNo": "JL3009",
-          "origin": "NRT",
-          "dest": "ITM",
-          "originName": "東京(成田) (NRT)",
-          "destinationName": "大阪(伊丹) (ITM)",
-          "origCode": "NRT",
-          "destCode": "ITM",
-          "route": "東京(成田) ➔ 大阪(伊丹)",
-          "depTime": "18:59",
-          "arrTime": "20:09",
-          "timeRange": "18:59 - 20:09",
-          "dateJst": "2026-12-03",
-          "status": "Landed 20:09",
-          "isLive": false,
-          "isLanded": true,
-          "isToday": false
         }
       ]
     }
@@ -230,63 +248,21 @@
       "id": "jal-jubilee",
       "reg": "JA339J",
       "name": "JAL Jubilee Express",
-      "nightStayName": "関空 (33%)",
-      "nightStayCode": "KIX",
-      "isNightStayConfirmed": false,
+      "nightStayName": "羽田 (確定)",
+      "nightStayCode": "HND",
+      "isNightStayConfirmed": true,
       "nightStayProbabilities": [
-        {
-          "code": "KIX",
-          "airport": "関空",
-          "weight": 1.08,
-          "floored": 33,
-          "remainder": 0.9268292682926855,
-          "originalIndex": 0,
-          "probability": 33
-        },
         {
           "code": "HND",
           "airport": "羽田",
-          "weight": 1,
-          "floored": 31,
-          "remainder": 0.4878048780487809,
-          "originalIndex": 1,
-          "probability": 31
-        },
-        {
-          "code": "NGO",
-          "airport": "名古屋(中部",
-          "weight": 0.6,
-          "floored": 18,
-          "remainder": 0.292682926829265,
-          "originalIndex": 2,
-          "probability": 18
-        },
-        {
-          "code": "HIJ",
-          "airport": "広島",
-          "weight": 0.6,
-          "floored": 18,
-          "remainder": 0.292682926829265,
-          "originalIndex": 3,
-          "probability": 18
+          "weight": 1.6,
+          "floored": 100,
+          "remainder": 0,
+          "originalIndex": 0,
+          "probability": 100
         }
       ],
-      "predictedRemainingToday": [
-        {
-          "flightNo": "JL229",
-          "orig": "HND",
-          "dest": "KIX",
-          "origCode": "HND",
-          "destCode": "KIX",
-          "route": "東京(羽田) ➔ 大阪(関空)",
-          "depTime": "20:55",
-          "arrTime": "22:20",
-          "time": "20:55発 - 22:20着 (予想)",
-          "model": "73H",
-          "status": "予想 (関空泊候補)",
-          "isPredicted": true
-        }
-      ],
+      "predictedRemainingToday": [],
       "todayPlans": [],
       "tomorrowDate": "2026-12-05",
       "tomorrowPlans": [
@@ -296,10 +272,19 @@
           "stayCode": "CTS",
           "rank": "本命",
           "probability": 40,
-          "routeSummary": "関空 ➔ 新千歳 ➔ 関空 ➔ 新千歳",
+          "routeSummary": "羽田 ➔ 関空 ➔ 新千歳 ➔ 関空 ➔ 新千歳",
           "flights": [
             {
               "step": "第1便",
+              "flightNo": "JL221",
+              "orig": "HND",
+              "dest": "KIX",
+              "route": "東京(羽田) ➔ 大阪(関空)",
+              "time": "07:05発 - 08:25着",
+              "tag": "予想"
+            },
+            {
+              "step": "第2便",
               "flightNo": "JL2501",
               "orig": "KIX",
               "dest": "CTS",
@@ -308,7 +293,7 @@
               "tag": "予想"
             },
             {
-              "step": "第2便",
+              "step": "第3便",
               "flightNo": "JL2504",
               "orig": "CTS",
               "dest": "KIX",
@@ -317,7 +302,7 @@
               "tag": "予想"
             },
             {
-              "step": "第3便",
+              "step": "第4便",
               "flightNo": "JL2505",
               "orig": "KIX",
               "dest": "CTS",
@@ -333,10 +318,19 @@
           "stayCode": "KIX",
           "rank": "候補",
           "probability": 30,
-          "routeSummary": "関空 ➔ 新千歳 ➔ 関空 ➔ 新千歳 ➔ 関空",
+          "routeSummary": "羽田 ➔ 関空 ➔ 新千歳 ➔ 関空 ➔ 新千歳 ➔ 関空",
           "flights": [
             {
               "step": "第1便",
+              "flightNo": "JL221",
+              "orig": "HND",
+              "dest": "KIX",
+              "route": "東京(羽田) ➔ 大阪(関空)",
+              "time": "07:05発 - 08:25着",
+              "tag": "予想"
+            },
+            {
+              "step": "第2便",
               "flightNo": "JL2501",
               "orig": "KIX",
               "dest": "CTS",
@@ -345,7 +339,7 @@
               "tag": "予想"
             },
             {
-              "step": "第2便",
+              "step": "第3便",
               "flightNo": "JL2504",
               "orig": "CTS",
               "dest": "KIX",
@@ -354,7 +348,7 @@
               "tag": "予想"
             },
             {
-              "step": "第3便",
+              "step": "第4便",
               "flightNo": "JL2505",
               "orig": "KIX",
               "dest": "CTS",
@@ -363,7 +357,7 @@
               "tag": "予想"
             },
             {
-              "step": "第4便",
+              "step": "第5便",
               "flightNo": "JL2506",
               "orig": "CTS",
               "dest": "KIX",
@@ -379,10 +373,19 @@
           "stayCode": "HND",
           "rank": "候補",
           "probability": 30,
-          "routeSummary": "関空 ➔ 新千歳 ➔ 関空 ➔ 新千歳 ➔ 関空 ➔ 羽田",
+          "routeSummary": "羽田 ➔ 関空 ➔ 新千歳 ➔ 関空 ➔ 新千歳 ➔ 関空 ➔ 羽田",
           "flights": [
             {
               "step": "第1便",
+              "flightNo": "JL221",
+              "orig": "HND",
+              "dest": "KIX",
+              "route": "東京(羽田) ➔ 大阪(関空)",
+              "time": "07:05発 - 08:25着",
+              "tag": "予想"
+            },
+            {
+              "step": "第2便",
               "flightNo": "JL2501",
               "orig": "KIX",
               "dest": "CTS",
@@ -391,7 +394,7 @@
               "tag": "予想"
             },
             {
-              "step": "第2便",
+              "step": "第3便",
               "flightNo": "JL2504",
               "orig": "CTS",
               "dest": "KIX",
@@ -400,7 +403,7 @@
               "tag": "予想"
             },
             {
-              "step": "第3便",
+              "step": "第4便",
               "flightNo": "JL2505",
               "orig": "KIX",
               "dest": "CTS",
@@ -409,7 +412,7 @@
               "tag": "予想"
             },
             {
-              "step": "第4便",
+              "step": "第5便",
               "flightNo": "JL2506",
               "orig": "CTS",
               "dest": "KIX",
@@ -418,7 +421,7 @@
               "tag": "予想"
             },
             {
-              "step": "第5便",
+              "step": "第6便",
               "flightNo": "JL228",
               "orig": "KIX",
               "dest": "HND",
