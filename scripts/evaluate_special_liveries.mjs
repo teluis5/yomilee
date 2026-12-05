@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -9,7 +10,7 @@ const DATA_DIR = path.join(YOMILEE_ROOT, 'data');
 
 const EVAL_OUT_FILE = path.join(DATA_DIR, 'special_liveries_evaluation.json');
 const REGISTRY_FILE = path.join(DATA_DIR, 'special_liveries_registry.json');
-const SUMMARY_FILE = path.join(DATA_DIR, 'special_liveries_predictions.json');
+const FR24_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 
 function readJsonSafe(filePath, fallback = null) {
   try {
@@ -22,48 +23,41 @@ function normFn(fn) {
   return String(fn || '').trim().toUpperCase().replace(/\s+/g, '');
 }
 
+function fetchRecentActualsByDate(reg, todayJst) {
+  const byDate = {};
+  try {
+    const url = `https://api.flightradar24.com/common/v1/flight/list.json?query=${reg}&fetchBy=reg&page=1&limit=20`;
+    const stdout = execSync(`curl.exe -s -m 10 -H "User-Agent: ${FR24_UA}" "${url}"`, { encoding: 'utf-8' });
+    const raw = JSON.parse(stdout)?.result?.response?.data || [];
+    for (const f of raw) {
+      const ts = f?.time?.scheduled?.departure || f?.time?.real?.departure;
+      if (!ts) continue;
+      const d = new Date(ts * 1000 + 9 * 3600 * 1000).toISOString().slice(0, 10);
+      if (d >= todayJst) continue;
+      const fn = normFn(f?.identification?.number?.default || f?.identification?.callsign || '');
+      if (!fn) continue;
+      (byDate[d] ||= []).push({ flightNo: fn, ts });
+    }
+    for (const d of Object.keys(byDate)) {
+      byDate[d].sort((a, b) => a.ts - b.ts);
+    }
+  } catch {}
+  return byDate;
+}
+
 /**
- * 特別塗装機（ちいかわジェット以外の国内機）について、
+ * 特別塗装機（ちいかわジェット以外の国内6機）について、
  * スナップショット予想（Plan A〜C）と実運航を突合し、的中率を自動採点・蓄積する。
  */
 export function evaluateSpecialLiveries() {
   const registry = readJsonSafe(REGISTRY_FILE, { aircraft: [] });
-  const summary = readJsonSafe(SUMMARY_FILE, { aircraft: [] });
   const existing = readJsonSafe(EVAL_OUT_FILE, { updatedAt: null, records: {}, summaryByAircraft: {} });
 
   const pokemonSnaps = readJsonSafe(path.join(DATA_DIR, 'pokemon_prediction_snapshots.json'), {});
   const jalSnaps = readJsonSafe(path.join(DATA_DIR, 'jal_prediction_snapshots.json'), {});
+  const regionalSnaps = readJsonSafe(path.join(DATA_DIR, 'regional_prediction_snapshots.json'), {});
 
-  // 実運航の取得元: summary内の todayFlights / recentFlights
-  const actualsByIdDate = {};
-  for (const ac of summary.aircraft || []) {
-    if (!ac?.id || ac.id === 'chiikawa' || ac.scope === 'international') continue;
-    const allF = [...(ac.recentFlights || []), ...(ac.todayFlights || [])];
-    for (const f of allF) {
-      const d = f.dateStr || f.date;
-      if (!d || !f.flightNo) continue;
-      ((actualsByIdDate[ac.id] ||= {})[d] ||= []).push({
-        flightNo: normFn(f.flightNo),
-        depTime: f.depTime || '',
-        isLanded: Boolean(f.isLanded)
-      });
-    }
-    for (const d of Object.keys(actualsByIdDate[ac.id] || {})) {
-      const seen = new Set();
-      actualsByIdDate[ac.id][d] = actualsByIdDate[ac.id][d]
-        .filter(x => {
-          const k = `${x.flightNo}|${x.depTime}`;
-          if (seen.has(k)) return false;
-          seen.add(k);
-          return true;
-        })
-        .sort((a, b) => a.depTime.localeCompare(b.depTime));
-    }
-  }
-
-  // スナップショット統合 (id:date -> plans)
-  const snapByIdDate = { ...pokemonSnaps, ...jalSnaps };
-
+  const snapByIdDate = { ...pokemonSnaps, ...jalSnaps, ...regionalSnaps };
   const records = { ...(existing.records || {}) };
   const todayJst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 
@@ -71,9 +65,17 @@ export function evaluateSpecialLiveries() {
     if (!ac?.id || ac.id === 'chiikawa' || ac.scope === 'international') continue;
     if (ac.serviceStart && ac.serviceStart > todayJst) continue;
 
-    const acActuals = actualsByIdDate[ac.id] || {};
-    for (const [d, actualList] of Object.entries(acActuals)) {
-      if (d >= todayJst) continue; // 確定した過去日のみ採点
+    // この機体で過去日のスナップショットがあり、まだ未採点の日があるか確認
+    const pendingDates = Object.keys(snapByIdDate)
+      .filter(k => k.startsWith(`${ac.id}:`))
+      .map(k => k.split(':')[1])
+      .filter(d => d && d < todayJst && !records[`${ac.id}:${d}`]);
+
+    if (pendingDates.length === 0) continue;
+
+    const actualsByDate = fetchRecentActualsByDate(ac.reg, todayJst);
+    for (const d of pendingDates) {
+      const actualList = actualsByDate[d] || [];
       if (actualList.length === 0) continue;
 
       const key = `${ac.id}:${d}`;
@@ -105,7 +107,6 @@ export function evaluateSpecialLiveries() {
     }
   }
 
-  // 機体別集計
   const summaryByAircraft = {};
   for (const rec of Object.values(records)) {
     const s = (summaryByAircraft[rec.id] ||= {

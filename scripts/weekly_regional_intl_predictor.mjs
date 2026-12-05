@@ -549,6 +549,28 @@ export async function generateRegionalAndIntlPrediction() {
     fs.writeFileSync(SRC_OUTPUT_FILE, JSON.stringify(result, null, 2), 'utf-8');
   }
   console.log(`💾 グループC/D予測データを保存しました: ${OUTPUT_FILE}`);
+
+  // 全国内機（ロコン・BC1・BC2・ナッシー）の翌日以降スナップショットをImmutable保存
+  try {
+    const snapFile = path.join(DATA_DIR, 'regional_prediction_snapshots.json');
+    let snaps = {};
+    if (fs.existsSync(snapFile)) {
+      try { snaps = JSON.parse(fs.readFileSync(snapFile, 'utf-8')); } catch {}
+    }
+    const todayJstStr = jstNow.toISOString().slice(0, 10);
+    for (const rj of regionalJets) {
+      if (!rj?.tomorrowDate || !Array.isArray(rj.tomorrowPlans) || rj.tomorrowPlans.length === 0) continue;
+      const key = `${rj.id}:${rj.tomorrowDate}`;
+      if (rj.tomorrowDate > todayJstStr || !snaps[key]) {
+        snaps[key] = rj.tomorrowPlans;
+      }
+    }
+    fs.writeFileSync(snapFile, JSON.stringify(snaps, null, 2), 'utf-8');
+    console.log(`📸 グループCスナップショット保存完了: ${Object.keys(snaps).length} 件`);
+  } catch (e) {
+    console.warn('⚠️ グループCスナップショット保存スキップ:', e.message);
+  }
+
   return result;
 }
 
