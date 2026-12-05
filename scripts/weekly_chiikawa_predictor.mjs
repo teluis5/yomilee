@@ -3052,28 +3052,39 @@ export async function generateWeeklyPrediction() {
     currentAirportCode = todayFlights[0].origCode;
   }
 
-  // 5.5 羽田着陸直後の他76Pリアルタイム消去法（折返し便未確定のときのみ軽量発動・15分キャッシュ共用）
+  // 5.5 着陸直後の他76Pリアルタイム消去法（羽田および競合76P便が存在する地方空港で折返し便未確定のとき軽量発動・15分キャッシュ共用）
   const hasPendingFutureJa609a = todayFlights.some(f => !f.isLanded && !f.isLive);
-  if (!liveFlight && landedToday.length > 0 && currentAirportCode === 'HND' && !hasPendingFutureJa609a) {
-    try {
-      const peerCacheFile = path.join(DATA_DIR, 'ana_76p_peer_snapshot.json');
-      const peerSnap = fetchPeer76PFleetSnapshot(todayStr, peerCacheFile, { ttlMs: 15 * 60 * 1000 });
-      let addedByPeer = 0;
-      for (const p of (peerSnap?.peers || [])) {
-        if (!p?.isActiveToday || !Array.isArray(p.todayFlightNos)) continue;
-        for (const fn of p.todayFlightNos) {
-          const normFn = normalizeFlightNo(fn);
-          if (normFn && !assignedOtherMap.has(normFn)) {
-            assignedOtherMap.set(normFn, p.reg);
-            addedByPeer++;
+  if (!liveFlight && landedToday.length > 0 && currentAirportCode && !hasPendingFutureJa609a) {
+    const lastLandedAt = landedToday[landedToday.length - 1];
+    const lastArrMin = parseTimeToMinutes(lastLandedAt?.actualArrTime || lastLandedAt?.arrTime);
+    const todayKeyPeer = todayStr.replace(/-/g, '');
+    const dayMapPeer = anaFleetData?.dates?.[todayKeyPeer] || {};
+    const future76PDepsFromHere = Object.values(dayMapPeer).filter(f => {
+      if (!f || f.isCancelled || !f.is76P || f.origin !== currentAirportCode) return false;
+      const dm = parseTimeToMinutes(f.depTime);
+      return lastArrMin === null || (dm !== null && dm >= lastArrMin + 30);
+    });
+    if (currentAirportCode === 'HND' || future76PDepsFromHere.length >= 2) {
+      try {
+        const peerCacheFile = path.join(DATA_DIR, 'ana_76p_peer_snapshot.json');
+        const peerSnap = fetchPeer76PFleetSnapshot(todayStr, peerCacheFile, { ttlMs: 15 * 60 * 1000 });
+        let addedByPeer = 0;
+        for (const p of (peerSnap?.peers || [])) {
+          if (!p?.isActiveToday || !Array.isArray(p.todayFlightNos)) continue;
+          for (const fn of p.todayFlightNos) {
+            const normFn = normalizeFlightNo(fn);
+            if (normFn && !assignedOtherMap.has(normFn)) {
+              assignedOtherMap.set(normFn, p.reg);
+              addedByPeer++;
+            }
           }
         }
+        if (addedByPeer > 0) {
+          console.log(`⚡ [${currentAirportCode}着陸リアルタイム消去法] 他76Pの本日実績 ${addedByPeer} 便を追加除外しました`);
+        }
+      } catch (e) {
+        console.warn(`⚠️ ${currentAirportCode}着陸リアルタイム消去法スキップ:`, e.message);
       }
-      if (addedByPeer > 0) {
-        console.log(`⚡ [羽田着陸リアルタイム消去法] 他76Pの本日実績 ${addedByPeer} 便を追加除外しました`);
-      }
-    } catch (e) {
-      console.warn('⚠️ 羽田着陸リアルタイム消去法スキップ:', e.message);
     }
   }
 
