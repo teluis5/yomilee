@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026年12月5日 19:00",
-  "updatedAtIso": "2026-12-05T10:00:25.436Z",
+  "updatedAt": "2026年12月5日 20:00",
+  "updatedAtIso": "2026-12-05T11:00:19.341Z",
   "totalJets": 1,
   "jets": [
     {
@@ -18,9 +18,26 @@
       "routesSummary": "羽田 / 伊丹 ➔ 三沢 / 大分 / 函館 / 福岡 / 札幌 / 沖縄 等 737-800幹線・地方線",
       "color": "#0284c7",
       "serviceStart": "2026-06-04",
-      "flightState": "着陸済・駐機中 🟡",
-      "currentLocation": "東京(羽田) (HND)",
-      "currentFlight": null,
+      "flightState": "飛行中 🟢",
+      "currentLocation": "東京(羽田) (HND) ➔ 青森 (AOJ)",
+      "currentFlight": {
+        "flightNo": "JL149",
+        "origin": "HND",
+        "dest": "AOJ",
+        "originName": "東京(羽田) (HND)",
+        "destinationName": "青森 (AOJ)",
+        "origCode": "HND",
+        "destCode": "AOJ",
+        "route": "東京(羽田) ➔ 青森",
+        "depTime": "19:06",
+        "arrTime": "20:10",
+        "timeRange": "19:06 - 20:10",
+        "dateJst": "2026-12-05",
+        "status": "Estimated 20:01",
+        "isLive": true,
+        "isLanded": false,
+        "isToday": true
+      },
       "todayFlights": [
         {
           "flightNo": "JL252",
@@ -121,12 +138,12 @@
           "origCode": "HND",
           "destCode": "AOJ",
           "route": "東京(羽田) ➔ 青森",
-          "depTime": "18:45",
+          "depTime": "19:06",
           "arrTime": "20:10",
-          "timeRange": "18:45 - 20:10",
+          "timeRange": "19:06 - 20:10",
           "dateJst": "2026-12-05",
-          "status": "Estimated dep 18:51",
-          "isLive": false,
+          "status": "Estimated 20:01",
+          "isLive": true,
           "isLanded": false,
           "isToday": true
         }
@@ -141,12 +158,12 @@
           "origCode": "HND",
           "destCode": "AOJ",
           "route": "東京(羽田) ➔ 青森",
-          "depTime": "18:45",
+          "depTime": "19:06",
           "arrTime": "20:10",
-          "timeRange": "18:45 - 20:10",
+          "timeRange": "19:06 - 20:10",
           "dateJst": "2026-12-05",
-          "status": "Estimated dep 18:51",
-          "isLive": false,
+          "status": "Estimated 20:01",
+          "isLive": true,
           "isLanded": false,
           "isToday": true
         },
@@ -248,60 +265,33 @@
       "id": "jal-jubilee",
       "reg": "JA339J",
       "name": "JAL Jubilee Express",
-      "nightStayName": "青森 (37%)",
-      "nightStayCode": "AOJ",
+      "nightStayName": "羽田 (100%)",
+      "nightStayCode": "HND",
       "isNightStayConfirmed": false,
       "nightStayProbabilities": [
         {
-          "code": "AOJ",
-          "airport": "青森",
-          "weight": 0.6,
-          "floored": 37,
-          "remainder": 0.03703703703703809,
+          "code": "HND",
+          "airport": "羽田",
+          "weight": 3.1,
+          "floored": 100,
+          "remainder": 0,
           "originalIndex": 0,
-          "probability": 37
-        },
-        {
-          "code": "OKJ",
-          "airport": "岡山",
-          "weight": 0.6,
-          "floored": 37,
-          "remainder": 0.03703703703703809,
-          "originalIndex": 1,
-          "probability": 37
-        },
-        {
-          "code": "NGO",
-          "airport": "名古屋(中部",
-          "weight": 0.21,
-          "floored": 13,
-          "remainder": 0.9629629629629619,
-          "originalIndex": 2,
-          "probability": 13
-        },
-        {
-          "code": "KIX",
-          "airport": "関空",
-          "weight": 0.21,
-          "floored": 13,
-          "remainder": 0.9629629629629619,
-          "originalIndex": 3,
-          "probability": 13
+          "probability": 100
         }
       ],
       "predictedRemainingToday": [
         {
-          "flightNo": "JL151",
-          "orig": "HND",
-          "dest": "AOJ",
-          "origCode": "HND",
-          "destCode": "AOJ",
-          "route": "東京(羽田) ➔ 青森",
-          "depTime": "19:45",
-          "arrTime": "21:05",
-          "time": "19:45発 - 21:05着 (予想)",
+          "flightNo": "JL150",
+          "orig": "AOJ",
+          "dest": "HND",
+          "origCode": "AOJ",
+          "destCode": "HND",
+          "route": "青森 ➔ 東京(羽田)",
+          "depTime": "20:45",
+          "arrTime": "22:10",
+          "time": "20:45発 - 22:10着 (予想)",
           "model": "73H",
-          "status": "予想 (青森泊候補)",
+          "status": "予想 (羽田泊候補)",
           "isPredicted": true
         }
       ],
@@ -314,10 +304,19 @@
           "stayCode": "CTS",
           "rank": "本命",
           "probability": 40,
-          "routeSummary": "関空 ➔ 新千歳 ➔ 関空 ➔ 新千歳",
+          "routeSummary": "羽田 ➔ 関空 ➔ 新千歳 ➔ 関空 ➔ 新千歳",
           "flights": [
             {
               "step": "第1便",
+              "flightNo": "JL221",
+              "orig": "HND",
+              "dest": "KIX",
+              "route": "東京(羽田) ➔ 大阪(関空)",
+              "time": "07:05発 - 08:25着",
+              "tag": "予想"
+            },
+            {
+              "step": "第2便",
               "flightNo": "JL2501",
               "orig": "KIX",
               "dest": "CTS",
@@ -326,7 +325,7 @@
               "tag": "予想"
             },
             {
-              "step": "第2便",
+              "step": "第3便",
               "flightNo": "JL2504",
               "orig": "CTS",
               "dest": "KIX",
@@ -335,7 +334,7 @@
               "tag": "予想"
             },
             {
-              "step": "第3便",
+              "step": "第4便",
               "flightNo": "JL2505",
               "orig": "KIX",
               "dest": "CTS",
@@ -351,10 +350,19 @@
           "stayCode": "KIX",
           "rank": "候補",
           "probability": 30,
-          "routeSummary": "関空 ➔ 新千歳 ➔ 関空 ➔ 新千歳 ➔ 関空",
+          "routeSummary": "羽田 ➔ 関空 ➔ 新千歳 ➔ 関空 ➔ 新千歳 ➔ 関空",
           "flights": [
             {
               "step": "第1便",
+              "flightNo": "JL221",
+              "orig": "HND",
+              "dest": "KIX",
+              "route": "東京(羽田) ➔ 大阪(関空)",
+              "time": "07:05発 - 08:25着",
+              "tag": "予想"
+            },
+            {
+              "step": "第2便",
               "flightNo": "JL2501",
               "orig": "KIX",
               "dest": "CTS",
@@ -363,7 +371,7 @@
               "tag": "予想"
             },
             {
-              "step": "第2便",
+              "step": "第3便",
               "flightNo": "JL2504",
               "orig": "CTS",
               "dest": "KIX",
@@ -372,7 +380,7 @@
               "tag": "予想"
             },
             {
-              "step": "第3便",
+              "step": "第4便",
               "flightNo": "JL2505",
               "orig": "KIX",
               "dest": "CTS",
@@ -381,7 +389,7 @@
               "tag": "予想"
             },
             {
-              "step": "第4便",
+              "step": "第5便",
               "flightNo": "JL2506",
               "orig": "CTS",
               "dest": "KIX",
@@ -397,10 +405,19 @@
           "stayCode": "HND",
           "rank": "候補",
           "probability": 30,
-          "routeSummary": "関空 ➔ 新千歳 ➔ 関空 ➔ 新千歳 ➔ 関空 ➔ 羽田",
+          "routeSummary": "羽田 ➔ 関空 ➔ 新千歳 ➔ 関空 ➔ 新千歳 ➔ 関空 ➔ 羽田",
           "flights": [
             {
               "step": "第1便",
+              "flightNo": "JL221",
+              "orig": "HND",
+              "dest": "KIX",
+              "route": "東京(羽田) ➔ 大阪(関空)",
+              "time": "07:05発 - 08:25着",
+              "tag": "予想"
+            },
+            {
+              "step": "第2便",
               "flightNo": "JL2501",
               "orig": "KIX",
               "dest": "CTS",
@@ -409,7 +426,7 @@
               "tag": "予想"
             },
             {
-              "step": "第2便",
+              "step": "第3便",
               "flightNo": "JL2504",
               "orig": "CTS",
               "dest": "KIX",
@@ -418,7 +435,7 @@
               "tag": "予想"
             },
             {
-              "step": "第3便",
+              "step": "第4便",
               "flightNo": "JL2505",
               "orig": "KIX",
               "dest": "CTS",
@@ -427,7 +444,7 @@
               "tag": "予想"
             },
             {
-              "step": "第4便",
+              "step": "第5便",
               "flightNo": "JL2506",
               "orig": "CTS",
               "dest": "KIX",
@@ -436,7 +453,7 @@
               "tag": "予想"
             },
             {
-              "step": "第5便",
+              "step": "第6便",
               "flightNo": "JL228",
               "orig": "KIX",
               "dest": "HND",
