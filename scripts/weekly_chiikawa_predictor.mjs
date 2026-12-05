@@ -3052,6 +3052,31 @@ export async function generateWeeklyPrediction() {
     currentAirportCode = todayFlights[0].origCode;
   }
 
+  // 5.5 羽田着陸直後の他76Pリアルタイム消去法（折返し便未確定のときのみ軽量発動・15分キャッシュ共用）
+  const hasPendingFutureJa609a = todayFlights.some(f => !f.isLanded && !f.isLive);
+  if (!liveFlight && landedToday.length > 0 && currentAirportCode === 'HND' && !hasPendingFutureJa609a) {
+    try {
+      const peerCacheFile = path.join(DATA_DIR, 'ana_76p_peer_snapshot.json');
+      const peerSnap = fetchPeer76PFleetSnapshot(todayStr, peerCacheFile, { ttlMs: 15 * 60 * 1000 });
+      let addedByPeer = 0;
+      for (const p of (peerSnap?.peers || [])) {
+        if (!p?.isActiveToday || !Array.isArray(p.todayFlightNos)) continue;
+        for (const fn of p.todayFlightNos) {
+          const normFn = normalizeFlightNo(fn);
+          if (normFn && !assignedOtherMap.has(normFn)) {
+            assignedOtherMap.set(normFn, p.reg);
+            addedByPeer++;
+          }
+        }
+      }
+      if (addedByPeer > 0) {
+        console.log(`⚡ [羽田着陸リアルタイム消去法] 他76Pの本日実績 ${addedByPeer} 便を追加除外しました`);
+      }
+    } catch (e) {
+      console.warn('⚠️ 羽田着陸リアルタイム消去法スキップ:', e.message);
+    }
+  }
+
   // 6. 当日残り便＆今夜の宿泊地ベイズ推定
   const remainderPred = predictTodayRemainderAndNightStay(
     todayFlights,
@@ -3060,6 +3085,74 @@ export async function generateWeeklyPrediction() {
     learnedModel,
     assignedOtherMap
   );
+
+  // 6.5 前夜スナップショットとのヒステリシス（不要な二転三転防止ガード）
+  let snapshotsForGuard = {};
+  if (fs.existsSync(SNAPSHOT_FILE)) {
+    try {
+      snapshotsForGuard = JSON.parse(fs.readFileSync(SNAPSHOT_FILE, 'utf-8'));
+    } catch {}
+  }
+  const prevSnapRaw = snapshotsForGuard[todayStr];
+  const prevSnapPlans = Array.isArray(prevSnapRaw) ? prevSnapRaw : (prevSnapRaw?.plans || null);
+  if (prevSnapPlans && prevSnapPlans.length > 0 && remainderPred.todayPlans?.length >= 2) {
+    const prevPlanA = prevSnapPlans[0];
+    const prevFlights = (prevPlanA?.flights || []).map(f => normalizeFlightNo(f.flightNo));
+    const actualLandedOrLive = todayFlights.filter(f => f.isLanded || f.isLive);
+    // 1) 実運航便がすべて前夜プランAに沿っているか
+    const allMatchPrevA = actualLandedOrLive.every((f, idx) => prevFlights[idx] === f.flightNo);
+    // 2) 15分以上の大幅遅延がないか
+    const hasMajorDelay = actualLandedOrLive.some(f => {
+      const schedM = parseTimeToMinutes(f.arrTime || f.depTime);
+      const actM = parseTimeToMinutes(f.actualArrTime || f.actualDepTime);
+      return schedM !== null && actM !== null && (actM - schedM) >= 15;
+    });
+    // 3) 前夜プランAの残り便が他機体除外・シップチェンジ(76P離脱)で消えていないか
+    const todayKeyGuard = todayStr.replace(/-/g, '');
+    const dayMapGuard = anaFleetData?.dates?.[todayKeyGuard] || {};
+    const remainingPrevFns = prevFlights.slice(actualLandedOrLive.length);
+    const remainingStillValid = remainingPrevFns.length > 0 && remainingPrevFns.every(fn => {
+      if (assignedOtherMap.has(fn)) return false;
+      const df = dayMapGuard[fn];
+      return df && !df.isCancelled && df.is76P;
+    });
+
+    const curTopFirstRem = normalizeFlightNo(remainderPred.todayPlans[0]?.flights?.[0]?.flightNo);
+    const prevNextFn = remainingPrevFns[0];
+    if (allMatchPrevA && !hasMajorDelay && remainingStillValid && prevNextFn && curTopFirstRem && curTopFirstRem !== prevNextFn) {
+      const matchingPlanIdx = remainderPred.todayPlans.findIndex(
+        p => normalizeFlightNo(p.flights?.[0]?.flightNo) === prevNextFn
+      );
+      if (matchingPlanIdx > 0) {
+        // 前夜プランAと一致するルートを先頭へ戻し、不要なブレを抑止
+        const [matched] = remainderPred.todayPlans.splice(matchingPlanIdx, 1);
+        const topProb = remainderPred.todayPlans[0].probability;
+        matched.probability = Math.max(matched.probability, topProb);
+        remainderPred.todayPlans.unshift(matched);
+        const matchedRem = (matched.flights || []).slice(todayFlights.length);
+        remainderPred.predictedRemainingToday = matchedRem.map((rf, idx) => {
+          const isFinal = idx === matchedRem.length - 1;
+          const [depT = '', arrT = ''] = String(rf.time || '').replace(/発|着|\(予想\)/g, '').split('-').map(s => s.trim());
+          return {
+            flightNo: rf.flightNo,
+            origCode: rf.orig,
+            destCode: rf.dest,
+            route: rf.route,
+            depTime: depT,
+            arrTime: arrT,
+            time: `${depT}発 - ${arrT}着 (予想)`,
+            status: isFinal ? `本命維持 (${matched.probability}%・前夜プランA連動)` : '後続便候補',
+            isPierLocked: false,
+            pierLockReason: null,
+            isLanded: false,
+            isLive: false,
+            isPredicted: true
+          };
+        });
+        console.log(`🛡️ [ブレ防止ガード] 前夜プランA (${prevNextFn}) と矛盾・大幅遅延なしのため本命を維持しました`);
+      }
+    }
+  }
 
   const {
     isNightStayConfirmed,

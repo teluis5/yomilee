@@ -322,20 +322,20 @@ export function getHndContentionFactor(bipartite, curArrFn, candidateDepFn) {
   if (!assignedOwner) return 1.0;
 
   if (assignedOwner === aFn) {
-    // フリート全体最適マッチで自機(aFn)に割り当てられた本命便
+    // フリート全体最適マッチで自機(aFn)に割り当てられた本命・残余便
     const myW = bipartite.weightLookup.get(`${aFn}>${dFn}`) || 0;
     const rivals = (bipartite.adjByDep.get(dFn) || []).filter(e => e.aFn !== aFn);
     const maxRivalW = rivals.length > 0 ? Math.max(...rivals.map(r => r.w)) : 0;
-    if (myW > maxRivalW * 1.25) return 1.15;
-    return 1.08;
+    if (myW > maxRivalW * 1.25) return 1.22;
+    return 1.12;
   }
 
-  // 別到着便 assignedOwner が dFn を全体最適で確保している場合
+  // 別到着便 assignedOwner が dFn を全体最適で強く占有している場合（固定スジ回避を強化）
   const ownerW = bipartite.weightLookup.get(`${assignedOwner}>${dFn}`) || 0;
   const myW = bipartite.weightLookup.get(`${aFn}>${dFn}`) || 0;
-  if (ownerW > myW * 1.8) return 0.75;
-  if (ownerW > myW * 1.2) return 0.86;
-  return 0.94;
+  if (ownerW > myW * 1.8) return 0.48;
+  if (ownerW > myW * 1.2) return 0.68;
+  return 0.86;
 }
 
 // ============================================================================
@@ -889,6 +889,7 @@ export function fetchPeer76PFleetSnapshot(todayStr, cacheFilePath, options = {})
       lastArrTime: lastToday?.arrTime || null,
       isEveningFinal,
       lastActiveDate: isActiveToday ? todayStr : lastActiveDate,
+      todayFlightNos: todayFlights.map(x => x.flightNo),
       todayRouteBrief: todayFlights.map(x => `${x.flightNo}(${PEER_AIRPORT_SHORT[x.orig] || x.orig}→${PEER_AIRPORT_SHORT[x.dest] || x.dest})`).join(' / ')
     });
   }
