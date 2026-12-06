@@ -708,22 +708,25 @@ export function buildLearnedModel(fleetDb, cutoffDateStr = null, seasonStartDate
         }
       }
 
-      // 同日内の1次・2次マルコフ遷移を記録
+      // 同日内の1次・2次マルコフ遷移を記録（直近実績ほど重くする時間減衰：半減期21日・下限0.35）
+      const dayDateStr = dayList[0]?.date || '';
+      const recencyAgeDays = dayDateStr ? Math.max(0, (Date.now() - new Date(`${dayDateStr}T00:00:00+09:00`).getTime()) / 86400000) : 0;
+      const recencyW = Number(Math.max(0.35, Math.pow(0.5, recencyAgeDays / 21)).toFixed(3));
       for (let i = 0; i < dayList.length - 1; i++) {
         const curr = dayList[i];
         const next = dayList[i + 1];
         if (curr.dest === next.orig && next.depMin >= curr.arrMin) {
           if (!transitions[curr.normFn]) transitions[curr.normFn] = {};
-          transitions[curr.normFn][next.normFn] = (transitions[curr.normFn][next.normFn] || 0) + 1;
+          transitions[curr.normFn][next.normFn] = Number(((transitions[curr.normFn][next.normFn] || 0) + recencyW).toFixed(3));
           if (!transitionsByDow[dowType][curr.normFn]) transitionsByDow[dowType][curr.normFn] = {};
-          transitionsByDow[dowType][curr.normFn][next.normFn] = (transitionsByDow[dowType][curr.normFn][next.normFn] || 0) + 1;
+          transitionsByDow[dowType][curr.normFn][next.normFn] = Number(((transitionsByDow[dowType][curr.normFn][next.normFn] || 0) + recencyW).toFixed(3));
 
           if (i >= 1) {
             const prev = dayList[i - 1];
             if (prev.dest === curr.orig && curr.depMin >= prev.arrMin) {
               const pairKey = `${prev.normFn}>${curr.normFn}`;
               if (!secondOrderTransitions[pairKey]) secondOrderTransitions[pairKey] = {};
-              secondOrderTransitions[pairKey][next.normFn] = (secondOrderTransitions[pairKey][next.normFn] || 0) + 1;
+              secondOrderTransitions[pairKey][next.normFn] = Number(((secondOrderTransitions[pairKey][next.normFn] || 0) + recencyW).toFixed(3));
             }
           }
         }

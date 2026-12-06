@@ -276,8 +276,14 @@ export function buildHndBipartiteMatching(allDayFlights, learnedModel, excludedF
     else if (turn >= 35 && turn < 45) turnScore = 0.78;
     else if (turn > 95 && turn <= 135) turnScore = tr > 0 ? 0.85 : 0.45;
 
-    // 過去の筋（遷移実績）を時間より明確に支配的なシグナルとする
-    const transScore = tr > 0 ? (3.5 + Math.min(tr, 12) * 1.6) : 0.25;
+    // 過去の筋（遷移実績件数 × ベイズ信頼度平滑化）を時間より明確に支配的なシグナルとする
+    let transScore = 0.25;
+    if (tr > 0) {
+      const totA = Object.values(transitions[aFn] || {}).reduce((s, v) => s + (Number(v) || 0), 0);
+      const rate = totA > 0 ? tr / totA : 0;
+      const reliability = tr / (tr + 2.0); // 1/1(信頼度0.33)より12/15(信頼度0.86)を高く評価
+      transScore = 3.5 + (Math.min(tr, 20) * 1.4 + rate * 8.0) * reliability;
+    }
     const strictBonus = (depF.is767Strict ? 1.15 : 0.85);
     const gateAffinity = arrF.arrGate && depF.depGate
       ? evaluateHndSpotAffinityEnhanced(arrF.arrGate, depF.depGate, turn)
