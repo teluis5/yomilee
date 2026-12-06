@@ -75,10 +75,34 @@ export function resolveHndSpotFromOdptGate(arrGateRaw, airportCode = 'HND') {
 }
 
 /**
+ * ゲート番号またはODPT到着口文字列から羽田第2ターミナルの詳細エリアを判定する。
+ * - SATELLITE: 46〜48番（別棟サテライト）
+ * - NORTH: 50〜62番 / 到着口 "1,2,3" 系
+ * - SOUTH: 63〜75番 / 到着口 "4,5,6" 系
+ * - BUS: 500番台（沖止め）
+ */
+export function resolveHndArea(gateOrArrivalText) {
+  const s = String(gateOrArrivalText || '').trim().toUpperCase();
+  if (!s) return null;
+  if (s.includes('北ピア') || /(?:^|[^0-9])1\s*,\s*2(?:\s*,\s*3)?(?:$|[^0-9])/.test(s)) return 'NORTH';
+  if (s.includes('南ピア') || /(?:^|[^0-9])4\s*,\s*5(?:\s*,\s*6)?(?:$|[^0-9])/.test(s)) return 'SOUTH';
+  const m = s.match(/(\d{2,3})/);
+  if (!m) return null;
+  const num = parseInt(m[1], 10);
+  if (num >= 500 && num <= 599) return 'BUS';
+  if (num >= 46 && num <= 48) return 'SATELLITE';
+  if (num >= 49 && num <= 62) return 'NORTH';
+  if (num >= 63 && num <= 75) return 'SOUTH';
+  return null;
+}
+
+/**
  * 羽田スポット/ピア親和性スコア。
- * - 同一スポット番号: 1.12
- * - 短時間折返し（35〜95分）での同一ピア一致: 1.07 / 反対ピア: 0.95
- * - 100分超の長時間待機（トーイング移動あり得る）ではピア差を無効化（1.0）
+ * 日中の短時間折返し（35〜95分）では、物理的にまず発生しないゲート跨ぎを強く減衰する：
+ * - 沖止め(500番台) ⇄ ボーディングブリッジ: 0.12
+ * - サテライト(46〜48番) ⇄ 南ピア: 0.18 / ⇄ 北ピア: 0.35
+ * - 北ピア ⇄ 南ピア: 80分以下で 0.45 / 81〜100分で 0.75
+ * - 同一スポット番号: 1.22 / 同一エリア: 1.15
  */
 export function evaluateHndSpotAffinityEnhanced(currentSpot, candidateDepGate, turnaroundMin = null) {
   const spot = String(currentSpot || '').trim().toUpperCase();
@@ -88,20 +112,35 @@ export function evaluateHndSpotAffinityEnhanced(currentSpot, candidateDepGate, t
   const isExactSpotNum = /^(?:[4-9]\d|5\d\d)[A-Z]?$/.test(spot);
   const isExactGateNum = /^(?:[4-9]\d|5\d\d)[A-Z]?$/.test(gate);
   if (isExactSpotNum && isExactGateNum && spot === gate) {
-    return 1.12;
+    return 1.22;
   }
 
-  // ピア連動はクイックターン（35〜95分、または未指定時）に限定して適用
-  if (turnaroundMin !== null && (turnaroundMin < 35 || turnaroundMin > 95)) {
+  // 105分超の長時間インターバルはトーイング移動が可能なため中立
+  if (turnaroundMin !== null && (turnaroundMin < 35 || turnaroundMin > 105)) {
     return 1.0;
   }
 
-  const spotPier = resolveHndPier(spot);
-  const gatePier = resolveHndPier(gate);
-  if (spotPier && gatePier && spotPier !== 'BUS' && gatePier !== 'BUS') {
-    return spotPier === gatePier ? 1.07 : 0.95;
+  const spotArea = resolveHndArea(spot);
+  const gateArea = resolveHndArea(gate);
+  if (!spotArea || !gateArea) return 1.0;
+
+  if (spotArea === gateArea) {
+    return 1.15;
   }
-  return 1.0;
+  // 沖止め(BUS) ⇄ 本館/サテライトの短時間移動は原則不可
+  if (spotArea === 'BUS' || gateArea === 'BUS') {
+    return 0.12;
+  }
+  // サテライト(46〜48) ⇄ 本館の短時間移動を強く抑制
+  if (spotArea === 'SATELLITE' || gateArea === 'SATELLITE') {
+    const other = spotArea === 'SATELLITE' ? gateArea : spotArea;
+    return other === 'SOUTH' ? 0.18 : 0.35;
+  }
+  // 北ピア ⇄ 南ピア
+  if (turnaroundMin !== null && turnaroundMin > 80) {
+    return 0.75;
+  }
+  return 0.45;
 }
 
 /**
@@ -239,7 +278,10 @@ export function buildHndBipartiteMatching(allDayFlights, learnedModel, excludedF
     // 遷移実績が支配的なシグナル
     const transScore = tr > 0 ? (2.0 + Math.min(tr, 10) * 1.1) : 0.6;
     const strictBonus = (depF.is767Strict ? 1.15 : 0.85);
-    return turnScore * transScore * strictBonus;
+    const gateAffinity = arrF.arrGate && depF.depGate
+      ? evaluateHndSpotAffinityEnhanced(arrF.arrGate, depF.depGate, turn)
+      : 1.0;
+    return turnScore * transScore * strictBonus * gateAffinity;
   };
 
   const edges = [];
