@@ -1,24 +1,29 @@
 {
-  "updatedAt": "2026年12月6日 15:15",
-  "updatedAtIso": "2026-12-06T06:15:16.021Z",
+  "updatedAt": "2026年12月6日 15:30",
+  "updatedAtIso": "2026-12-06T06:30:14.006Z",
   "aircraft": {
     "model": "ボーイング 767-300ER",
     "reg": "JA609A",
     "nickname": "ANA ちいかわジェット",
-    "currentLocation": "福岡",
-    "currentLocationCode": "FUK",
-    "currentSpot": null,
-    "spotConfidenceNote": null,
+    "currentLocation": "飛行中 (福岡 ➔ 東京(羽田))",
+    "currentLocationCode": "HND",
+    "currentSpot": "北ピア(1,2,3)",
+    "spotConfidenceNote": "羽田第2ターミナル 北ピア（到着口1,2,3 / 46〜62番ゲート帯）連動判定",
     "groundSighting": null,
-    "isAirborne": false,
-    "nightStay": "福岡 (有力)",
-    "nightStayCode": "FUK",
+    "isAirborne": true,
+    "nightStay": "東京(羽田)(95%) / 長崎(5%)",
+    "nightStayCode": "HND",
     "isNightStayConfirmed": false,
     "nightStayProbabilities": [
       {
-        "airport": "福岡",
-        "code": "FUK",
-        "probability": 100
+        "airport": "東京(羽田)",
+        "code": "HND",
+        "probability": 95
+      },
+      {
+        "airport": "長崎",
+        "code": "NGS",
+        "probability": 5
       }
     ]
   },
@@ -134,16 +139,16 @@
     "asOfDate": "2026-12-06",
     "specialLiveryPolicy": "exclude_training_and_standby",
     "ja609aConsecutiveOperatingDays": 6,
-    "ja609aRecent7dLegs": 34,
-    "ja609aRecent14dLegs": 75,
+    "ja609aRecent7dLegs": 35,
+    "ja609aRecent14dLegs": 76,
     "ja609aHndStayStats": {
       "hndStayCount": 21,
       "idleAfterHnd": 1
     },
     "consecutiveRegionalStaysBeforeToday": 3,
-    "projectedRegionalStayStreak": 4,
-    "hndReturnPressure": "high",
-    "maintenanceRiskLevel": "low",
+    "projectedRegionalStayStreak": 0,
+    "hndReturnPressure": "low",
+    "maintenanceRiskLevel": "moderate",
     "fleetMaintenanceDockRateAfterHndPct": 2.3,
     "referenceNormalFleetIdleRatePct": 8,
     "fleetIdleSamples": {
@@ -165,8 +170,8 @@
       },
       "streak_3": {
         "total": 13,
-        "hndReturns": 8,
-        "returnRatePct": 61.5
+        "hndReturns": 9,
+        "returnRatePct": 69.2
       },
       "streak_4": {
         "total": 10,
@@ -174,7 +179,7 @@
         "returnRatePct": 30
       }
     },
-    "summaryNote": "JA609Aは現在 6日連続稼働中（直近7日: 34便 / 14日: 75便・羽田泊翌日運休実績 1/21回）。地方泊が4泊連続となる見込みのため、羽田帰還圧力が高め（同型機実績では3泊目以降の翌日羽田帰還率 約61.5%）。"
+    "summaryNote": "JA609Aは現在 6日連続稼働中（直近7日: 35便 / 14日: 76便・羽田泊翌日運休実績 1/21回）。特別塗装機のため訓練・予備機待機は除外し、同型機の複数日整備（ドック入り）実績ベースで羽田泊翌日の整備運休率は約2.3%。"
   },
   "firstFlightStats": {
     "previousNight": {
@@ -3111,319 +3116,180 @@
           "route": "札幌(新千歳) ➔ 東京(羽田)"
         }
       },
-      "currentAirport": "福岡",
-      "nightStay": "福岡 (有力)",
+      "currentAirport": "飛行中 (福岡 ➔ 東京(羽田))",
+      "nightStay": "東京(羽田)(95%) / 長崎(5%)",
       "isNightStayConfirmed": false,
-      "pendingNightStayNote": "本日の後続便候補を解析中です。",
-      "todayOutlook": "本日の後続便候補を解析中です。",
+      "pendingNightStayNote": "現在 NH254 (福岡 ➔ 東京(羽田)) まで確定。ODPTリアルタイム76P枠とマルコフ遷移確率・実到着見込み時刻から、今夜の最終着陸地は 東京(羽田) 95% / 長崎 5% と推定されます。",
+      "todayOutlook": "現在 NH254 (福岡 ➔ 東京(羽田)) まで確定。ODPTリアルタイム76P枠とマルコフ遷移確率・実到着見込み時刻から、今夜の最終着陸地は 東京(羽田) 95% / 長崎 5% と推定されます。",
       "nightStayProbabilities": [
         {
-          "airport": "福岡",
-          "code": "FUK",
-          "probability": 100
+          "airport": "東京(羽田)",
+          "code": "HND",
+          "probability": 95
+        },
+        {
+          "airport": "長崎",
+          "code": "NGS",
+          "probability": 5
         }
       ],
       "plans": [
         {
-          "planId": "plan-a",
-          "planName": "プランA (新千歳泊始発)",
+          "planId": "today-plan-a",
+          "planName": "プランA (羽田泊)",
           "stayCode": "HND",
-          "startAirportCode": "CTS",
           "rank": "本命 ◎",
-          "probability": 45,
-          "title": "【前夜新千歳泊(NH50始発)】新千歳 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 伊丹 ➔ 羽田(泊)",
-          "routeSummary": "新千歳 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 伊丹 ➔ 羽田(泊)",
-          "airports": [
-            "札幌(新千歳)",
-            "東京(羽田)",
-            "福岡",
-            "大阪(伊丹)"
-          ],
-          "description": "前夜札幌(新千歳)駐機シナリオから連動。朝一NH50(07:30発 - 09:10着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に羽田泊となる予測スジ。 [フリート整合: 他機体3機スジ整合（76P確定枠カバー率59%）]",
-          "fleetConsistency": {
-            "fleetScore": 0.35,
-            "is100Percent": false,
-            "strictCoverageRate": 59,
-            "otherLinesCount": 3,
-            "summary": "他機体3機スジ整合（76P確定枠カバー率59%）"
-          },
+          "probability": 87,
+          "title": "【今夜羽田泊シナリオ】新千歳 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 福岡 ➔ 羽田(泊)",
+          "routeSummary": "新千歳 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 福岡 ➔ 羽田(泊)",
           "flights": [
             {
-              "step": "① 朝一便",
-              "time": "07:30発 - 09:10着",
-              "depTime": "07:30",
-              "arrTime": "09:10",
               "flightNo": "NH50",
               "orig": "CTS",
               "dest": "HND",
               "route": "札幌(新千歳) ➔ 東京(羽田)",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "🔒新千歳始発・羽田帰還"
+              "time": "07:30発 - 09:10着",
+              "tag": "運航完了",
+              "step": "① 第1便"
             },
             {
-              "step": "② 午前便",
-              "time": "10:30発 - 12:35着",
-              "depTime": "10:30",
-              "arrTime": "12:35",
               "flightNo": "NH249",
               "orig": "HND",
               "dest": "FUK",
               "route": "東京(羽田) ➔ 福岡",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "767機種予定"
+              "time": "10:30発 - 12:35着",
+              "tag": "運航完了",
+              "step": "② 第2便"
             },
             {
-              "step": "③ 午後便",
-              "time": "13:25発 - 15:05着",
-              "depTime": "13:25",
-              "arrTime": "15:05",
               "flightNo": "NH254",
               "orig": "FUK",
               "dest": "HND",
               "route": "福岡 ➔ 東京(羽田)",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "767機種予定"
+              "time": "13:25発 - 15:05着",
+              "tag": "飛行中",
+              "step": "③ 第3便"
             },
             {
-              "step": "④ 夕方便",
-              "time": "16:00発 - 17:10着",
-              "depTime": "16:00",
-              "arrTime": "17:10",
-              "flightNo": "NH33",
+              "flightNo": "NH267",
               "orig": "HND",
-              "dest": "ITM",
-              "route": "東京(羽田) ➔ 大阪(伊丹)",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "767機種予定"
+              "dest": "FUK",
+              "route": "東京(羽田) ➔ 福岡",
+              "time": "18:00発 - 20:00着",
+              "tag": "予想接続(76P)",
+              "step": "④ 第4便"
             },
             {
-              "step": "⑤ 夜最終",
-              "time": "19:00発 - 20:10着",
-              "depTime": "19:00",
-              "arrTime": "20:10",
-              "flightNo": "NH38",
-              "orig": "ITM",
+              "flightNo": "NH272",
+              "orig": "FUK",
               "dest": "HND",
-              "route": "大阪(伊丹) ➔ 東京(羽田)",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "🌙羽田帰還(泊)"
+              "route": "福岡 ➔ 東京(羽田)",
+              "time": "20:50発 - 22:25着",
+              "tag": "🌙羽田泊候補",
+              "step": "⑤ 第5便"
             }
           ]
         },
         {
-          "planId": "plan-b",
-          "planName": "プランB (新千歳泊始発)",
-          "stayCode": "CTS",
-          "startAirportCode": "CTS",
+          "planId": "today-plan-b",
+          "planName": "プランB (羽田泊)",
+          "stayCode": "HND",
           "rank": "有力 ◯",
-          "probability": 45,
-          "title": "【前夜新千歳泊(NH50始発)】新千歳 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 伊丹 ➔ 新千歳(泊)",
-          "routeSummary": "新千歳 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 伊丹 ➔ 新千歳(泊)",
-          "airports": [
-            "札幌(新千歳)",
-            "東京(羽田)",
-            "福岡",
-            "大阪(伊丹)"
-          ],
-          "description": "前夜札幌(新千歳)駐機シナリオから連動。朝一NH50(07:30発 - 09:10着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に新千歳泊となる予測スジ。 [フリート整合: 他機体3機スジ整合（76P確定枠カバー率59%）]",
-          "fleetConsistency": {
-            "fleetScore": 0.35,
-            "is100Percent": false,
-            "strictCoverageRate": 59,
-            "otherLinesCount": 3,
-            "summary": "他機体3機スジ整合（76P確定枠カバー率59%）"
-          },
+          "probability": 10,
+          "title": "【今夜羽田泊シナリオ】新千歳 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 岡山 ➔ 羽田(泊)",
+          "routeSummary": "新千歳 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 岡山 ➔ 羽田(泊)",
           "flights": [
             {
-              "step": "① 朝一便",
-              "time": "07:30発 - 09:10着",
-              "depTime": "07:30",
-              "arrTime": "09:10",
               "flightNo": "NH50",
               "orig": "CTS",
               "dest": "HND",
               "route": "札幌(新千歳) ➔ 東京(羽田)",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "🔒新千歳始発・羽田帰還"
+              "time": "07:30発 - 09:10着",
+              "tag": "運航完了",
+              "step": "① 第1便"
             },
             {
-              "step": "② 午前便",
-              "time": "10:30発 - 12:35着",
-              "depTime": "10:30",
-              "arrTime": "12:35",
               "flightNo": "NH249",
               "orig": "HND",
               "dest": "FUK",
               "route": "東京(羽田) ➔ 福岡",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "767機種予定"
+              "time": "10:30発 - 12:35着",
+              "tag": "運航完了",
+              "step": "② 第2便"
             },
             {
-              "step": "③ 午後便",
-              "time": "13:25発 - 15:05着",
-              "depTime": "13:25",
-              "arrTime": "15:05",
               "flightNo": "NH254",
               "orig": "FUK",
               "dest": "HND",
               "route": "福岡 ➔ 東京(羽田)",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "767機種予定"
+              "time": "13:25発 - 15:05着",
+              "tag": "飛行中",
+              "step": "③ 第3便"
             },
             {
-              "step": "④ 夕方便",
-              "time": "16:00発 - 17:10着",
-              "depTime": "16:00",
-              "arrTime": "17:10",
-              "flightNo": "NH33",
+              "flightNo": "NH657",
               "orig": "HND",
-              "dest": "ITM",
-              "route": "東京(羽田) ➔ 大阪(伊丹)",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "767機種予定"
+              "dest": "OKJ",
+              "route": "東京(羽田) ➔ 岡山",
+              "time": "18:00発 - 19:20着",
+              "tag": "予想接続(76P)",
+              "step": "④ 第4便"
             },
             {
-              "step": "⑤ 夜最終",
-              "time": "19:05発 - 20:55着",
-              "depTime": "19:05",
-              "arrTime": "20:55",
-              "flightNo": "NH1135",
-              "orig": "ITM",
-              "dest": "CTS",
-              "route": "大阪(伊丹) ➔ 札幌(新千歳)",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "🌙新千歳ナイトステイ(泊)"
+              "flightNo": "NH660",
+              "orig": "OKJ",
+              "dest": "HND",
+              "route": "岡山 ➔ 東京(羽田)",
+              "time": "20:00発 - 21:15着",
+              "tag": "🌙羽田泊候補",
+              "step": "⑤ 第5便"
             }
           ]
         },
         {
-          "planId": "plan-c",
-          "planName": "プランC (新千歳泊始発)",
-          "stayCode": "NGO",
-          "startAirportCode": "CTS",
+          "planId": "today-plan-c",
+          "planName": "プランC (長崎泊)",
+          "stayCode": "NGS",
           "rank": "対抗 ▲",
           "probability": 10,
-          "title": "【前夜新千歳泊(NH50始発)】新千歳 ➔ 羽田 ➔ 伊丹 ➔ 羽田 ➔ 広島 ➔ 羽田 ➔ 中部(泊)",
-          "routeSummary": "新千歳 ➔ 羽田 ➔ 伊丹 ➔ 羽田 ➔ 広島 ➔ 羽田 ➔ 中部(泊)",
-          "airports": [
-            "札幌(新千歳)",
-            "東京(羽田)",
-            "大阪(伊丹)",
-            "広島",
-            "名古屋(中部)"
-          ],
-          "description": "前夜札幌(新千歳)駐機シナリオから連動。朝一NH50(07:30発 - 09:10着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全6便を運航して夜に中部泊となる予測スジ。 [フリート整合: 他機体3機スジ整合（76P確定枠カバー率55%）]",
-          "fleetConsistency": {
-            "fleetScore": 0.35,
-            "is100Percent": false,
-            "strictCoverageRate": 55,
-            "otherLinesCount": 3,
-            "summary": "他機体3機スジ整合（76P確定枠カバー率55%）"
-          },
+          "title": "【今夜長崎泊シナリオ】新千歳 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 長崎(泊)",
+          "routeSummary": "新千歳 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 長崎(泊)",
           "flights": [
             {
-              "step": "① 朝一便",
-              "time": "07:30発 - 09:10着",
-              "depTime": "07:30",
-              "arrTime": "09:10",
               "flightNo": "NH50",
               "orig": "CTS",
               "dest": "HND",
               "route": "札幌(新千歳) ➔ 東京(羽田)",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "🔒新千歳始発・羽田帰還"
+              "time": "07:30発 - 09:10着",
+              "tag": "運航完了",
+              "step": "① 第1便"
             },
             {
-              "step": "② 午前便",
-              "time": "11:00発 - 12:10着",
-              "depTime": "11:00",
-              "arrTime": "12:10",
-              "flightNo": "NH21",
+              "flightNo": "NH249",
               "orig": "HND",
-              "dest": "ITM",
-              "route": "東京(羽田) ➔ 大阪(伊丹)",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "767機種予定"
+              "dest": "FUK",
+              "route": "東京(羽田) ➔ 福岡",
+              "time": "10:30発 - 12:35着",
+              "tag": "運航完了",
+              "step": "② 第2便"
             },
             {
-              "step": "③ 午後便",
-              "time": "13:00発 - 14:10着",
-              "depTime": "13:00",
-              "arrTime": "14:10",
-              "flightNo": "NH26",
-              "orig": "ITM",
+              "flightNo": "NH254",
+              "orig": "FUK",
               "dest": "HND",
-              "route": "大阪(伊丹) ➔ 東京(羽田)",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "767機種予定"
+              "route": "福岡 ➔ 東京(羽田)",
+              "time": "13:25発 - 15:05着",
+              "tag": "飛行中",
+              "step": "③ 第3便"
             },
             {
-              "step": "④ 午後便",
-              "time": "15:00発 - 16:30着",
-              "depTime": "15:00",
-              "arrTime": "16:30",
-              "flightNo": "NH681",
+              "flightNo": "NH669",
               "orig": "HND",
-              "dest": "HIJ",
-              "route": "東京(羽田) ➔ 広島",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "767機種予定"
-            },
-            {
-              "step": "⑤ 夕方便",
-              "time": "17:20発 - 18:45着",
-              "depTime": "17:20",
-              "arrTime": "18:45",
-              "flightNo": "NH682",
-              "orig": "HIJ",
-              "dest": "HND",
-              "route": "広島 ➔ 東京(羽田)",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "767機種予定"
-            },
-            {
-              "step": "⑥ 夜最終",
-              "time": "19:25発 - 20:25着",
-              "depTime": "19:25",
-              "arrTime": "20:25",
-              "flightNo": "NH85",
-              "orig": "HND",
-              "dest": "NGO",
-              "route": "東京(羽田) ➔ 名古屋(中部)",
-              "model": "73H",
-              "is767Confirmed": false,
-              "is767Strict": false,
-              "tag": "🌙中部ナイトステイ(泊)"
+              "dest": "NGS",
+              "route": "東京(羽田) ➔ 長崎",
+              "time": "19:15発 - 21:15着",
+              "tag": "🌙長崎泊候補",
+              "step": "④ 第4便"
             }
           ]
         }
@@ -3521,7 +3387,14 @@
             "time": "13:00発 - 14:10着",
             "update": null
           },
-          "actual": null
+          "actual": {
+            "flightNo": "NH254",
+            "route": "福岡 ➔ 東京(羽田)",
+            "time": "15:26離陸",
+            "status": "飛行中",
+            "isLanded": false,
+            "isLive": true
+          }
         },
         {
           "step": "#4",
@@ -3602,6 +3475,51 @@
           "isLanded": true,
           "isLive": false,
           "isPredicted": false
+        },
+        {
+          "flightNo": "NH254",
+          "route": "福岡 ➔ 東京(羽田)",
+          "time": "13:25発 - 15:05着",
+          "depGate": "10",
+          "arrGate": "1,2,3",
+          "status": "遅延 (16:46予定)",
+          "isLanded": false,
+          "isLive": true,
+          "isPredicted": false
+        },
+        {
+          "flightNo": "NH267",
+          "origCode": "HND",
+          "destCode": "FUK",
+          "route": "東京(羽田) ➔ 福岡",
+          "depTime": "18:00",
+          "arrTime": "20:00",
+          "time": "18:00発 - 20:00着 (予想)",
+          "status": "後続便候補",
+          "isPierLocked": false,
+          "pierLockReason": null,
+          "isLanded": false,
+          "isLive": false,
+          "isPredicted": true,
+          "depGate": "58",
+          "arrGate": null
+        },
+        {
+          "flightNo": "NH272",
+          "origCode": "FUK",
+          "destCode": "HND",
+          "route": "福岡 ➔ 東京(羽田)",
+          "depTime": "20:50",
+          "arrTime": "22:25",
+          "time": "20:50発 - 22:25着 (予想)",
+          "status": "本命予想 (95%・羽田帰還候補)",
+          "isPierLocked": false,
+          "pierLockReason": null,
+          "isLanded": false,
+          "isLive": false,
+          "isPredicted": true,
+          "depGate": "6",
+          "arrGate": "1,2,3"
         }
       ]
     },
@@ -3614,46 +3532,58 @@
       "statusType": "tomorrow",
       "firstFlightCandidates": [
         {
-          "flightNo": "NH1279",
-          "orig": "FUK",
-          "dest": "CTS",
-          "route": "福岡 ➔ 札幌(新千歳)",
-          "depTime": "10:40",
-          "arrTime": "13:00",
-          "depGate": "10",
+          "flightNo": "NH661",
+          "orig": "HND",
+          "dest": "NGS",
+          "route": "東京(羽田) ➔ 長崎",
+          "depTime": "08:30",
+          "arrTime": "10:30",
+          "depGate": "48",
           "model": "76P",
           "modelSource": "ANA運航状況",
-          "modelObservedAt": "2026-12-06T05:15:13.633Z"
+          "modelObservedAt": "2026-12-06T05:15:14.138Z"
         },
         {
-          "flightNo": "NH420",
-          "orig": "FUK",
-          "dest": "ITM",
-          "route": "福岡 ➔ 大阪(伊丹)",
+          "flightNo": "NH245",
+          "orig": "HND",
+          "dest": "FUK",
+          "route": "東京(羽田) ➔ 福岡",
           "depTime": "08:55",
+          "arrTime": "10:55",
+          "depGate": "57",
+          "model": "76P",
+          "modelSource": "ANA運航状況",
+          "modelObservedAt": "2026-12-06T05:15:13.791Z"
+        },
+        {
+          "flightNo": "NH1077",
+          "orig": "HND",
+          "dest": "FUK",
+          "route": "東京(羽田) ➔ 福岡",
+          "depTime": "08:00",
+          "arrTime": "09:55",
+          "depGate": "51A",
+          "model": "76P",
+          "modelSource": "ANA運航状況",
+          "modelObservedAt": "2026-12-06T05:15:13.791Z"
+        },
+        {
+          "flightNo": "NH662",
+          "orig": "NGS",
+          "dest": "HND",
+          "route": "長崎 ➔ 東京(羽田)",
+          "depTime": "08:25",
           "arrTime": "10:00",
           "depGate": null,
-          "model": "73H",
-          "modelSource": null,
-          "modelObservedAt": null
-        },
-        {
-          "flightNo": "NH424",
-          "orig": "FUK",
-          "dest": "ITM",
-          "route": "福岡 ➔ 大阪(伊丹)",
-          "depTime": "11:00",
-          "arrTime": "12:10",
-          "depGate": null,
-          "model": "Q4A",
-          "modelSource": null,
-          "modelObservedAt": null
+          "model": "76P",
+          "modelSource": "ANA運航状況",
+          "modelObservedAt": "2026-12-06T05:15:14.722Z"
         }
       ],
       "statusLabel": "明日（今夜の宿泊地確率に連動した3大シナリオ予測）",
-      "expectedStart": "福岡発 (NH1279)",
+      "expectedStart": "羽田発 (NH661)",
       "isNightStayConfirmed": false,
-      "pendingNightStayNote": "本日の後続便候補を解析中です。",
+      "pendingNightStayNote": "現在 NH254 (福岡 ➔ 東京(羽田)) まで確定。ODPTリアルタイム76P枠とマルコフ遷移確率・実到着見込み時刻から、今夜の最終着陸地は 東京(羽田) 95% / 長崎 5% と推定されます。",
       "idleResumeNote": null,
       "idleResumeAnalysis": null,
       "peerFleetAnalysis": null,
@@ -3662,19 +3592,21 @@
       "plans": [
         {
           "planId": "plan-a",
-          "planName": "プランA (福岡泊始発)",
-          "stayCode": "HND",
-          "startAirportCode": "FUK",
+          "planName": "プランA (羽田泊始発)",
+          "stayCode": "NGO",
+          "startAirportCode": "HND",
           "rank": "本命 ◎",
-          "probability": 89,
-          "title": "【前夜福岡泊(NH1279始発)】福岡 ➔ 新千歳 ➔ 福岡 ➔ 羽田(泊)",
-          "routeSummary": "福岡 ➔ 新千歳 ➔ 福岡 ➔ 羽田(泊)",
+          "probability": 51,
+          "title": "【前夜羽田泊(NH661始発)】羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
+          "routeSummary": "羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
           "airports": [
-            "福岡",
+            "東京(羽田)",
+            "長崎",
+            "大阪(伊丹)",
             "札幌(新千歳)",
-            "東京(羽田)"
+            "名古屋(中部)"
           ],
-          "description": "前夜福岡駐機シナリオから連動。朝一NH1279(10:40発 - 13:00着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全3便を運航して夜に羽田泊となる予測スジ。 [フリート整合: 他機体6機スジ整合（76P確定枠カバー率100%）]",
+          "description": "前夜東京(羽田)駐機シナリオから連動。朝一NH661(08:30発 - 10:30着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に中部泊となる予測スジ。 [フリート整合: 他機体6機スジ整合（76P確定枠カバー率100%）]",
           "fleetConsistency": {
             "fleetScore": 2.7,
             "is100Percent": true,
@@ -3685,199 +3617,62 @@
           "flights": [
             {
               "step": "① 朝一便",
-              "time": "10:40発 - 13:00着",
-              "depTime": "10:40",
-              "arrTime": "13:00",
-              "flightNo": "NH1279",
-              "orig": "FUK",
-              "dest": "CTS",
-              "route": "福岡 ➔ 札幌(新千歳)",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "🔒福岡始発・羽田帰還"
-            },
-            {
-              "step": "② 午後便",
-              "time": "14:20発 - 17:05着",
-              "depTime": "14:20",
-              "arrTime": "17:05",
-              "flightNo": "NH1278",
-              "orig": "CTS",
-              "dest": "FUK",
-              "route": "札幌(新千歳) ➔ 福岡",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "767機種予定"
-            },
-            {
-              "step": "③ 夜最終",
-              "time": "18:00発 - 19:40着",
-              "depTime": "18:00",
-              "arrTime": "19:40",
-              "flightNo": "NH1078",
-              "orig": "FUK",
-              "dest": "HND",
-              "route": "福岡 ➔ 東京(羽田)",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "🌙羽田帰還(泊)"
-            }
-          ]
-        },
-        {
-          "planId": "plan-b",
-          "planName": "プランB (福岡泊始発)",
-          "stayCode": "HND",
-          "startAirportCode": "FUK",
-          "rank": "有力 ◯",
-          "probability": 10,
-          "title": "【前夜福岡泊(NH420始発)】福岡 ➔ 伊丹 ➔ 羽田 ➔ 新千歳 ➔ 羽田(泊)",
-          "routeSummary": "福岡 ➔ 伊丹 ➔ 羽田 ➔ 新千歳 ➔ 羽田(泊)",
-          "airports": [
-            "福岡",
-            "大阪(伊丹)",
-            "東京(羽田)",
-            "札幌(新千歳)"
-          ],
-          "description": "前夜福岡駐機シナリオから連動。朝一NH420(08:55発 - 10:00着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全4便を運航して夜に羽田泊となる予測スジ。 [フリート整合: 他機体7機スジ整合（76P確定枠カバー率100%）]",
-          "fleetConsistency": {
-            "fleetScore": 2.7,
-            "is100Percent": true,
-            "strictCoverageRate": 100,
-            "otherLinesCount": 7,
-            "summary": "他機体7機スジ整合（76P確定枠カバー率100%）"
-          },
-          "flights": [
-            {
-              "step": "① 朝一便",
-              "time": "08:55発 - 10:00着",
-              "depTime": "08:55",
-              "arrTime": "10:00",
-              "flightNo": "NH420",
-              "orig": "FUK",
-              "dest": "ITM",
-              "route": "福岡 ➔ 大阪(伊丹)",
-              "model": "73H",
-              "is767Confirmed": false,
-              "is767Strict": false,
-              "tag": "🔒福岡始発・羽田帰還"
-            },
-            {
-              "step": "② 午後便",
-              "time": "13:00発 - 14:10着",
-              "depTime": "13:00",
-              "arrTime": "14:10",
-              "flightNo": "NH26",
-              "orig": "ITM",
-              "dest": "HND",
-              "route": "大阪(伊丹) ➔ 東京(羽田)",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "767機種予定"
-            },
-            {
-              "step": "③ 夕方便",
-              "time": "16:00発 - 17:35着",
-              "depTime": "16:00",
-              "arrTime": "17:35",
-              "flightNo": "NH71",
+              "time": "08:30発 - 10:30着",
+              "depTime": "08:30",
+              "arrTime": "10:30",
+              "flightNo": "NH661",
               "orig": "HND",
-              "dest": "CTS",
-              "route": "東京(羽田) ➔ 札幌(新千歳)",
+              "dest": "NGS",
+              "route": "東京(羽田) ➔ 長崎",
               "model": "76P",
               "is767Confirmed": true,
               "is767Strict": true,
               "tag": "767機種予定"
             },
             {
-              "step": "④ 夜最終",
-              "time": "18:30発 - 20:10着",
-              "depTime": "18:30",
-              "arrTime": "20:10",
-              "flightNo": "NH76",
-              "orig": "CTS",
+              "step": "② 午前便",
+              "time": "11:20発 - 12:55着",
+              "depTime": "11:20",
+              "arrTime": "12:55",
+              "flightNo": "NH664",
+              "orig": "NGS",
               "dest": "HND",
-              "route": "札幌(新千歳) ➔ 東京(羽田)",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "🌙羽田帰還(泊)"
-            }
-          ]
-        },
-        {
-          "planId": "plan-c",
-          "planName": "プランC (福岡泊始発)",
-          "stayCode": "NGO",
-          "startAirportCode": "FUK",
-          "rank": "対抗 ▲",
-          "probability": 10,
-          "title": "【前夜福岡泊(NH424始発)】福岡 ➔ 伊丹 ➔ 羽田 ➔ 新千歳 ➔ 中部(泊)",
-          "routeSummary": "福岡 ➔ 伊丹 ➔ 羽田 ➔ 新千歳 ➔ 中部(泊)",
-          "airports": [
-            "福岡",
-            "大阪(伊丹)",
-            "東京(羽田)",
-            "札幌(新千歳)",
-            "名古屋(中部)"
-          ],
-          "description": "前夜福岡駐機シナリオから連動。朝一NH424(11:00発 - 12:10着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全4便を運航して夜に中部泊となる予測スジ。 [フリート整合: 他機体7機スジ整合（76P確定枠カバー率100%）]",
-          "fleetConsistency": {
-            "fleetScore": 2.7,
-            "is100Percent": true,
-            "strictCoverageRate": 100,
-            "otherLinesCount": 7,
-            "summary": "他機体7機スジ整合（76P確定枠カバー率100%）"
-          },
-          "flights": [
-            {
-              "step": "① 朝一便",
-              "time": "11:00発 - 12:10着",
-              "depTime": "11:00",
-              "arrTime": "12:10",
-              "flightNo": "NH424",
-              "orig": "FUK",
-              "dest": "ITM",
-              "route": "福岡 ➔ 大阪(伊丹)",
-              "model": "Q4A",
-              "is767Confirmed": false,
-              "is767Strict": false,
-              "tag": "🔒福岡始発・羽田帰還"
-            },
-            {
-              "step": "② 午後便",
-              "time": "13:00発 - 14:10着",
-              "depTime": "13:00",
-              "arrTime": "14:10",
-              "flightNo": "NH26",
-              "orig": "ITM",
-              "dest": "HND",
-              "route": "大阪(伊丹) ➔ 東京(羽田)",
+              "route": "長崎 ➔ 東京(羽田)",
               "model": "76P",
               "is767Confirmed": true,
               "is767Strict": true,
               "tag": "767機種予定"
             },
             {
-              "step": "③ 夕方便",
-              "time": "16:00発 - 17:35着",
-              "depTime": "16:00",
-              "arrTime": "17:35",
-              "flightNo": "NH71",
+              "step": "③ 午後便",
+              "time": "14:00発 - 15:10着",
+              "depTime": "14:00",
+              "arrTime": "15:10",
+              "flightNo": "NH27",
               "orig": "HND",
-              "dest": "CTS",
-              "route": "東京(羽田) ➔ 札幌(新千歳)",
+              "dest": "ITM",
+              "route": "東京(羽田) ➔ 大阪(伊丹)",
               "model": "76P",
               "is767Confirmed": true,
               "is767Strict": true,
               "tag": "767機種予定"
             },
             {
-              "step": "④ 夜最終",
+              "step": "④ 夕方便",
+              "time": "16:00発 - 17:50着",
+              "depTime": "16:00",
+              "arrTime": "17:50",
+              "flightNo": "NH777",
+              "orig": "ITM",
+              "dest": "CTS",
+              "route": "大阪(伊丹) ➔ 札幌(新千歳)",
+              "model": "76P",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "767機種予定"
+            },
+            {
+              "step": "⑤ 夜最終",
               "time": "18:35発 - 20:25着",
               "depTime": "18:35",
               "arrTime": "20:25",
@@ -3891,28 +3686,219 @@
               "tag": "🌙中部ナイトステイ(泊)"
             }
           ]
+        },
+        {
+          "planId": "plan-b",
+          "planName": "プランB (羽田泊始発)",
+          "stayCode": "NGS",
+          "startAirportCode": "HND",
+          "rank": "有力 ◯",
+          "probability": 27,
+          "title": "【前夜羽田泊(NH245始発)】羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
+          "routeSummary": "羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
+          "airports": [
+            "東京(羽田)",
+            "福岡",
+            "松山",
+            "長崎"
+          ],
+          "description": "前夜東京(羽田)駐機シナリオから連動。朝一NH245(08:55発 - 10:55着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に長崎泊となる予測スジ。 [フリート整合: 他機体6機スジ整合（76P確定枠カバー率100%）]",
+          "fleetConsistency": {
+            "fleetScore": 2.7,
+            "is100Percent": true,
+            "strictCoverageRate": 100,
+            "otherLinesCount": 6,
+            "summary": "他機体6機スジ整合（76P確定枠カバー率100%）"
+          },
+          "flights": [
+            {
+              "step": "① 朝一便",
+              "time": "08:55発 - 10:55着",
+              "depTime": "08:55",
+              "arrTime": "10:55",
+              "flightNo": "NH245",
+              "orig": "HND",
+              "dest": "FUK",
+              "route": "東京(羽田) ➔ 福岡",
+              "model": "76P",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "767機種予定"
+            },
+            {
+              "step": "② 午前便",
+              "time": "11:45発 - 13:25着",
+              "depTime": "11:45",
+              "arrTime": "13:25",
+              "flightNo": "NH250",
+              "orig": "FUK",
+              "dest": "HND",
+              "route": "福岡 ➔ 東京(羽田)",
+              "model": "76P",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "767機種予定"
+            },
+            {
+              "step": "③ 午後便",
+              "time": "14:15発 - 15:50着",
+              "depTime": "14:15",
+              "arrTime": "15:50",
+              "flightNo": "NH593",
+              "orig": "HND",
+              "dest": "MYJ",
+              "route": "東京(羽田) ➔ 松山",
+              "model": "76P",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "767機種予定"
+            },
+            {
+              "step": "④ 夕方便",
+              "time": "16:35発 - 18:05着",
+              "depTime": "16:35",
+              "arrTime": "18:05",
+              "flightNo": "NH596",
+              "orig": "MYJ",
+              "dest": "HND",
+              "route": "松山 ➔ 東京(羽田)",
+              "model": "76P",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "767機種予定"
+            },
+            {
+              "step": "⑤ 夜最終",
+              "time": "19:15発 - 21:15着",
+              "depTime": "19:15",
+              "arrTime": "21:15",
+              "flightNo": "NH669",
+              "orig": "HND",
+              "dest": "NGS",
+              "route": "東京(羽田) ➔ 長崎",
+              "model": "76P",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "🌙長崎ナイトステイ(泊)"
+            }
+          ]
+        },
+        {
+          "planId": "plan-c",
+          "planName": "プランC (羽田泊始発)",
+          "stayCode": "HND",
+          "startAirportCode": "HND",
+          "rank": "対抗 ▲",
+          "probability": 22,
+          "title": "【前夜羽田泊(NH1077始発)】羽田 ➔ 福岡 ➔ 新千歳 ➔ 福岡 ➔ 羽田(泊)",
+          "routeSummary": "羽田 ➔ 福岡 ➔ 新千歳 ➔ 福岡 ➔ 羽田(泊)",
+          "airports": [
+            "東京(羽田)",
+            "福岡",
+            "札幌(新千歳)"
+          ],
+          "description": "前夜東京(羽田)駐機シナリオから連動。朝一NH1077(08:00発 - 09:55着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全4便を運航して夜に羽田泊となる予測スジ。 [フリート整合: 他機体6機スジ整合（76P確定枠カバー率100%）]",
+          "fleetConsistency": {
+            "fleetScore": 2.7,
+            "is100Percent": true,
+            "strictCoverageRate": 100,
+            "otherLinesCount": 6,
+            "summary": "他機体6機スジ整合（76P確定枠カバー率100%）"
+          },
+          "flights": [
+            {
+              "step": "① 朝一便",
+              "time": "08:00発 - 09:55着",
+              "depTime": "08:00",
+              "arrTime": "09:55",
+              "flightNo": "NH1077",
+              "orig": "HND",
+              "dest": "FUK",
+              "route": "東京(羽田) ➔ 福岡",
+              "model": "76P",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "767機種予定"
+            },
+            {
+              "step": "② 午前便",
+              "time": "10:40発 - 13:00着",
+              "depTime": "10:40",
+              "arrTime": "13:00",
+              "flightNo": "NH1279",
+              "orig": "FUK",
+              "dest": "CTS",
+              "route": "福岡 ➔ 札幌(新千歳)",
+              "model": "76P",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "767機種予定"
+            },
+            {
+              "step": "③ 午後便",
+              "time": "14:20発 - 17:05着",
+              "depTime": "14:20",
+              "arrTime": "17:05",
+              "flightNo": "NH1278",
+              "orig": "CTS",
+              "dest": "FUK",
+              "route": "札幌(新千歳) ➔ 福岡",
+              "model": "76P",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "767機種予定"
+            },
+            {
+              "step": "④ 夜最終",
+              "time": "18:00発 - 19:40着",
+              "depTime": "18:00",
+              "arrTime": "19:40",
+              "flightNo": "NH1078",
+              "orig": "FUK",
+              "dest": "HND",
+              "route": "福岡 ➔ 東京(羽田)",
+              "model": "76P",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "🌙羽田帰還(泊)"
+            }
+          ]
         }
       ],
       "flights": [
         {
-          "flightNo": "NH1279",
-          "route": "福岡 ➔ 札幌(新千歳)",
-          "time": "10:40発 - 13:00着",
-          "confidence": "89%",
-          "reason": "今夜の最有力駐機先(福岡)からの朝一始発便"
+          "flightNo": "NH661",
+          "route": "東京(羽田) ➔ 長崎",
+          "time": "08:30発 - 10:30着",
+          "confidence": "51%",
+          "reason": "今夜の最有力駐機先(羽田)からの朝一始発便"
         },
         {
-          "flightNo": "NH1278",
-          "route": "札幌(新千歳) ➔ 福岡",
-          "time": "14:20発 - 17:05着",
-          "confidence": "89%",
+          "flightNo": "NH664",
+          "route": "長崎 ➔ 東京(羽田)",
+          "time": "11:20発 - 12:55着",
+          "confidence": "51%",
           "reason": "マルコフ遷移・ODPTダイヤ連動便"
         },
         {
-          "flightNo": "NH1078",
-          "route": "福岡 ➔ 東京(羽田)",
-          "time": "18:00発 - 19:40着",
-          "confidence": "89%",
+          "flightNo": "NH27",
+          "route": "東京(羽田) ➔ 大阪(伊丹)",
+          "time": "14:00発 - 15:10着",
+          "confidence": "51%",
+          "reason": "マルコフ遷移・ODPTダイヤ連動便"
+        },
+        {
+          "flightNo": "NH777",
+          "route": "大阪(伊丹) ➔ 札幌(新千歳)",
+          "time": "16:00発 - 17:50着",
+          "confidence": "51%",
+          "reason": "マルコフ遷移・ODPTダイヤ連動便"
+        },
+        {
+          "flightNo": "NH712",
+          "route": "札幌(新千歳) ➔ 名古屋(中部)",
+          "time": "18:35発 - 20:25着",
+          "confidence": "51%",
           "reason": "マルコフ遷移・ODPTダイヤ連動便"
         }
       ]
@@ -3925,431 +3911,15 @@
       "isWeekend": false,
       "statusType": "forecast",
       "statusLabel": "週間ルート＆タイムテーブル予測（前日宿泊地確率連鎖・ビームサーチ）",
-      "topRoute": "【前夜羽田泊(NH661始発)】羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
-      "topProbability": 44,
-      "routes": [
-        {
-          "route": "東京(羽田) ⇔ 福岡",
-          "destCode": "FUK",
-          "isInterCity": false,
-          "probability": 38,
-          "candidateFlights": "NH1077 / NH1078 / NH245 / NH250",
-          "note": "羽田発着B767幹線スジ",
-          "star": "★★★★★",
-          "rank": "本命 ◎",
-          "planName": "プランA"
-        },
-        {
-          "route": "東京(羽田) ⇔ 長崎",
-          "destCode": "NGS",
-          "isInterCity": false,
-          "probability": 22,
-          "candidateFlights": "NH661 / NH664 / NH669 / NH663",
-          "note": "羽田発着B767幹線スジ",
-          "star": "★★★★☆",
-          "rank": "有力 ◯",
-          "planName": "プランB"
-        },
-        {
-          "route": "東京(羽田) ⇔ 松山",
-          "destCode": "MYJ",
-          "isInterCity": false,
-          "probability": 14,
-          "candidateFlights": "NH593 / NH596 / NH583 / NH589",
-          "note": "羽田発着B767幹線スジ",
-          "star": "★★★☆☆",
-          "rank": "注目 ▲",
-          "planName": "プランC"
-        },
-        {
-          "route": "東京(羽田) ⇔ 大阪(伊丹)",
-          "destCode": "ITM",
-          "isInterCity": false,
-          "probability": 13,
-          "candidateFlights": "NH27 / NH15 / NH21 / NH33",
-          "note": "羽田発着B767幹線スジ",
-          "star": "★★★☆☆",
-          "rank": "注目 ▲",
-          "planName": "プランD"
-        },
-        {
-          "route": "札幌(新千歳) ⇔ 大阪(伊丹)",
-          "destCode": "CTS",
-          "isInterCity": true,
-          "probability": 13,
-          "candidateFlights": "NH777 / NH984 / NH778 / NH773",
-          "note": "地方間直行B767スジ",
-          "star": "★★★★☆",
-          "rank": "地方直行 ✈️",
-          "planName": "プランE"
-        }
-      ],
-      "plans": [
-        {
-          "planId": "plan-a",
-          "planName": "プランA (羽田泊始発)",
-          "stayCode": "NGO",
-          "startAirportCode": "HND",
-          "rank": "本命 ◎",
-          "probability": 44,
-          "title": "【前夜羽田泊(NH661始発)】羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
-          "routeSummary": "羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
-          "airports": [
-            "東京(羽田)",
-            "長崎",
-            "大阪(伊丹)",
-            "札幌(新千歳)",
-            "名古屋(中部)"
-          ],
-          "description": "前夜東京(羽田)駐機シナリオから連動。朝一NH661(08:30発 - 10:30着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に中部泊となる予測スジ。 [フリート整合: 他機体12機スジ整合（76P確定枠カバー率100%）]",
-          "fleetConsistency": {
-            "fleetScore": 2.7,
-            "is100Percent": true,
-            "strictCoverageRate": 100,
-            "otherLinesCount": 12,
-            "summary": "他機体12機スジ整合（76P確定枠カバー率100%）"
-          },
-          "flights": [
-            {
-              "step": "① 朝一便",
-              "time": "08:30発 - 10:30着",
-              "depTime": "08:30",
-              "arrTime": "10:30",
-              "flightNo": "NH661",
-              "orig": "HND",
-              "dest": "NGS",
-              "route": "東京(羽田) ➔ 長崎",
-              "model": "788/763/73H",
-              "is767Confirmed": true,
-              "is767Strict": false,
-              "tag": "763主力枠"
-            },
-            {
-              "step": "② 午前便",
-              "time": "11:20発 - 12:55着",
-              "depTime": "11:20",
-              "arrTime": "12:55",
-              "flightNo": "NH664",
-              "orig": "NGS",
-              "dest": "HND",
-              "route": "長崎 ➔ 東京(羽田)",
-              "model": "788/763/73H",
-              "is767Confirmed": true,
-              "is767Strict": false,
-              "tag": "763主力枠"
-            },
-            {
-              "step": "③ 午後便",
-              "time": "14:00発 - 15:10着",
-              "depTime": "14:00",
-              "arrTime": "15:10",
-              "flightNo": "NH27",
-              "orig": "HND",
-              "dest": "ITM",
-              "route": "東京(羽田) ➔ 大阪(伊丹)",
-              "model": "763/321",
-              "is767Confirmed": true,
-              "is767Strict": false,
-              "tag": "763主力枠"
-            },
-            {
-              "step": "④ 夕方便",
-              "time": "16:00発 - 17:50着",
-              "depTime": "16:00",
-              "arrTime": "17:50",
-              "flightNo": "NH777",
-              "orig": "ITM",
-              "dest": "CTS",
-              "route": "大阪(伊丹) ➔ 札幌(新千歳)",
-              "model": "763/321",
-              "is767Confirmed": true,
-              "is767Strict": false,
-              "tag": "763主力枠"
-            },
-            {
-              "step": "⑤ 夜最終",
-              "time": "18:35発 - 20:25着",
-              "depTime": "18:35",
-              "arrTime": "20:25",
-              "flightNo": "NH712",
-              "orig": "CTS",
-              "dest": "NGO",
-              "route": "札幌(新千歳) ➔ 名古屋(中部)",
-              "model": "763/321",
-              "is767Confirmed": true,
-              "is767Strict": false,
-              "tag": "🌙中部ナイトステイ(泊)"
-            }
-          ]
-        },
-        {
-          "planId": "plan-b",
-          "planName": "プランB (羽田泊始発)",
-          "stayCode": "HND",
-          "startAirportCode": "HND",
-          "rank": "有力 ◯",
-          "probability": 29,
-          "title": "【前夜羽田泊(NH1077始発)】羽田 ➔ 福岡 ➔ 新千歳 ➔ 福岡 ➔ 羽田(泊)",
-          "routeSummary": "羽田 ➔ 福岡 ➔ 新千歳 ➔ 福岡 ➔ 羽田(泊)",
-          "airports": [
-            "東京(羽田)",
-            "福岡",
-            "札幌(新千歳)"
-          ],
-          "description": "前夜東京(羽田)駐機シナリオから連動。朝一NH1077(08:00発 - 09:55着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全4便を運航して夜に羽田泊となる予測スジ。 [フリート整合: 他機体12機スジ整合（76P確定枠カバー率100%）]",
-          "fleetConsistency": {
-            "fleetScore": 2.7,
-            "is100Percent": true,
-            "strictCoverageRate": 100,
-            "otherLinesCount": 12,
-            "summary": "他機体12機スジ整合（76P確定枠カバー率100%）"
-          },
-          "flights": [
-            {
-              "step": "① 朝一便",
-              "time": "08:00発 - 09:55着",
-              "depTime": "08:00",
-              "arrTime": "09:55",
-              "flightNo": "NH1077",
-              "orig": "HND",
-              "dest": "FUK",
-              "route": "東京(羽田) ➔ 福岡",
-              "model": "763/73H/321",
-              "is767Confirmed": true,
-              "is767Strict": false,
-              "tag": "763主力枠"
-            },
-            {
-              "step": "② 午前便",
-              "time": "10:40発 - 13:00着",
-              "depTime": "10:40",
-              "arrTime": "13:00",
-              "flightNo": "NH1279",
-              "orig": "FUK",
-              "dest": "CTS",
-              "route": "福岡 ➔ 札幌(新千歳)",
-              "model": "763/73H/321",
-              "is767Confirmed": true,
-              "is767Strict": false,
-              "tag": "763主力枠"
-            },
-            {
-              "step": "③ 午後便",
-              "time": "14:20発 - 17:05着",
-              "depTime": "14:20",
-              "arrTime": "17:05",
-              "flightNo": "NH1278",
-              "orig": "CTS",
-              "dest": "FUK",
-              "route": "札幌(新千歳) ➔ 福岡",
-              "model": "763/73H/321",
-              "is767Confirmed": true,
-              "is767Strict": false,
-              "tag": "763主力枠"
-            },
-            {
-              "step": "④ 夜最終",
-              "time": "18:00発 - 19:40着",
-              "depTime": "18:00",
-              "arrTime": "19:40",
-              "flightNo": "NH1078",
-              "orig": "FUK",
-              "dest": "HND",
-              "route": "福岡 ➔ 東京(羽田)",
-              "model": "763/73H/321",
-              "is767Confirmed": true,
-              "is767Strict": false,
-              "tag": "🌙羽田帰還(泊)"
-            }
-          ]
-        },
-        {
-          "planId": "plan-c",
-          "planName": "プランC (羽田泊始発)",
-          "stayCode": "NGS",
-          "startAirportCode": "HND",
-          "rank": "対抗 ▲",
-          "probability": 27,
-          "title": "【前夜羽田泊(NH245始発)】羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
-          "routeSummary": "羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
-          "airports": [
-            "東京(羽田)",
-            "福岡",
-            "松山",
-            "長崎"
-          ],
-          "description": "前夜東京(羽田)駐機シナリオから連動。朝一NH245(08:55発 - 10:55着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に長崎泊となる予測スジ。 [フリート整合: 他機体12機スジ整合（76P確定枠カバー率100%）]",
-          "fleetConsistency": {
-            "fleetScore": 2.7,
-            "is100Percent": true,
-            "strictCoverageRate": 100,
-            "otherLinesCount": 12,
-            "summary": "他機体12機スジ整合（76P確定枠カバー率100%）"
-          },
-          "flights": [
-            {
-              "step": "① 朝一便",
-              "time": "08:55発 - 10:55着",
-              "depTime": "08:55",
-              "arrTime": "10:55",
-              "flightNo": "NH245",
-              "orig": "HND",
-              "dest": "FUK",
-              "route": "東京(羽田) ➔ 福岡",
-              "model": "788/772/763",
-              "is767Confirmed": true,
-              "is767Strict": false,
-              "tag": "763主力枠"
-            },
-            {
-              "step": "② 午前便",
-              "time": "11:45発 - 13:25着",
-              "depTime": "11:45",
-              "arrTime": "13:25",
-              "flightNo": "NH250",
-              "orig": "FUK",
-              "dest": "HND",
-              "route": "福岡 ➔ 東京(羽田)",
-              "model": "788/772/763",
-              "is767Confirmed": true,
-              "is767Strict": false,
-              "tag": "763主力枠"
-            },
-            {
-              "step": "③ 午後便",
-              "time": "14:15発 - 15:50着",
-              "depTime": "14:15",
-              "arrTime": "15:50",
-              "flightNo": "NH593",
-              "orig": "HND",
-              "dest": "MYJ",
-              "route": "東京(羽田) ➔ 松山",
-              "model": "788/772/763/73H",
-              "is767Confirmed": true,
-              "is767Strict": false,
-              "tag": "763主力枠"
-            },
-            {
-              "step": "④ 夕方便",
-              "time": "16:35発 - 18:05着",
-              "depTime": "16:35",
-              "arrTime": "18:05",
-              "flightNo": "NH596",
-              "orig": "MYJ",
-              "dest": "HND",
-              "route": "松山 ➔ 東京(羽田)",
-              "model": "788/763/73H",
-              "is767Confirmed": true,
-              "is767Strict": false,
-              "tag": "763主力枠"
-            },
-            {
-              "step": "⑤ 夜最終",
-              "time": "19:15発 - 21:15着",
-              "depTime": "19:15",
-              "arrTime": "21:15",
-              "flightNo": "NH669",
-              "orig": "HND",
-              "dest": "NGS",
-              "route": "東京(羽田) ➔ 長崎",
-              "model": "788/763",
-              "is767Confirmed": true,
-              "is767Strict": false,
-              "tag": "🌙長崎ナイトステイ(泊)"
-            }
-          ]
-        }
-      ],
-      "flights": [
-        {
-          "step": "① 朝一便",
-          "time": "08:30発 - 10:30着",
-          "depTime": "08:30",
-          "arrTime": "10:30",
-          "flightNo": "NH661",
-          "orig": "HND",
-          "dest": "NGS",
-          "route": "東京(羽田) ➔ 長崎",
-          "model": "788/763/73H",
-          "is767Confirmed": true,
-          "is767Strict": false,
-          "tag": "763主力枠"
-        },
-        {
-          "step": "② 午前便",
-          "time": "11:20発 - 12:55着",
-          "depTime": "11:20",
-          "arrTime": "12:55",
-          "flightNo": "NH664",
-          "orig": "NGS",
-          "dest": "HND",
-          "route": "長崎 ➔ 東京(羽田)",
-          "model": "788/763/73H",
-          "is767Confirmed": true,
-          "is767Strict": false,
-          "tag": "763主力枠"
-        },
-        {
-          "step": "③ 午後便",
-          "time": "14:00発 - 15:10着",
-          "depTime": "14:00",
-          "arrTime": "15:10",
-          "flightNo": "NH27",
-          "orig": "HND",
-          "dest": "ITM",
-          "route": "東京(羽田) ➔ 大阪(伊丹)",
-          "model": "763/321",
-          "is767Confirmed": true,
-          "is767Strict": false,
-          "tag": "763主力枠"
-        },
-        {
-          "step": "④ 夕方便",
-          "time": "16:00発 - 17:50着",
-          "depTime": "16:00",
-          "arrTime": "17:50",
-          "flightNo": "NH777",
-          "orig": "ITM",
-          "dest": "CTS",
-          "route": "大阪(伊丹) ➔ 札幌(新千歳)",
-          "model": "763/321",
-          "is767Confirmed": true,
-          "is767Strict": false,
-          "tag": "763主力枠"
-        },
-        {
-          "step": "⑤ 夜最終",
-          "time": "18:35発 - 20:25着",
-          "depTime": "18:35",
-          "arrTime": "20:25",
-          "flightNo": "NH712",
-          "orig": "CTS",
-          "dest": "NGO",
-          "route": "札幌(新千歳) ➔ 名古屋(中部)",
-          "model": "763/321",
-          "is767Confirmed": true,
-          "is767Strict": false,
-          "tag": "🌙中部ナイトステイ(泊)"
-        }
-      ]
-    },
-    {
-      "dayIndex": 3,
-      "dateStr": "2026-12-09",
-      "dateJa": "12月9日(水)",
-      "dow": "水",
-      "isWeekend": false,
-      "statusType": "forecast",
-      "statusLabel": "週間ルート＆タイムテーブル予測（前日宿泊地確率連鎖・ビームサーチ）",
       "topRoute": "【前夜中部泊(NH703始発)】中部 ➔ 新千歳 ➔ 中部 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
-      "topProbability": 44,
+      "topProbability": 50,
       "routes": [
         {
           "route": "東京(羽田) ⇔ 福岡",
           "destCode": "FUK",
           "isInterCity": false,
           "probability": 25,
-          "candidateFlights": "NH1077 / NH1078 / NH244 / NH1076",
+          "candidateFlights": "NH1077 / NH1078 / NH1076 / NH248",
           "note": "羽田発着B767幹線スジ",
           "star": "★★★★★",
           "rank": "本命 ◎",
@@ -4359,7 +3929,7 @@
           "route": "札幌(新千歳) ⇔ 名古屋(中部)",
           "destCode": "CTS",
           "isInterCity": true,
-          "probability": 24,
+          "probability": 25,
           "candidateFlights": "NH703 / NH710 / NH707 / NH712",
           "note": "地方間直行B767スジ",
           "star": "★★★★☆",
@@ -4371,7 +3941,7 @@
           "destCode": "ITM",
           "isInterCity": false,
           "probability": 20,
-          "candidateFlights": "NH38 / NH21 / NH26 / NH27",
+          "candidateFlights": "NH38 / NH21 / NH26 / NH15",
           "note": "羽田発着B767幹線スジ",
           "star": "★★★★☆",
           "rank": "有力 ◯",
@@ -4381,11 +3951,11 @@
           "route": "東京(羽田) ⇔ 広島",
           "destCode": "HIJ",
           "isInterCity": false,
-          "probability": 18,
-          "candidateFlights": "NH681 / NH682 / NH685 / NH674",
+          "probability": 17,
+          "candidateFlights": "NH681 / NH682 / NH685 / NH672",
           "note": "羽田発着B767幹線スジ",
-          "star": "★★★★☆",
-          "rank": "有力 ◯",
+          "star": "★★★☆☆",
+          "rank": "注目 ▲",
           "planName": "プランD"
         },
         {
@@ -4407,7 +3977,7 @@
           "stayCode": "HND",
           "startAirportCode": "NGO",
           "rank": "本命 ◎",
-          "probability": 44,
+          "probability": 50,
           "title": "【前夜中部泊(NH703始発)】中部 ➔ 新千歳 ➔ 中部 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
           "routeSummary": "中部 ➔ 新千歳 ➔ 中部 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
           "airports": [
@@ -4613,7 +4183,7 @@
           "stayCode": "HND",
           "startAirportCode": "HND",
           "rank": "対抗 ▲",
-          "probability": 28,
+          "probability": 22,
           "title": "【前夜羽田泊(NH1077始発)】羽田 ➔ 福岡 ➔ 新千歳 ➔ 福岡 ➔ 羽田(泊)",
           "routeSummary": "羽田 ➔ 福岡 ➔ 新千歳 ➔ 福岡 ➔ 羽田(泊)",
           "airports": [
@@ -4763,21 +4333,21 @@
       ]
     },
     {
-      "dayIndex": 4,
-      "dateStr": "2026-12-10",
-      "dateJa": "12月10日(木)",
-      "dow": "木",
+      "dayIndex": 3,
+      "dateStr": "2026-12-09",
+      "dateJa": "12月9日(水)",
+      "dow": "水",
       "isWeekend": false,
       "statusType": "forecast",
       "statusLabel": "週間ルート＆タイムテーブル予測（前日宿泊地確率連鎖・ビームサーチ）",
       "topRoute": "【前夜羽田泊(NH661始発)】羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
-      "topProbability": 60,
+      "topProbability": 52,
       "routes": [
         {
           "route": "札幌(新千歳) ⇔ 名古屋(中部)",
           "destCode": "CTS",
           "isInterCity": true,
-          "probability": 22,
+          "probability": 23,
           "candidateFlights": "NH712 / NH703 / NH710 / NH707",
           "note": "地方間直行B767スジ",
           "star": "★★★★☆",
@@ -4785,47 +4355,47 @@
           "planName": "プランA"
         },
         {
-          "route": "東京(羽田) ⇔ 長崎",
-          "destCode": "NGS",
+          "route": "東京(羽田) ⇔ 札幌(新千歳)",
+          "destCode": "CTS",
           "isInterCity": false,
-          "probability": 21,
-          "candidateFlights": "NH661 / NH664 / NH669 / NH662",
+          "probability": 22,
+          "candidateFlights": "NH59 / NH62 / NH69 / NH74",
           "note": "羽田発着B767幹線スジ",
           "star": "★★★★☆",
           "rank": "有力 ◯",
           "planName": "プランB"
         },
         {
-          "route": "東京(羽田) ⇔ 大阪(伊丹)",
-          "destCode": "ITM",
+          "route": "東京(羽田) ⇔ 長崎",
+          "destCode": "NGS",
           "isInterCity": false,
-          "probability": 20,
-          "candidateFlights": "NH27 / NH38 / NH15 / NH21",
+          "probability": 21,
+          "candidateFlights": "NH661 / NH664 / NH663 / NH669",
           "note": "羽田発着B767幹線スジ",
           "star": "★★★★☆",
           "rank": "有力 ◯",
           "planName": "プランC"
         },
         {
-          "route": "東京(羽田) ⇔ 札幌(新千歳)",
-          "destCode": "CTS",
-          "isInterCity": false,
-          "probability": 19,
-          "candidateFlights": "NH59 / NH62 / NH69 / NH74",
-          "note": "羽田発着B767幹線スジ",
-          "star": "★★★★☆",
-          "rank": "有力 ◯",
-          "planName": "プランD"
-        },
-        {
           "route": "札幌(新千歳) ⇔ 大阪(伊丹)",
           "destCode": "CTS",
           "isInterCity": true,
-          "probability": 18,
+          "probability": 17,
           "candidateFlights": "NH777 / NH778 / NH984 / NH773",
           "note": "地方間直行B767スジ",
           "star": "★★★★☆",
           "rank": "地方直行 ✈️",
+          "planName": "プランD"
+        },
+        {
+          "route": "東京(羽田) ⇔ 福岡",
+          "destCode": "FUK",
+          "isInterCity": false,
+          "probability": 17,
+          "candidateFlights": "NH244 / NH1076 / NH248 / NH250",
+          "note": "羽田発着B767幹線スジ",
+          "star": "★★★☆☆",
+          "rank": "注目 ▲",
           "planName": "プランE"
         }
       ],
@@ -4836,7 +4406,7 @@
           "stayCode": "NGO",
           "startAirportCode": "HND",
           "rank": "本命 ◎",
-          "probability": 60,
+          "probability": 52,
           "title": "【前夜羽田泊(NH661始発)】羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
           "routeSummary": "羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
           "airports": [
@@ -4864,7 +4434,7 @@
               "orig": "HND",
               "dest": "NGS",
               "route": "東京(羽田) ➔ 長崎",
-              "model": "788/763/73H",
+              "model": "788/763",
               "is767Confirmed": true,
               "is767Strict": false,
               "tag": "763主力枠"
@@ -4878,7 +4448,7 @@
               "orig": "NGS",
               "dest": "HND",
               "route": "長崎 ➔ 東京(羽田)",
-              "model": "788/763/73H",
+              "model": "788/763",
               "is767Confirmed": true,
               "is767Strict": false,
               "tag": "763主力枠"
@@ -4892,7 +4462,7 @@
               "orig": "HND",
               "dest": "ITM",
               "route": "東京(羽田) ➔ 大阪(伊丹)",
-              "model": "763/73H/321",
+              "model": "763/321",
               "is767Confirmed": true,
               "is767Strict": false,
               "tag": "763主力枠"
@@ -4906,7 +4476,7 @@
               "orig": "ITM",
               "dest": "CTS",
               "route": "大阪(伊丹) ➔ 札幌(新千歳)",
-              "model": "763/73H/321",
+              "model": "763/321",
               "is767Confirmed": true,
               "is767Strict": false,
               "tag": "763主力枠"
@@ -4920,7 +4490,7 @@
               "orig": "CTS",
               "dest": "NGO",
               "route": "札幌(新千歳) ➔ 名古屋(中部)",
-              "model": "763/73H/321",
+              "model": "763/321",
               "is767Confirmed": true,
               "is767Strict": false,
               "tag": "🌙中部ナイトステイ(泊)"
@@ -4933,7 +4503,7 @@
           "stayCode": "HND",
           "startAirportCode": "NGO",
           "rank": "有力 ◯",
-          "probability": 21,
+          "probability": 24,
           "title": "【前夜中部泊(NH703始発)】中部 ➔ 新千歳 ➔ 中部 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
           "routeSummary": "中部 ➔ 新千歳 ➔ 中部 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
           "airports": [
@@ -5029,7 +4599,7 @@
           "stayCode": "HND",
           "startAirportCode": "HIJ",
           "rank": "対抗 ▲",
-          "probability": 19,
+          "probability": 24,
           "title": "【前夜広島泊(NH672始発)】広島 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 新千歳 ➔ 羽田(泊)",
           "routeSummary": "広島 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 新千歳 ➔ 羽田(泊)",
           "airports": [
@@ -5055,8 +4625,8 @@
               "orig": "HIJ",
               "dest": "HND",
               "route": "広島 ➔ 東京(羽田)",
-              "model": "788/763",
-              "is767Confirmed": true,
+              "model": "788",
+              "is767Confirmed": false,
               "is767Strict": false,
               "tag": "🔒広島始発・羽田帰還"
             },
@@ -5129,7 +4699,7 @@
           "orig": "HND",
           "dest": "NGS",
           "route": "東京(羽田) ➔ 長崎",
-          "model": "788/763/73H",
+          "model": "788/763",
           "is767Confirmed": true,
           "is767Strict": false,
           "tag": "763主力枠"
@@ -5143,7 +4713,7 @@
           "orig": "NGS",
           "dest": "HND",
           "route": "長崎 ➔ 東京(羽田)",
-          "model": "788/763/73H",
+          "model": "788/763",
           "is767Confirmed": true,
           "is767Strict": false,
           "tag": "763主力枠"
@@ -5157,7 +4727,7 @@
           "orig": "HND",
           "dest": "ITM",
           "route": "東京(羽田) ➔ 大阪(伊丹)",
-          "model": "763/73H/321",
+          "model": "763/321",
           "is767Confirmed": true,
           "is767Strict": false,
           "tag": "763主力枠"
@@ -5171,7 +4741,7 @@
           "orig": "ITM",
           "dest": "CTS",
           "route": "大阪(伊丹) ➔ 札幌(新千歳)",
-          "model": "763/73H/321",
+          "model": "763/321",
           "is767Confirmed": true,
           "is767Strict": false,
           "tag": "763主力枠"
@@ -5185,7 +4755,7 @@
           "orig": "CTS",
           "dest": "NGO",
           "route": "札幌(新千歳) ➔ 名古屋(中部)",
-          "model": "763/73H/321",
+          "model": "763/321",
           "is767Confirmed": true,
           "is767Strict": false,
           "tag": "🌙中部ナイトステイ(泊)"
@@ -5193,21 +4763,21 @@
       ]
     },
     {
-      "dayIndex": 5,
-      "dateStr": "2026-12-11",
-      "dateJa": "12月11日(金)",
-      "dow": "金",
+      "dayIndex": 4,
+      "dateStr": "2026-12-10",
+      "dateJa": "12月10日(木)",
+      "dow": "木",
       "isWeekend": false,
       "statusType": "forecast",
       "statusLabel": "週間ルート＆タイムテーブル予測（前日宿泊地確率連鎖・ビームサーチ）",
       "topRoute": "【前夜中部泊(NH703始発)】中部 ➔ 新千歳 ➔ 中部 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
-      "topProbability": 45,
+      "topProbability": 48,
       "routes": [
         {
           "route": "札幌(新千歳) ⇔ 名古屋(中部)",
           "destCode": "CTS",
           "isInterCity": true,
-          "probability": 30,
+          "probability": 31,
           "candidateFlights": "NH703 / NH710 / NH707 / NH712",
           "note": "地方間直行B767スジ",
           "star": "★★★★☆",
@@ -5218,7 +4788,7 @@
           "route": "東京(羽田) ⇔ 大阪(伊丹)",
           "destCode": "ITM",
           "isInterCity": false,
-          "probability": 19,
+          "probability": 20,
           "candidateFlights": "NH38 / NH27 / NH15 / NH21",
           "note": "羽田発着B767幹線スジ",
           "star": "★★★★☆",
@@ -5240,8 +4810,8 @@
           "route": "東京(羽田) ⇔ 長崎",
           "destCode": "NGS",
           "isInterCity": false,
-          "probability": 17,
-          "candidateFlights": "NH661 / NH664 / NH669 / NH663",
+          "probability": 16,
+          "candidateFlights": "NH661 / NH664 / NH669 / NH662",
           "note": "羽田発着B767幹線スジ",
           "star": "★★★☆☆",
           "rank": "注目 ▲",
@@ -5251,7 +4821,7 @@
           "route": "東京(羽田) ⇔ 福岡",
           "destCode": "FUK",
           "isInterCity": false,
-          "probability": 16,
+          "probability": 15,
           "candidateFlights": "NH245 / NH250 / NH248 / NH254",
           "note": "羽田発着B767幹線スジ",
           "star": "★★★☆☆",
@@ -5266,7 +4836,7 @@
           "stayCode": "HND",
           "startAirportCode": "NGO",
           "rank": "本命 ◎",
-          "probability": 45,
+          "probability": 48,
           "title": "【前夜中部泊(NH703始発)】中部 ➔ 新千歳 ➔ 中部 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
           "routeSummary": "中部 ➔ 新千歳 ➔ 中部 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
           "airports": [
@@ -5293,9 +4863,9 @@
               "orig": "NGO",
               "dest": "CTS",
               "route": "名古屋(中部) ➔ 札幌(新千歳)",
-              "model": "763",
+              "model": "763/321",
               "is767Confirmed": true,
-              "is767Strict": true,
+              "is767Strict": false,
               "tag": "🔒中部始発・羽田帰還"
             },
             {
@@ -5307,10 +4877,10 @@
               "orig": "CTS",
               "dest": "NGO",
               "route": "札幌(新千歳) ➔ 名古屋(中部)",
-              "model": "763",
+              "model": "763/321",
               "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "767機種予定"
+              "is767Strict": false,
+              "tag": "763主力枠"
             },
             {
               "step": "③ 午後便",
@@ -5335,10 +4905,10 @@
               "orig": "CTS",
               "dest": "ITM",
               "route": "札幌(新千歳) ➔ 大阪(伊丹)",
-              "model": "763",
+              "model": "763/321",
               "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "767機種予定"
+              "is767Strict": false,
+              "tag": "763主力枠"
             },
             {
               "step": "⑤ 夜最終",
@@ -5349,7 +4919,7 @@
               "orig": "ITM",
               "dest": "HND",
               "route": "大阪(伊丹) ➔ 東京(羽田)",
-              "model": "763/73H",
+              "model": "763/321",
               "is767Confirmed": true,
               "is767Strict": false,
               "tag": "🌙羽田帰還(泊)"
@@ -5362,7 +4932,7 @@
           "stayCode": "NGO",
           "startAirportCode": "HND",
           "rank": "有力 ◯",
-          "probability": 43,
+          "probability": 41,
           "title": "【前夜羽田泊(NH661始発)】羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
           "routeSummary": "羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
           "airports": [
@@ -5390,7 +4960,7 @@
               "orig": "HND",
               "dest": "NGS",
               "route": "東京(羽田) ➔ 長崎",
-              "model": "789/788/763",
+              "model": "788/763/73H",
               "is767Confirmed": true,
               "is767Strict": false,
               "tag": "763主力枠"
@@ -5404,7 +4974,7 @@
               "orig": "NGS",
               "dest": "HND",
               "route": "長崎 ➔ 東京(羽田)",
-              "model": "789/788/763",
+              "model": "788/763/73H",
               "is767Confirmed": true,
               "is767Strict": false,
               "tag": "763主力枠"
@@ -5418,7 +4988,7 @@
               "orig": "HND",
               "dest": "ITM",
               "route": "東京(羽田) ➔ 大阪(伊丹)",
-              "model": "763/321",
+              "model": "763/73H/321",
               "is767Confirmed": true,
               "is767Strict": false,
               "tag": "763主力枠"
@@ -5432,7 +5002,7 @@
               "orig": "ITM",
               "dest": "CTS",
               "route": "大阪(伊丹) ➔ 札幌(新千歳)",
-              "model": "763/321",
+              "model": "763/73H/321",
               "is767Confirmed": true,
               "is767Strict": false,
               "tag": "763主力枠"
@@ -5446,7 +5016,7 @@
               "orig": "CTS",
               "dest": "NGO",
               "route": "札幌(新千歳) ➔ 名古屋(中部)",
-              "model": "763/321",
+              "model": "763/73H/321",
               "is767Confirmed": true,
               "is767Strict": false,
               "tag": "🌙中部ナイトステイ(泊)"
@@ -5459,7 +5029,7 @@
           "stayCode": "NGS",
           "startAirportCode": "HND",
           "rank": "対抗 ▲",
-          "probability": 12,
+          "probability": 11,
           "title": "【前夜羽田泊(NH245始発)】羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
           "routeSummary": "羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
           "airports": [
@@ -5560,9 +5130,9 @@
           "orig": "NGO",
           "dest": "CTS",
           "route": "名古屋(中部) ➔ 札幌(新千歳)",
-          "model": "763",
+          "model": "763/321",
           "is767Confirmed": true,
-          "is767Strict": true,
+          "is767Strict": false,
           "tag": "🔒中部始発・羽田帰還"
         },
         {
@@ -5574,10 +5144,10 @@
           "orig": "CTS",
           "dest": "NGO",
           "route": "札幌(新千歳) ➔ 名古屋(中部)",
-          "model": "763",
+          "model": "763/321",
           "is767Confirmed": true,
-          "is767Strict": true,
-          "tag": "767機種予定"
+          "is767Strict": false,
+          "tag": "763主力枠"
         },
         {
           "step": "③ 午後便",
@@ -5602,10 +5172,10 @@
           "orig": "CTS",
           "dest": "ITM",
           "route": "札幌(新千歳) ➔ 大阪(伊丹)",
-          "model": "763",
+          "model": "763/321",
           "is767Confirmed": true,
-          "is767Strict": true,
-          "tag": "767機種予定"
+          "is767Strict": false,
+          "tag": "763主力枠"
         },
         {
           "step": "⑤ 夜最終",
@@ -5616,7 +5186,7 @@
           "orig": "ITM",
           "dest": "HND",
           "route": "大阪(伊丹) ➔ 東京(羽田)",
-          "model": "763/73H",
+          "model": "763/321",
           "is767Confirmed": true,
           "is767Strict": false,
           "tag": "🌙羽田帰還(泊)"
@@ -5624,21 +5194,21 @@
       ]
     },
     {
-      "dayIndex": 6,
-      "dateStr": "2026-12-12",
-      "dateJa": "12月12日(土)",
-      "dow": "土",
-      "isWeekend": true,
+      "dayIndex": 5,
+      "dateStr": "2026-12-11",
+      "dateJa": "12月11日(金)",
+      "dow": "金",
+      "isWeekend": false,
       "statusType": "forecast",
       "statusLabel": "週間ルート＆タイムテーブル予測（前日宿泊地確率連鎖・ビームサーチ）",
       "topRoute": "【前夜羽田泊(NH661始発)】羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
-      "topProbability": 53,
+      "topProbability": 55,
       "routes": [
         {
           "route": "札幌(新千歳) ⇔ 名古屋(中部)",
           "destCode": "CTS",
           "isInterCity": true,
-          "probability": 26,
+          "probability": 27,
           "candidateFlights": "NH712 / NH703 / NH710 / NH707",
           "note": "地方間直行B767スジ",
           "star": "★★★★☆",
@@ -5646,37 +5216,26 @@
           "planName": "プランA"
         },
         {
-          "route": "東京(羽田) ⇔ 福岡",
-          "destCode": "FUK",
+          "route": "東京(羽田) ⇔ 大阪(伊丹)",
+          "destCode": "ITM",
           "isInterCity": false,
-          "probability": 20,
-          "candidateFlights": "NH1077 / NH1078 / NH248 / NH250",
+          "probability": 21,
+          "candidateFlights": "NH27 / NH38 / NH23 / NH28",
           "note": "羽田発着B767幹線スジ",
           "star": "★★★★☆",
           "rank": "有力 ◯",
           "planName": "プランB"
         },
         {
-          "route": "東京(羽田) ⇔ 大阪(伊丹)",
-          "destCode": "ITM",
-          "isInterCity": false,
-          "probability": 18,
-          "candidateFlights": "NH27 / NH38 / NH15 / NH21",
-          "note": "羽田発着B767幹線スジ",
-          "star": "★★★★☆",
-          "rank": "有力 ◯",
-          "planName": "プランC"
-        },
-        {
           "route": "東京(羽田) ⇔ 長崎",
           "destCode": "NGS",
           "isInterCity": false,
           "probability": 18,
-          "candidateFlights": "NH661 / NH664 / NH669 / NH662",
+          "candidateFlights": "NH661 / NH664 / NH663 / NH669",
           "note": "羽田発着B767幹線スジ",
           "star": "★★★★☆",
           "rank": "有力 ◯",
-          "planName": "プランD"
+          "planName": "プランC"
         },
         {
           "route": "札幌(新千歳) ⇔ 大阪(伊丹)",
@@ -5687,6 +5246,17 @@
           "note": "地方間直行B767スジ",
           "star": "★★★★☆",
           "rank": "地方直行 ✈️",
+          "planName": "プランD"
+        },
+        {
+          "route": "東京(羽田) ⇔ 福岡",
+          "destCode": "FUK",
+          "isInterCity": false,
+          "probability": 16,
+          "candidateFlights": "NH265 / NH270 / NH248 / NH250",
+          "note": "羽田発着B767幹線スジ",
+          "star": "★★★☆☆",
+          "rank": "注目 ▲",
           "planName": "プランE"
         }
       ],
@@ -5697,7 +5267,7 @@
           "stayCode": "NGO",
           "startAirportCode": "HND",
           "rank": "本命 ◎",
-          "probability": 53,
+          "probability": 55,
           "title": "【前夜羽田泊(NH661始発)】羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
           "routeSummary": "羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
           "airports": [
@@ -5821,6 +5391,354 @@
               "orig": "NGO",
               "dest": "CTS",
               "route": "名古屋(中部) ➔ 札幌(新千歳)",
+              "model": "763",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "🔒中部始発・羽田帰還"
+            },
+            {
+              "step": "② 午前便",
+              "time": "11:10発 - 13:00着",
+              "depTime": "11:10",
+              "arrTime": "13:00",
+              "flightNo": "NH710",
+              "orig": "CTS",
+              "dest": "NGO",
+              "route": "札幌(新千歳) ➔ 名古屋(中部)",
+              "model": "763",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "767機種予定"
+            },
+            {
+              "step": "③ 午後便",
+              "time": "13:50発 - 15:30着",
+              "depTime": "13:50",
+              "arrTime": "15:30",
+              "flightNo": "NH707",
+              "orig": "NGO",
+              "dest": "CTS",
+              "route": "名古屋(中部) ➔ 札幌(新千歳)",
+              "model": "763",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "767機種予定"
+            },
+            {
+              "step": "④ 夕方便",
+              "time": "16:15発 - 18:15着",
+              "depTime": "16:15",
+              "arrTime": "18:15",
+              "flightNo": "NH778",
+              "orig": "CTS",
+              "dest": "ITM",
+              "route": "札幌(新千歳) ➔ 大阪(伊丹)",
+              "model": "763",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "767機種予定"
+            },
+            {
+              "step": "⑤ 夜最終",
+              "time": "19:00発 - 20:10着",
+              "depTime": "19:00",
+              "arrTime": "20:10",
+              "flightNo": "NH38",
+              "orig": "ITM",
+              "dest": "HND",
+              "route": "大阪(伊丹) ➔ 東京(羽田)",
+              "model": "763/73H",
+              "is767Confirmed": true,
+              "is767Strict": false,
+              "tag": "🌙羽田帰還(泊)"
+            }
+          ]
+        },
+        {
+          "planId": "plan-c",
+          "planName": "プランC (羽田泊始発)",
+          "stayCode": "HND",
+          "startAirportCode": "HND",
+          "rank": "対抗 ▲",
+          "probability": 10,
+          "title": "【前夜羽田泊(NH583始発)】羽田 ➔ 松山 ➔ 羽田 ➔ 伊丹 ➔ 羽田 ➔ 福岡 ➔ 羽田(泊)",
+          "routeSummary": "羽田 ➔ 松山 ➔ 羽田 ➔ 伊丹 ➔ 羽田 ➔ 福岡 ➔ 羽田(泊)",
+          "airports": [
+            "東京(羽田)",
+            "松山",
+            "大阪(伊丹)",
+            "福岡"
+          ],
+          "description": "前夜東京(羽田)駐機シナリオから連動。朝一NH583(07:15発 - 08:50着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全6便を運航して夜に羽田泊となる予測スジ。 [フリート整合: 他機体12機スジ整合（76P確定枠カバー率100%）]",
+          "fleetConsistency": {
+            "fleetScore": 2.7,
+            "is100Percent": true,
+            "strictCoverageRate": 100,
+            "otherLinesCount": 12,
+            "summary": "他機体12機スジ整合（76P確定枠カバー率100%）"
+          },
+          "flights": [
+            {
+              "step": "① 朝一便",
+              "time": "07:15発 - 08:50着",
+              "depTime": "07:15",
+              "arrTime": "08:50",
+              "flightNo": "NH583",
+              "orig": "HND",
+              "dest": "MYJ",
+              "route": "東京(羽田) ➔ 松山",
+              "model": "788/763",
+              "is767Confirmed": true,
+              "is767Strict": false,
+              "tag": "763主力枠"
+            },
+            {
+              "step": "② 午前便",
+              "time": "09:40発 - 11:05着",
+              "depTime": "09:40",
+              "arrTime": "11:05",
+              "flightNo": "NH584",
+              "orig": "MYJ",
+              "dest": "HND",
+              "route": "松山 ➔ 東京(羽田)",
+              "model": "788/763",
+              "is767Confirmed": true,
+              "is767Strict": false,
+              "tag": "763主力枠"
+            },
+            {
+              "step": "③ 午後便",
+              "time": "12:30発 - 13:40着",
+              "depTime": "12:30",
+              "arrTime": "13:40",
+              "flightNo": "NH23",
+              "orig": "HND",
+              "dest": "ITM",
+              "route": "東京(羽田) ➔ 大阪(伊丹)",
+              "model": "763/321",
+              "is767Confirmed": true,
+              "is767Strict": false,
+              "tag": "763主力枠"
+            },
+            {
+              "step": "④ 午後便",
+              "time": "14:30発 - 15:40着",
+              "depTime": "14:30",
+              "arrTime": "15:40",
+              "flightNo": "NH28",
+              "orig": "ITM",
+              "dest": "HND",
+              "route": "大阪(伊丹) ➔ 東京(羽田)",
+              "model": "763/73H",
+              "is767Confirmed": true,
+              "is767Strict": false,
+              "tag": "763主力枠"
+            },
+            {
+              "step": "⑤ 夕方便",
+              "time": "17:05発 - 19:05着",
+              "depTime": "17:05",
+              "arrTime": "19:05",
+              "flightNo": "NH265",
+              "orig": "HND",
+              "dest": "FUK",
+              "route": "東京(羽田) ➔ 福岡",
+              "model": "789/788/772/763/321",
+              "is767Confirmed": true,
+              "is767Strict": false,
+              "tag": "763主力枠"
+            },
+            {
+              "step": "⑥ 夜最終",
+              "time": "19:55発 - 21:35着",
+              "depTime": "19:55",
+              "arrTime": "21:35",
+              "flightNo": "NH270",
+              "orig": "FUK",
+              "dest": "HND",
+              "route": "福岡 ➔ 東京(羽田)",
+              "model": "789/788/772/763/321",
+              "is767Confirmed": true,
+              "is767Strict": false,
+              "tag": "🌙羽田帰還(泊)"
+            }
+          ]
+        }
+      ],
+      "flights": [
+        {
+          "step": "① 朝一便",
+          "time": "08:30発 - 10:30着",
+          "depTime": "08:30",
+          "arrTime": "10:30",
+          "flightNo": "NH661",
+          "orig": "HND",
+          "dest": "NGS",
+          "route": "東京(羽田) ➔ 長崎",
+          "model": "789/788/763",
+          "is767Confirmed": true,
+          "is767Strict": false,
+          "tag": "763主力枠"
+        },
+        {
+          "step": "② 午前便",
+          "time": "11:20発 - 12:55着",
+          "depTime": "11:20",
+          "arrTime": "12:55",
+          "flightNo": "NH664",
+          "orig": "NGS",
+          "dest": "HND",
+          "route": "長崎 ➔ 東京(羽田)",
+          "model": "789/788/763",
+          "is767Confirmed": true,
+          "is767Strict": false,
+          "tag": "763主力枠"
+        },
+        {
+          "step": "③ 午後便",
+          "time": "14:00発 - 15:10着",
+          "depTime": "14:00",
+          "arrTime": "15:10",
+          "flightNo": "NH27",
+          "orig": "HND",
+          "dest": "ITM",
+          "route": "東京(羽田) ➔ 大阪(伊丹)",
+          "model": "763/321",
+          "is767Confirmed": true,
+          "is767Strict": false,
+          "tag": "763主力枠"
+        },
+        {
+          "step": "④ 夕方便",
+          "time": "16:00発 - 17:50着",
+          "depTime": "16:00",
+          "arrTime": "17:50",
+          "flightNo": "NH777",
+          "orig": "ITM",
+          "dest": "CTS",
+          "route": "大阪(伊丹) ➔ 札幌(新千歳)",
+          "model": "763/321",
+          "is767Confirmed": true,
+          "is767Strict": false,
+          "tag": "763主力枠"
+        },
+        {
+          "step": "⑤ 夜最終",
+          "time": "18:35発 - 20:25着",
+          "depTime": "18:35",
+          "arrTime": "20:25",
+          "flightNo": "NH712",
+          "orig": "CTS",
+          "dest": "NGO",
+          "route": "札幌(新千歳) ➔ 名古屋(中部)",
+          "model": "763/321",
+          "is767Confirmed": true,
+          "is767Strict": false,
+          "tag": "🌙中部ナイトステイ(泊)"
+        }
+      ]
+    },
+    {
+      "dayIndex": 6,
+      "dateStr": "2026-12-12",
+      "dateJa": "12月12日(土)",
+      "dow": "土",
+      "isWeekend": true,
+      "statusType": "forecast",
+      "statusLabel": "週間ルート＆タイムテーブル予測（前日宿泊地確率連鎖・ビームサーチ）",
+      "topRoute": "【前夜中部泊(NH703始発)】中部 ➔ 新千歳 ➔ 中部 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
+      "topProbability": 44,
+      "routes": [
+        {
+          "route": "札幌(新千歳) ⇔ 名古屋(中部)",
+          "destCode": "CTS",
+          "isInterCity": true,
+          "probability": 29,
+          "candidateFlights": "NH703 / NH710 / NH707 / NH712",
+          "note": "地方間直行B767スジ",
+          "star": "★★★★☆",
+          "rank": "地方直行 ✈️",
+          "planName": "プランA"
+        },
+        {
+          "route": "東京(羽田) ⇔ 福岡",
+          "destCode": "FUK",
+          "isInterCity": false,
+          "probability": 21,
+          "candidateFlights": "NH1077 / NH1078 / NH248 / NH250",
+          "note": "羽田発着B767幹線スジ",
+          "star": "★★★★☆",
+          "rank": "有力 ◯",
+          "planName": "プランB"
+        },
+        {
+          "route": "東京(羽田) ⇔ 大阪(伊丹)",
+          "destCode": "ITM",
+          "isInterCity": false,
+          "probability": 18,
+          "candidateFlights": "NH38 / NH27 / NH15 / NH21",
+          "note": "羽田発着B767幹線スジ",
+          "star": "★★★★☆",
+          "rank": "有力 ◯",
+          "planName": "プランC"
+        },
+        {
+          "route": "札幌(新千歳) ⇔ 大阪(伊丹)",
+          "destCode": "CTS",
+          "isInterCity": true,
+          "probability": 17,
+          "candidateFlights": "NH778 / NH777 / NH984 / NH773",
+          "note": "地方間直行B767スジ",
+          "star": "★★★★☆",
+          "rank": "地方直行 ✈️",
+          "planName": "プランD"
+        },
+        {
+          "route": "東京(羽田) ⇔ 長崎",
+          "destCode": "NGS",
+          "isInterCity": false,
+          "probability": 15,
+          "candidateFlights": "NH661 / NH664 / NH669 / NH662",
+          "note": "羽田発着B767幹線スジ",
+          "star": "★★★☆☆",
+          "rank": "注目 ▲",
+          "planName": "プランE"
+        }
+      ],
+      "plans": [
+        {
+          "planId": "plan-a",
+          "planName": "プランA (中部泊始発)",
+          "stayCode": "HND",
+          "startAirportCode": "NGO",
+          "rank": "本命 ◎",
+          "probability": 44,
+          "title": "【前夜中部泊(NH703始発)】中部 ➔ 新千歳 ➔ 中部 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
+          "routeSummary": "中部 ➔ 新千歳 ➔ 中部 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
+          "airports": [
+            "名古屋(中部)",
+            "札幌(新千歳)",
+            "大阪(伊丹)",
+            "東京(羽田)"
+          ],
+          "description": "前夜名古屋(中部)駐機シナリオから連動。朝一NH703(08:40発 - 10:25着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に羽田泊となる予測スジ。 [フリート整合: 他機体12機スジ整合（76P確定枠カバー率100%）]",
+          "fleetConsistency": {
+            "fleetScore": 2.7,
+            "is100Percent": true,
+            "strictCoverageRate": 100,
+            "otherLinesCount": 12,
+            "summary": "他機体12機スジ整合（76P確定枠カバー率100%）"
+          },
+          "flights": [
+            {
+              "step": "① 朝一便",
+              "time": "08:40発 - 10:25着",
+              "depTime": "08:40",
+              "arrTime": "10:25",
+              "flightNo": "NH703",
+              "orig": "NGO",
+              "dest": "CTS",
+              "route": "名古屋(中部) ➔ 札幌(新千歳)",
               "model": "763/321",
               "is767Confirmed": true,
               "is767Strict": false,
@@ -5885,12 +5803,109 @@
           ]
         },
         {
+          "planId": "plan-b",
+          "planName": "プランB (羽田泊始発)",
+          "stayCode": "NGO",
+          "startAirportCode": "HND",
+          "rank": "有力 ◯",
+          "probability": 40,
+          "title": "【前夜羽田泊(NH661始発)】羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
+          "routeSummary": "羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
+          "airports": [
+            "東京(羽田)",
+            "長崎",
+            "大阪(伊丹)",
+            "札幌(新千歳)",
+            "名古屋(中部)"
+          ],
+          "description": "前夜東京(羽田)駐機シナリオから連動。朝一NH661(08:30発 - 10:30着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に中部泊となる予測スジ。 [フリート整合: 他機体12機スジ整合（76P確定枠カバー率100%）]",
+          "fleetConsistency": {
+            "fleetScore": 2.7,
+            "is100Percent": true,
+            "strictCoverageRate": 100,
+            "otherLinesCount": 12,
+            "summary": "他機体12機スジ整合（76P確定枠カバー率100%）"
+          },
+          "flights": [
+            {
+              "step": "① 朝一便",
+              "time": "08:30発 - 10:30着",
+              "depTime": "08:30",
+              "arrTime": "10:30",
+              "flightNo": "NH661",
+              "orig": "HND",
+              "dest": "NGS",
+              "route": "東京(羽田) ➔ 長崎",
+              "model": "789/788/763",
+              "is767Confirmed": true,
+              "is767Strict": false,
+              "tag": "763主力枠"
+            },
+            {
+              "step": "② 午前便",
+              "time": "11:20発 - 12:55着",
+              "depTime": "11:20",
+              "arrTime": "12:55",
+              "flightNo": "NH664",
+              "orig": "NGS",
+              "dest": "HND",
+              "route": "長崎 ➔ 東京(羽田)",
+              "model": "789/788/763",
+              "is767Confirmed": true,
+              "is767Strict": false,
+              "tag": "763主力枠"
+            },
+            {
+              "step": "③ 午後便",
+              "time": "14:00発 - 15:10着",
+              "depTime": "14:00",
+              "arrTime": "15:10",
+              "flightNo": "NH27",
+              "orig": "HND",
+              "dest": "ITM",
+              "route": "東京(羽田) ➔ 大阪(伊丹)",
+              "model": "763/321",
+              "is767Confirmed": true,
+              "is767Strict": false,
+              "tag": "763主力枠"
+            },
+            {
+              "step": "④ 夕方便",
+              "time": "16:00発 - 17:50着",
+              "depTime": "16:00",
+              "arrTime": "17:50",
+              "flightNo": "NH777",
+              "orig": "ITM",
+              "dest": "CTS",
+              "route": "大阪(伊丹) ➔ 札幌(新千歳)",
+              "model": "763/321",
+              "is767Confirmed": true,
+              "is767Strict": false,
+              "tag": "763主力枠"
+            },
+            {
+              "step": "⑤ 夜最終",
+              "time": "18:35発 - 20:25着",
+              "depTime": "18:35",
+              "arrTime": "20:25",
+              "flightNo": "NH712",
+              "orig": "CTS",
+              "dest": "NGO",
+              "route": "札幌(新千歳) ➔ 名古屋(中部)",
+              "model": "763/321",
+              "is767Confirmed": true,
+              "is767Strict": false,
+              "tag": "🌙中部ナイトステイ(泊)"
+            }
+          ]
+        },
+        {
           "planId": "plan-c",
           "planName": "プランC (羽田泊始発)",
           "stayCode": "HND",
           "startAirportCode": "HND",
           "rank": "対抗 ▲",
-          "probability": 12,
+          "probability": 16,
           "title": "【前夜羽田泊(NH1077始発)】羽田 ➔ 福岡 ➔ 新千歳 ➔ 福岡 ➔ 羽田(泊)",
           "routeSummary": "羽田 ➔ 福岡 ➔ 新千歳 ➔ 福岡 ➔ 羽田(泊)",
           "airports": [
@@ -5969,55 +5984,55 @@
       "flights": [
         {
           "step": "① 朝一便",
-          "time": "08:30発 - 10:30着",
-          "depTime": "08:30",
-          "arrTime": "10:30",
-          "flightNo": "NH661",
-          "orig": "HND",
-          "dest": "NGS",
-          "route": "東京(羽田) ➔ 長崎",
-          "model": "789/788/763",
+          "time": "08:40発 - 10:25着",
+          "depTime": "08:40",
+          "arrTime": "10:25",
+          "flightNo": "NH703",
+          "orig": "NGO",
+          "dest": "CTS",
+          "route": "名古屋(中部) ➔ 札幌(新千歳)",
+          "model": "763/321",
           "is767Confirmed": true,
           "is767Strict": false,
-          "tag": "763主力枠"
+          "tag": "🔒中部始発・羽田帰還"
         },
         {
           "step": "② 午前便",
-          "time": "11:20発 - 12:55着",
-          "depTime": "11:20",
-          "arrTime": "12:55",
-          "flightNo": "NH664",
-          "orig": "NGS",
-          "dest": "HND",
-          "route": "長崎 ➔ 東京(羽田)",
-          "model": "789/788/763",
-          "is767Confirmed": true,
-          "is767Strict": false,
-          "tag": "763主力枠"
-        },
-        {
-          "step": "③ 午後便",
-          "time": "14:00発 - 15:10着",
-          "depTime": "14:00",
-          "arrTime": "15:10",
-          "flightNo": "NH27",
-          "orig": "HND",
-          "dest": "ITM",
-          "route": "東京(羽田) ➔ 大阪(伊丹)",
+          "time": "11:10発 - 13:00着",
+          "depTime": "11:10",
+          "arrTime": "13:00",
+          "flightNo": "NH710",
+          "orig": "CTS",
+          "dest": "NGO",
+          "route": "札幌(新千歳) ➔ 名古屋(中部)",
           "model": "763/321",
           "is767Confirmed": true,
           "is767Strict": false,
           "tag": "763主力枠"
         },
         {
-          "step": "④ 夕方便",
-          "time": "16:00発 - 17:50着",
-          "depTime": "16:00",
-          "arrTime": "17:50",
-          "flightNo": "NH777",
-          "orig": "ITM",
+          "step": "③ 午後便",
+          "time": "13:50発 - 15:30着",
+          "depTime": "13:50",
+          "arrTime": "15:30",
+          "flightNo": "NH707",
+          "orig": "NGO",
           "dest": "CTS",
-          "route": "大阪(伊丹) ➔ 札幌(新千歳)",
+          "route": "名古屋(中部) ➔ 札幌(新千歳)",
+          "model": "763",
+          "is767Confirmed": true,
+          "is767Strict": true,
+          "tag": "767機種予定"
+        },
+        {
+          "step": "④ 夕方便",
+          "time": "16:15発 - 18:15着",
+          "depTime": "16:15",
+          "arrTime": "18:15",
+          "flightNo": "NH778",
+          "orig": "CTS",
+          "dest": "ITM",
+          "route": "札幌(新千歳) ➔ 大阪(伊丹)",
           "model": "763/321",
           "is767Confirmed": true,
           "is767Strict": false,
@@ -6025,17 +6040,17 @@
         },
         {
           "step": "⑤ 夜最終",
-          "time": "18:35発 - 20:25着",
-          "depTime": "18:35",
-          "arrTime": "20:25",
-          "flightNo": "NH712",
-          "orig": "CTS",
-          "dest": "NGO",
-          "route": "札幌(新千歳) ➔ 名古屋(中部)",
+          "time": "19:00発 - 20:10着",
+          "depTime": "19:00",
+          "arrTime": "20:10",
+          "flightNo": "NH38",
+          "orig": "ITM",
+          "dest": "HND",
+          "route": "大阪(伊丹) ➔ 東京(羽田)",
           "model": "763/321",
           "is767Confirmed": true,
           "is767Strict": false,
-          "tag": "🌙中部ナイトステイ(泊)"
+          "tag": "🌙羽田帰還(泊)"
         }
       ]
     }
@@ -6183,7 +6198,7 @@
     }
   ],
   "dbStats": {
-    "totalFleetFlights": 803,
+    "totalFleetFlights": 804,
     "fleetCount": 11
   }
 }
