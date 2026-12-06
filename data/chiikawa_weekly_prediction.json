@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026年12月6日 19:45",
-  "updatedAtIso": "2026-12-06T10:45:18.399Z",
+  "updatedAt": "2026年12月6日 20:00",
+  "updatedAtIso": "2026-12-06T11:00:16.730Z",
   "aircraft": {
     "model": "ボーイング 767-300ER",
     "reg": "JA609A",
@@ -3174,7 +3174,7 @@
               "orig": "FUK",
               "dest": "HND",
               "route": "福岡 ➔ 東京(羽田)",
-              "time": "20:50発 - 22:25着",
+              "time": "21:00発 - 22:35着",
               "tag": "🌙羽田泊候補",
               "step": "⑤ 第5便"
             }
@@ -3387,7 +3387,7 @@
           "time": "18:00発 - 20:00着",
           "depGate": "64",
           "arrGate": null,
-          "status": "到着予定 (20:12)",
+          "status": "到着予定 (20:14)",
           "isLanded": false,
           "isLive": true,
           "isPredicted": false
@@ -3397,9 +3397,9 @@
           "origCode": "FUK",
           "destCode": "HND",
           "route": "福岡 ➔ 東京(羽田)",
-          "depTime": "20:50",
-          "arrTime": "22:25",
-          "time": "20:50発 - 22:25着 (予想)",
+          "depTime": "21:00",
+          "arrTime": "22:35",
+          "time": "21:00発 - 22:35着 (予想)",
           "status": "本命予想 (100%・羽田帰還候補)",
           "isPierLocked": false,
           "pierLockReason": null,
@@ -3462,7 +3462,154 @@
       "pendingNightStayNote": "現在 NH267 (東京(羽田) ➔ 福岡) まで確定。ODPTリアルタイム76P枠とマルコフ遷移確率・実到着見込み時刻から、今夜の最終着陸地は 東京(羽田) 100% と推定されます。",
       "idleResumeNote": null,
       "idleResumeAnalysis": null,
-      "peerFleetAnalysis": null,
+      "peerFleetAnalysis": {
+        "mode": "normal_day",
+        "dateStr": "2026-12-06",
+        "tomorrowDateStr": "2026-12-07",
+        "myNightStay": "HND",
+        "myLastFlightNo": "NH267",
+        "activePeerCount": 8,
+        "inactivePeerCount": 1,
+        "estimatedPeerHndStays": 2,
+        "confirmedPeerHndStays": 2,
+        "totalHndStaysInclSelf": 3,
+        "hasEveningConfirmation": true,
+        "tomorrowMorningHndDemand": 3,
+        "tomorrowMorningFlights": [
+          {
+            "flightNo": "NH1077",
+            "depTime": "08:00",
+            "dest": "FUK",
+            "destName": "福岡"
+          },
+          {
+            "flightNo": "NH661",
+            "depTime": "08:30",
+            "dest": "NGS",
+            "destName": "長崎"
+          },
+          {
+            "flightNo": "NH245",
+            "depTime": "08:55",
+            "dest": "FUK",
+            "destName": "福岡"
+          }
+        ],
+        "balanceLabel": "需給均衡（羽田泊計3機 ＝ 明朝3枠）",
+        "standbyRiskLevel": "low",
+        "standbyRiskLabel": "稼働有力（需給ぴったり）",
+        "probabilitySmoothingAlpha": 0.85,
+        "empiricalRepeatStats": {
+          "totalHndStarts": 84,
+          "samplePairs": 70,
+          "expectedRandomRepeatPct": 16.3,
+          "actualRepeatPct": 22.9,
+          "empiricalRatio": 1.405,
+          "repeatMultiplier": 1.048,
+          "recentTargetFirstFlights": [
+            {
+              "date": "2026-11-22",
+              "fn": "NH245"
+            },
+            {
+              "date": "2026-11-26",
+              "fn": "NH661"
+            },
+            {
+              "date": "2026-11-28",
+              "fn": "NH661"
+            },
+            {
+              "date": "2026-12-01",
+              "fn": "NH245"
+            },
+            {
+              "date": "2026-12-03",
+              "fn": "NH661"
+            }
+          ]
+        },
+        "peerCompetitionMultipliers": {
+          "NH1077": 1,
+          "NH661": 1.048,
+          "NH245": 1
+        },
+        "peerSummaries": [
+          {
+            "reg": "JA608A",
+            "lastFlightNo": "NH778",
+            "lastDest": "ITM",
+            "lastDestName": "伊丹",
+            "lastArrTime": "18:15",
+            "isEveningFinal": true,
+            "statusLabel": "伊丹泊確定"
+          },
+          {
+            "reg": "JA610A",
+            "lastFlightNo": "NH712",
+            "lastDest": "NGO",
+            "lastDestName": "中部",
+            "lastArrTime": "20:25",
+            "isEveningFinal": true,
+            "statusLabel": "中部泊確定"
+          },
+          {
+            "reg": "JA611A",
+            "lastFlightNo": "NH1135",
+            "lastDest": "CTS",
+            "lastDestName": "新千歳",
+            "lastArrTime": "20:55",
+            "isEveningFinal": true,
+            "statusLabel": "新千歳泊確定"
+          },
+          {
+            "reg": "JA612A",
+            "lastFlightNo": "NH87",
+            "lastDest": "AKJ",
+            "lastDestName": "AKJ",
+            "lastArrTime": "18:50",
+            "isEveningFinal": true,
+            "statusLabel": "AKJ泊確定"
+          },
+          {
+            "reg": "JA614A",
+            "lastFlightNo": "NH596",
+            "lastDest": "HND",
+            "lastDestName": "羽田",
+            "lastArrTime": "18:05",
+            "isEveningFinal": true,
+            "statusLabel": "羽田泊確定"
+          },
+          {
+            "reg": "JA615A",
+            "lastFlightNo": "NH308",
+            "lastDest": "NGO",
+            "lastDestName": "中部",
+            "lastArrTime": "20:00",
+            "isEveningFinal": true,
+            "statusLabel": "中部泊確定"
+          },
+          {
+            "reg": "JA617A",
+            "lastFlightNo": "NH682",
+            "lastDest": "HND",
+            "lastDestName": "羽田",
+            "lastArrTime": "18:45",
+            "isEveningFinal": true,
+            "statusLabel": "羽田泊確定"
+          },
+          {
+            "reg": "JA618A",
+            "lastFlightNo": "NH534",
+            "lastDest": "HND",
+            "lastDestName": "羽田",
+            "lastArrTime": "10:35",
+            "isEveningFinal": false,
+            "statusLabel": "運航中（現在→羽田）"
+          }
+        ],
+        "summaryNote": "同型機(76P)フリート分析：本日稼働中の他機体 8機 / 今夜羽田泊はちいかわジェット含め計 3機見込（他2機）に対し、明朝羽田発76Pは 3枠（08:00 NH1077・08:30 NH661・08:55 NH245）。需給均衡（羽田泊計3機 ＝ 明朝3枠）のため「稼働有力（需給ぴったり）」。"
+      },
       "isRegionalNightStay": false,
       "confirmedFirstFlight": null,
       "plans": [
@@ -3472,7 +3619,7 @@
           "stayCode": "NGO",
           "startAirportCode": "HND",
           "rank": "本命 ◎",
-          "probability": 51,
+          "probability": 48,
           "title": "【前夜羽田泊(NH661始発)】羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
           "routeSummary": "羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
           "airports": [
@@ -3569,7 +3716,7 @@
           "stayCode": "NGS",
           "startAirportCode": "HND",
           "rank": "有力 ◯",
-          "probability": 27,
+          "probability": 28,
           "title": "【前夜羽田泊(NH245始発)】羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
           "routeSummary": "羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
           "airports": [
@@ -3665,7 +3812,7 @@
           "stayCode": "HND",
           "startAirportCode": "HND",
           "rank": "対抗 ▲",
-          "probability": 22,
+          "probability": 24,
           "title": "【前夜羽田泊(NH1077始発)】羽田 ➔ 福岡 ➔ 新千歳 ➔ 福岡 ➔ 羽田(泊)",
           "routeSummary": "羽田 ➔ 福岡 ➔ 新千歳 ➔ 福岡 ➔ 羽田(泊)",
           "airports": [
@@ -3746,35 +3893,35 @@
           "flightNo": "NH661",
           "route": "東京(羽田) ➔ 長崎",
           "time": "08:30発 - 10:30着",
-          "confidence": "51%",
+          "confidence": "48%",
           "reason": "今夜の最有力駐機先(羽田)からの朝一始発便"
         },
         {
           "flightNo": "NH664",
           "route": "長崎 ➔ 東京(羽田)",
           "time": "11:20発 - 12:55着",
-          "confidence": "51%",
+          "confidence": "48%",
           "reason": "マルコフ遷移・ODPTダイヤ連動便"
         },
         {
           "flightNo": "NH27",
           "route": "東京(羽田) ➔ 大阪(伊丹)",
           "time": "14:00発 - 15:10着",
-          "confidence": "51%",
+          "confidence": "48%",
           "reason": "マルコフ遷移・ODPTダイヤ連動便"
         },
         {
           "flightNo": "NH777",
           "route": "大阪(伊丹) ➔ 札幌(新千歳)",
           "time": "16:00発 - 17:50着",
-          "confidence": "51%",
+          "confidence": "48%",
           "reason": "マルコフ遷移・ODPTダイヤ連動便"
         },
         {
           "flightNo": "NH712",
           "route": "札幌(新千歳) ➔ 名古屋(中部)",
           "time": "18:35発 - 20:25着",
-          "confidence": "51%",
+          "confidence": "48%",
           "reason": "マルコフ遷移・ODPTダイヤ連動便"
         }
       ]
