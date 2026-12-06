@@ -70,6 +70,8 @@ const articleSchema = {
 <html lang="ja">
 	<head>
 		<BaseHead title={title} description={description} image={heroImage} />
+		{updatedDate && <meta property="article:modified_time" content={updatedDate.toISOString()} />}
+		<meta property="article:published_time" content={pubDate.toISOString()} />
 		<script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
 		<style>
 			.hero-image {
@@ -469,9 +471,13 @@ const articleSchema = {
 						)}
 
 						<div class="e-dates">
-							<span>公開日: <FormattedDate date={pubDate} /></span>
-							{updatedDate && (
-								<span>更新日: <FormattedDate date={updatedDate} /></span>
+							{updatedDate ? (
+								<>
+									<span>最終更新日: <FormattedDate date={updatedDate} /></span>
+									<span>公開日: <FormattedDate date={pubDate} /></span>
+								</>
+							) : (
+								<span>公開日: <FormattedDate date={pubDate} /></span>
 							)}
 						</div>
 					</div>
