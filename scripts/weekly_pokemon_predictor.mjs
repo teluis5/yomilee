@@ -555,8 +555,29 @@ function predictTomorrowDomesticPlans(priorStays, targetDateStr, odptData, histo
     return true;
   });
   const multiLeg = sortedAll.filter(p => p.flights.length >= 3);
-  const candidates = (multiLeg.length >= 3 ? multiLeg : sortedAll).slice(0, 3);
-  const normalized = normalizeTo100Percent(candidates, 'score', 0);
+  const pool = multiLeg.length >= 3 ? multiLeg : sortedAll;
+  // プランA/B/Cが同じ朝一便で独占されないよう、原則として異なる第1便から上位3プランを選出する
+  const candidates = [];
+  const usedFirstFns = new Set();
+  for (const p of pool) {
+    const firstFn = p.flights[0]?.flightNo || '';
+    if (!usedFirstFns.has(firstFn)) {
+      candidates.push(p);
+      usedFirstFns.add(firstFn);
+      if (candidates.length >= 3) break;
+    }
+  }
+  if (candidates.length < 3) {
+    for (const p of pool) {
+      if (!candidates.includes(p)) {
+        candidates.push(p);
+        if (candidates.length >= 3) break;
+      }
+    }
+  }
+  // 同型機(78P/738)との朝枠競合を踏まえ、極端な1点集中を温度スケーリング(α=0.80)で緩和
+  const calibrated = candidates.map(p => ({ ...p, calScore: Math.pow(Math.max(1e-6, p.score), 0.80) }));
+  const normalized = normalizeTo100Percent(calibrated, 'calScore', 0);
   return normalized.map((plan, idx) => {
     const path = plan.flights;
     const routeSummary = [path[0].origin, ...path.map(f => f.dest)].map(shortAirportName).join(' ➔ ');
