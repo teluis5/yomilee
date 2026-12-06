@@ -256,27 +256,28 @@ export function buildHndBipartiteMatching(allDayFlights, learnedModel, excludedF
     return depM !== null && depM >= 510 && depM <= 1320;
   });
 
-  // 全有効エッジ (arrFn -> depFn) の重みを計算
+  // 全有効エッジ (arrFn -> depFn) の重みを計算（時間より過去の筋＝遷移実績を優位に設定）
   const edgeWeight = (arrF, depF) => {
     const arrM = parseTimeToMinutes(arrF.actArrTime || arrF.arrTime);
     const depM = parseTimeToMinutes(depF.actDepTime || depF.depTime);
     if (arrM === null || depM === null) return 0;
     const turn = depM - arrM;
-    if (turn < 35 || turn > 130) return 0;
 
     const aFn = normalizeFlightNo(arrF.flightNo);
     const dFn = normalizeFlightNo(depF.flightNo);
     const tr = transitions[aFn]?.[dFn] || 0;
 
-    // ターンアラウンド適合度（50〜85分を頂点）
-    let turnScore = 0.4;
-    if (turn >= 50 && turn <= 85) turnScore = 1.0;
-    else if (turn >= 40 && turn < 50) turnScore = 0.85;
-    else if (turn > 85 && turn <= 105) turnScore = 0.80;
-    else if (turn >= 35 && turn < 40) turnScore = 0.55;
+    const maxTurn = tr > 0 ? 185 : 125;
+    if (turn < 35 || turn > maxTurn) return 0;
 
-    // 遷移実績が支配的なシグナル
-    const transScore = tr > 0 ? (2.0 + Math.min(tr, 10) * 1.1) : 0.6;
+    // 過去実績があるスジは長めインターバルでも過度に減点しない
+    let turnScore = tr > 0 ? 0.65 : 0.35;
+    if (turn >= 45 && turn <= 95) turnScore = 1.0;
+    else if (turn >= 35 && turn < 45) turnScore = 0.78;
+    else if (turn > 95 && turn <= 135) turnScore = tr > 0 ? 0.85 : 0.45;
+
+    // 過去の筋（遷移実績）を時間より明確に支配的なシグナルとする
+    const transScore = tr > 0 ? (3.5 + Math.min(tr, 12) * 1.6) : 0.25;
     const strictBonus = (depF.is767Strict ? 1.15 : 0.85);
     const gateAffinity = arrF.arrGate && depF.depGate
       ? evaluateHndSpotAffinityEnhanced(arrF.arrGate, depF.depGate, turn)

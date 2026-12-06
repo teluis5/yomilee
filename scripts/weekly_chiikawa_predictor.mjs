@@ -893,22 +893,20 @@ function evaluateHndTurnaroundScore(arrMins, candidateDepFlight, dayFlights, cur
   const turnaround = depM - arrMins;
   if (turnaround < 35) return 0.05;
 
-  // 1. ターンアラウンド時間の自然さ（50〜85分が理想ゾーンだが、幹線等の90〜105分待機も自然な運用として過度に冷遇しない）
+  // 1. ターンアラウンド時間の自然さ（過去の筋＝遷移実績が時間差で押し潰されないよう穏やかな傾斜に設定）
   let factor = 1.0;
-  if (turnaround >= 50 && turnaround <= 85) {
-    factor = 1.55; // 理想ゾーン
+  if (turnaround >= 50 && turnaround <= 95) {
+    factor = 1.25; // 理想ゾーン
   } else if (turnaround >= 35 && turnaround < 50) {
-    factor = 1.25;
-  } else if (turnaround > 85 && turnaround <= 105) {
-    factor = 1.28; // 幹線・遅延バッファ込みの自然な待機（95分ターン等）
-  } else if (turnaround > 105 && turnaround <= 125) {
-    factor = 0.65; // 2時間近い待機（他に自然な折り返し便があれば劣後）
+    factor = 1.08;
+  } else if (turnaround > 95 && turnaround <= 125) {
+    factor = 0.92; // 幹線・実スジの自然な待機
   } else if (turnaround > 125 && turnaround <= 150) {
-    factor = 0.30; // 2時間超待機（大きく劣後）
-  } else if (turnaround > 150 && turnaround <= 180) {
-    factor = 0.14; // 2時間半〜3時間待機（日中稼働機としては極めて不自然なため大幅減衰）
+    factor = 0.62; // 2時間超待機（過去実績があれば十分に選ばれ得る）
+  } else if (turnaround > 150 && turnaround <= 185) {
+    factor = 0.42; // 2時間半〜3時間待機（NH254→NH267等の実スジを許容）
   } else {
-    factor = 0.05; // 3時間超の駐機（夕方以降のステイ便待機を除き原則選外）
+    factor = 0.12; // 3時間超の駐機
   }
 
   // 2. 機材モデル（レギュラー確定枠 vs 763主力枠 vs 他機種レギュラー代走枠）の優先度反映
