@@ -1831,8 +1831,9 @@ export function generateDayPlansViaBeamSearch(priorStays, targetDateStr, anaFlee
       const stayExactDowCount = stayExactDowMap[df.flightNo] || 0;
       const stayExactDowTotal = Object.values(stayExactDowMap).reduce((a, b) => a + b, 0);
       if (stayHistCount > 0) {
-        if (startAirport === 'HND') {
-          // 羽田朝一便は毎日76P設定の特定便(NH661等)が単純出現回数で不当に有利にならないよう対数圧縮
+        if (startAirport === 'HND' && hasRealtime76P) {
+          // 羽田朝一便はODPTで76P枠が確定済みのため、単純出現回数バイアスを完全廃止（フラット評価）
+        } else if (startAirport === 'HND') {
           score *= (1.0 + Math.min(Math.log1p(stayHistCount) * 0.45 + Math.log1p(stayDowCount) * 0.22, 2.2));
         } else {
           score *= (1.0 + Math.min(stayHistCount * 0.35 + stayDowCount * 0.20, 3.6));
