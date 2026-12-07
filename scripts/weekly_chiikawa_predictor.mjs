@@ -1831,7 +1831,12 @@ export function generateDayPlansViaBeamSearch(priorStays, targetDateStr, anaFlee
       const stayExactDowCount = stayExactDowMap[df.flightNo] || 0;
       const stayExactDowTotal = Object.values(stayExactDowMap).reduce((a, b) => a + b, 0);
       if (stayHistCount > 0) {
-        score *= (1.0 + Math.min(stayHistCount * 0.35 + stayDowCount * 0.20, 3.6));
+        if (startAirport === 'HND') {
+          // 羽田朝一便は毎日76P設定の特定便(NH661等)が単純出現回数で不当に有利にならないよう対数圧縮
+          score *= (1.0 + Math.min(Math.log1p(stayHistCount) * 0.45 + Math.log1p(stayDowCount) * 0.22, 2.2));
+        } else {
+          score *= (1.0 + Math.min(stayHistCount * 0.35 + stayDowCount * 0.20, 3.6));
+        }
       } else if (!hasRealtime76P && hasSufficientHistory) {
         // Day 2以降でその空港からの初便実績が一度もない便は抑制
         score *= 0.25;
@@ -1920,12 +1925,23 @@ export function generateDayPlansViaBeamSearch(priorStays, targetDateStr, anaFlee
           if (gsStatus === 'remote_stand' && depM >= 480 && depM <= 550) {
             score *= 1.12;
           }
-          // 他76P同型機との競合枠ソフト調整（他機体が強く吸い込みそうな枠を減衰、残余枠を加点）
-          const peerMult = idleContext?.peerCompetitionMultipliers?.[df.flightNo];
-          if (peerMult && Number.isFinite(peerMult)) {
-            score *= peerMult;
-          }
         }
+
+        // 💡 羽田泊の夜間インターバル時間（前夜羽田着 ➔ 翌朝羽田発の空き時間）によるソフト補正
+        // 実測分布(63件): 9h未満=3.2%, 9〜10h=6.3%, 10〜11h=9.5%, 11h以上=81.0%
+        if (!isIdleResumeDay && arrival?.arrivalMin != null && depM <= 630) {
+          const overnightGapHours = ((24 * 60 - arrival.arrivalMin) + depM) / 60;
+          if (overnightGapHours < 9.0) score *= 0.72;
+          else if (overnightGapHours < 10.0) score *= 0.85;
+          else if (overnightGapHours < 11.0) score *= 0.96;
+          else score *= 1.08;
+        }
+      }
+
+      // 他76P同型機との競合枠ソフト調整（休止日・通常運航日の羽田泊・地方泊すべてに適用）
+      const peerMult = idleContext?.peerCompetitionMultipliers?.[df.flightNo];
+      if (peerMult && Number.isFinite(peerMult)) {
+        score *= peerMult;
       }
 
       // 前夜到着便との往復ペアリング（単機ステイ地方空港では折返し率ほぼ100%だが、中部NGOなど複数機ステイ拠点は実測約63%のため過大倍率を抑制）
