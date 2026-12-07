@@ -483,27 +483,57 @@ function predictTomorrowDomesticPlans(priorStays, targetDateStr, odptData, histo
 
   const counts = new Map();
   const transitions = new Map();
+  const overnightTransitions = new Map();
   const past = history.filter(f => f.dateJst < targetDateStr && (f.isLanded || f.isLive))
     .sort((a, b) => a.dateJst.localeCompare(b.dateJst) || a.depTime.localeCompare(b.depTime));
+  const byDate = new Map();
   for (let i = 0; i < past.length; i++) {
     const f = past[i];
     counts.set(f.flightNo, (counts.get(f.flightNo) || 0) + 1);
+    if (!byDate.has(f.dateJst)) byDate.set(f.dateJst, []);
+    byDate.get(f.dateJst).push(f);
     const previous = past[i - 1];
     if (previous && previous.dateJst === f.dateJst && previous.destCode === f.origCode) {
       const key = `${previous.flightNo}>${f.flightNo}`;
       transitions.set(key, (transitions.get(key) || 0) + 1);
     }
   }
+  const sortedDates = [...byDate.keys()].sort();
+  for (let i = 0; i < sortedDates.length - 1; i++) {
+    const d1 = sortedDates[i], d2 = sortedDates[i + 1];
+    if ((new Date(d2) - new Date(d1)) / 86400000 !== 1) continue;
+    const last1 = byDate.get(d1)[byDate.get(d1).length - 1];
+    const first2 = byDate.get(d2)[0];
+    if (last1 && first2 && last1.destCode === first2.origCode) {
+      const k = `${last1.flightNo}>${first2.flightNo}`;
+      overnightTransitions.set(k, (overnightTransitions.get(k) || 0) + 1);
+    }
+  }
+  const lastPastFlight = past[past.length - 1] || null;
+  const lastArrMin = lastPastFlight ? parseTimeToMinutes(lastPastFlight.arrTime) : null;
 
   const completed = [];
   for (const stay of priorStays) {
     const morning = flights.filter(f => f.origin === stay.code &&
       parseTimeToMinutes(f.depTime) >= 360 && parseTimeToMinutes(f.depTime) <= 660);
-    const morningWeights = morning.map(f => ({
-      flights: [f],
-      weight: 1 + Math.min(counts.get(f.flightNo) || 0, 5)
-    }));
-    const morningWeightTotal = morningWeights.reduce((sum, item) => sum + item.weight, 0);
+    const morningWeights = morning.map(f => {
+      // 確定78P/738枠での単純回数バイアスを対数圧縮 + 前夜着便相関 + 夜間インターバル倍率
+      let w = 1.0 + Math.log1p(counts.get(f.flightNo) || 0) * 0.45;
+      if (lastPastFlight && lastPastFlight.destCode === stay.code) {
+        const ov = overnightTransitions.get(`${lastPastFlight.flightNo}>${f.flightNo}`) || 0;
+        if (ov > 0) w *= (1.0 + Math.min(ov, 5) * 0.35);
+        const depM = parseTimeToMinutes(f.depTime);
+        if (stay.code === 'HND' && lastArrMin !== null && depM !== null) {
+          const gapH = ((24 * 60 - lastArrMin) + depM) / 60;
+          if (gapH < 9.0) w *= 0.72;
+          else if (gapH < 10.0) w *= 0.85;
+          else if (gapH < 11.0) w *= 0.96;
+          else w *= 1.08;
+        }
+      }
+      return { flights: [f], weight: w };
+    });
+    const morningWeightTotal = morningWeights.reduce((sum, item) => sum + item.weight, 0) || 1;
     let beam = morningWeights.map(item => ({
       flights: item.flights,
       score: (stay.probability / 100) * item.weight / morningWeightTotal

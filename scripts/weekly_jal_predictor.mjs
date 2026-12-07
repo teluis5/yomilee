@@ -251,24 +251,57 @@ function predictTomorrowPlans(priorStays, targetDateStr, odptData, history, mode
 
   const counts = new Map();
   const transitions = new Map();
+  const overnightTransitions = new Map();
   const past = history.filter(f => f.dateJst < targetDateStr && (f.isLanded || f.isLive))
     .sort((a, b) => a.dateJst.localeCompare(b.dateJst) || a.depTime.localeCompare(b.depTime));
+  const byDate = new Map();
   for (let i = 0; i < past.length; i++) {
     const f = past[i];
     counts.set(f.flightNo, (counts.get(f.flightNo) || 0) + 1);
+    if (!byDate.has(f.dateJst)) byDate.set(f.dateJst, []);
+    byDate.get(f.dateJst).push(f);
     const prev = past[i - 1];
     if (prev && prev.dateJst === f.dateJst && prev.destCode === f.origCode) {
       const k = `${prev.flightNo}>${f.flightNo}`;
       transitions.set(k, (transitions.get(k) || 0) + 1);
     }
   }
+  const sortedDates = [...byDate.keys()].sort();
+  for (let i = 0; i < sortedDates.length - 1; i++) {
+    const d1 = sortedDates[i], d2 = sortedDates[i + 1];
+    if ((new Date(d2) - new Date(d1)) / 86400000 !== 1) continue;
+    const last1 = byDate.get(d1)[byDate.get(d1).length - 1];
+    const first2 = byDate.get(d2)[0];
+    if (last1 && first2 && last1.destCode === first2.origCode) {
+      const k = `${last1.flightNo}>${first2.flightNo}`;
+      overnightTransitions.set(k, (overnightTransitions.get(k) || 0) + 1);
+    }
+  }
+  const lastPastFlight = past[past.length - 1] || null;
+  const lastArrMin = lastPastFlight ? parseTimeToMinutes(lastPastFlight.arrTime) : null;
 
   const completed = [];
   for (const stay of priorStays) {
     const morning = flights.filter(f => f.origin === stay.code &&
       parseTimeToMinutes(f.depTime) >= 360 && parseTimeToMinutes(f.depTime) <= 660);
-    const morningWeights = morning.map(f => ({ flights: [f], weight: 1 + Math.min(counts.get(f.flightNo) || 0, 5) }));
-    const totalW = morningWeights.reduce((s, it) => s + it.weight, 0);
+    const morningWeights = morning.map(f => {
+      // 確定73H枠での単純回数バイアスを対数圧縮 + 前夜着便相関 + 夜間インターバル倍率
+      let w = 1.0 + Math.log1p(counts.get(f.flightNo) || 0) * 0.45;
+      if (lastPastFlight && lastPastFlight.destCode === stay.code) {
+        const ov = overnightTransitions.get(`${lastPastFlight.flightNo}>${f.flightNo}`) || 0;
+        if (ov > 0) w *= (1.0 + Math.min(ov, 5) * 0.35);
+        const depM = parseTimeToMinutes(f.depTime);
+        if (stay.code === 'HND' && lastArrMin !== null && depM !== null) {
+          const gapH = ((24 * 60 - lastArrMin) + depM) / 60;
+          if (gapH < 9.0) w *= 0.72;
+          else if (gapH < 10.0) w *= 0.85;
+          else if (gapH < 11.0) w *= 0.96;
+          else w *= 1.08;
+        }
+      }
+      return { flights: [f], weight: w };
+    });
+    const totalW = morningWeights.reduce((s, it) => s + it.weight, 0) || 1;
     let beam = morningWeights.map(it => ({ flights: it.flights, score: (stay.probability / 100) * it.weight / totalW }))
       .sort((a, b) => b.score - a.score).slice(0, 12);
 
@@ -286,7 +319,7 @@ function predictTomorrowPlans(priorStays, targetDateStr, odptData, history, mode
         }).map(f => {
           const turn = parseTimeToMinutes(f.depTime) - arrival;
           const tr = transitions.get(`${last.flightNo}>${f.flightNo}`) || 0;
-          return { flight: f, weight: (1 + Math.min(tr, 5)) * (turn <= 90 ? 1.5 : 1) };
+          return { flight: f, weight: (1 + Math.min(tr, 8) * 1.4) * (turn <= 95 ? 1.25 : 0.9) };
         }).sort((a, b) => b.weight - a.weight).slice(0, 8);
         if (!next.length) { completed.push(state); continue; }
         const tot = next.reduce((s, it) => s + it.weight, 0);
@@ -294,17 +327,43 @@ function predictTomorrowPlans(priorStays, targetDateStr, odptData, history, mode
       }
       beam = nextBeam.sort((a, b) => b.score - a.score).slice(0, 24);
     }
-    completed.push(...beam);
+    for (const st of beam) {
+      const lastArr = parseTimeToMinutes(st.flights[st.flights.length - 1]?.arrTime) ?? 0;
+      const legFactor = st.flights.length >= 3 && lastArr >= 960 ? 1.0 : 0.2;
+      completed.push({ ...st, score: st.score * legFactor });
+    }
   }
 
   const seen = new Set();
-  const candidates = completed.sort((a, b) => b.score - a.score).filter(p => {
+  const sortedAll = completed.sort((a, b) => b.score - a.score).filter(p => {
     const k = p.flights.map(f => f.flightNo).join('>');
     if (seen.has(k)) return false;
     seen.add(k);
     return true;
-  }).slice(0, 3);
-  const normalized = normalizeTo100Percent(candidates, 'score', 0);
+  });
+  const multiLeg = sortedAll.filter(p => p.flights.length >= 3);
+  const pool = multiLeg.length >= 3 ? multiLeg : sortedAll;
+  // Plan A〜C の第1便重複禁止（異なる始発便から上位3プランを選出）
+  const candidates = [];
+  const usedFirst = new Set();
+  for (const p of pool) {
+    const fn = p.flights[0]?.flightNo || '';
+    if (!usedFirst.has(fn)) {
+      candidates.push(p);
+      usedFirst.add(fn);
+      if (candidates.length >= 3) break;
+    }
+  }
+  if (candidates.length < 3) {
+    for (const p of pool) {
+      if (!candidates.includes(p)) {
+        candidates.push(p);
+        if (candidates.length >= 3) break;
+      }
+    }
+  }
+  const calibrated = candidates.map(p => ({ ...p, calScore: Math.pow(Math.max(1e-6, p.score), 0.80) }));
+  const normalized = normalizeTo100Percent(calibrated, 'calScore', 0);
 
   return normalized.map((plan, idx) => {
     const pathF = plan.flights;

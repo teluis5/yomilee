@@ -1779,7 +1779,7 @@ export function generateDayPlansViaBeamSearch(priorStays, targetDateStr, anaFlee
           is767Strict: true
         } : null);
         if (df && df.origin === startAirport &&
-            (df.modelSource !== 'ANA運航状況' || df.is767)) morningFlights.push(df);
+            (df.is767 || df.is76P || !df.model)) morningFlights.push(df);
       }
     }
     if (morningFlights.length === 0) {

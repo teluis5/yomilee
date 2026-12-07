@@ -5,6 +5,14 @@
 ---
 
 ## 2026-12-07
+### -1. 他特別塗装機（JAL・ポケモン赤・ロコン・BC1/BC2・ナッシー）のSNS一時非公開化＆予測精度3施策一括適用
+- **変更ファイル**: `5_script/run_chiikawa_daily_pipeline.ps1`, `scripts/weekly_jal_predictor.mjs`, `scripts/weekly_regional_intl_predictor.mjs`, `scripts/weekly_pokemon_predictor.mjs`
+- **内容**:
+  - 精度検証期間中、ちいかわジェット以外の特別塗装機SNS自動投稿（`post_special_liveries_sns.py` / `post_pokemon_threads.py`）を一時停止（裏側の予想更新・スナップショット・自動採点は継続）。
+  - JAL・グループC（ロコン・BC1/BC2・ナッシー）へ「Plan A〜C第1便重複禁止＋3便以上優先＋温度スケーリング `α=0.80`」を適用。
+  - グループCの同型機フリート（AIRDO / SKY / SNA）を拡充し、永続学習DB（`data/special_liveries_fleet_history.json`）へ毎日蓄積する仕組みを導入。
+  - ポケモン赤・JAL・グループCすべてに「前夜着便➔翌朝初便の直接相関」「夜間インターバル倍率（9h未満0.72〜11h以上1.08）」「出現回数バイアス対数圧縮」を横展開。
+
 ### 0. 非767確定便（73H/78P等）の翌日ダイヤ混入バグを修正
 - **変更ファイル**: `scripts/weekly_chiikawa_predictor.mjs`
 - **内容**:

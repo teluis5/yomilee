@@ -27,7 +27,7 @@ export const REGIONAL_FLEET = [
     name: 'ロコンジェット北海道',
     aircraftType: 'Boeing 767-300ER',
     color: '#0369a1',
-    peerRegs: ['JA601A', 'JA605A'],
+    peerRegs: ['JA601A', 'JA605A', 'JA612A'],
     homeHubs: ['HND', 'CTS']
   },
   {
@@ -37,7 +37,7 @@ export const REGIONAL_FLEET = [
     name: 'ピカチュウジェット BC1',
     aircraftType: 'Boeing 737-800',
     color: '#eab308',
-    peerRegs: ['JA73NG', 'JA73AA'],
+    peerRegs: ['JA73NG', 'JA73AA', 'JA73AC'],
     homeHubs: ['HND', 'OKA', 'UKB', 'FUK']
   },
   {
@@ -47,7 +47,7 @@ export const REGIONAL_FLEET = [
     name: 'ピカチュウジェット BC2',
     aircraftType: 'Boeing 737-800',
     color: '#ca8a04',
-    peerRegs: ['JA73AB', 'JA73AA'],
+    peerRegs: ['JA73AB', 'JA73AA', 'JA73AC'],
     homeHubs: ['HND', 'OKA', 'UKB', 'FUK']
   },
   {
@@ -57,7 +57,7 @@ export const REGIONAL_FLEET = [
     name: 'ナッシージェット宮崎',
     aircraftType: 'Boeing 737-800',
     color: '#65a30d',
-    peerRegs: [],
+    peerRegs: ['JA801X', 'JA802X', 'JA805X'],
     homeHubs: ['HND', 'KMI', 'OKA']
   }
 ];
@@ -180,35 +180,84 @@ function normalizeTo100Percent(items, weightKey = 'weight', minFloor = 5) {
   return rawList.sort((a, b) => a.originalIndex - b.originalIndex).map(it => ({ ...it, probability: it.floored }));
 }
 
-function buildScheduleModelFromHistory(allFlights) {
-  // 過去履歴から「利用可能な便カタログ（路線・時刻）」と「便間マルコフ遷移確率」を構築
+const FLEET_HISTORY_DB_FILE = path.join(DATA_DIR, 'special_liveries_fleet_history.json');
+
+function mergeAndLoadFleetHistory(airline, freshFlights) {
+  let db = {};
+  try {
+    if (fs.existsSync(FLEET_HISTORY_DB_FILE)) db = JSON.parse(fs.readFileSync(FLEET_HISTORY_DB_FILE, 'utf-8'));
+  } catch {}
+  const bucket = (db[airline] ||= {});
+  for (const f of freshFlights) {
+    if (!f?.flightNo || !f?.dateJst || !f?.origin || !f?.dest || !f?.depTime || !f?.arrTime) continue;
+    const regKey = f.reg || airline;
+    const key = `${regKey}|${f.dateJst}|${f.flightNo}|${f.origin}|${f.dest}`;
+    bucket[key] = {
+      reg: regKey,
+      dateJst: f.dateJst,
+      flightNo: f.flightNo,
+      origin: f.origin,
+      dest: f.dest,
+      depTime: f.depTime,
+      arrTime: f.arrTime
+    };
+  }
+  try {
+    fs.writeFileSync(FLEET_HISTORY_DB_FILE, JSON.stringify(db, null, 2), 'utf-8');
+  } catch {}
+  return Object.values(bucket);
+}
+
+function buildScheduleModelFromHistory(allFlights, airline = 'GENERIC') {
+  // 過去蓄積＋今回の同型機フリート履歴を統合して「便カタログ」「同日遷移」「前夜着➔翌朝発遷移」を構築
+  const merged = mergeAndLoadFleetHistory(airline, allFlights);
   const flightCatalog = new Map();
   const flightCounts = new Map();
   const transitions = new Map();
+  const overnightTransitions = new Map();
 
-  // 日付・機体単位で並べるため、そのまま時系列で整理
-  const ordered = [...allFlights].sort((a, b) =>
-    a.dateJst.localeCompare(b.dateJst) || a.depTime.localeCompare(b.depTime)
-  );
-
-  for (let i = 0; i < ordered.length; i++) {
-    const f = ordered[i];
+  // reg単位・日付単位で正しく整理
+  const byRegDate = new Map();
+  for (const f of merged) {
     if (!f.depTime || !f.arrTime) continue;
     const key = `${f.flightNo}|${f.origin}|${f.dest}`;
     if (!flightCatalog.has(key)) {
       flightCatalog.set(key, { flightNo: f.flightNo, origin: f.origin, dest: f.dest, depTime: f.depTime, arrTime: f.arrTime });
     }
     flightCounts.set(f.flightNo, (flightCounts.get(f.flightNo) || 0) + 1);
-    const prev = ordered[i - 1];
-    if (prev && prev.dateJst === f.dateJst && prev.dest === f.origin && prev.flightNo !== f.flightNo) {
-      const turn = (parseTimeToMinutes(f.depTime) ?? 0) - (parseTimeToMinutes(prev.arrTime) ?? 0);
-      if (turn >= 20 && turn <= 240) {
-        const tk = `${prev.flightNo}>${f.flightNo}`;
-        transitions.set(tk, (transitions.get(tk) || 0) + 1);
+    const rk = f.reg || airline;
+    if (!byRegDate.has(rk)) byRegDate.set(rk, new Map());
+    const dMap = byRegDate.get(rk);
+    if (!dMap.has(f.dateJst)) dMap.set(f.dateJst, []);
+    dMap.get(f.dateJst).push(f);
+  }
+
+  for (const dMap of byRegDate.values()) {
+    const dates = [...dMap.keys()].sort();
+    for (let di = 0; di < dates.length; di++) {
+      const list = dMap.get(dates[di]).sort((a, b) => a.depTime.localeCompare(b.depTime));
+      for (let i = 1; i < list.length; i++) {
+        const prev = list[i - 1], cur = list[i];
+        if (prev.dest === cur.origin && prev.flightNo !== cur.flightNo) {
+          const turn = (parseTimeToMinutes(cur.depTime) ?? 0) - (parseTimeToMinutes(prev.arrTime) ?? 0);
+          if (turn >= 20 && turn <= 240) {
+            const tk = `${prev.flightNo}>${cur.flightNo}`;
+            transitions.set(tk, (transitions.get(tk) || 0) + 1);
+          }
+        }
+      }
+      if (di < dates.length - 1 && (new Date(dates[di + 1]) - new Date(dates[di])) / 86400000 === 1) {
+        const nextList = dMap.get(dates[di + 1]).sort((a, b) => a.depTime.localeCompare(b.depTime));
+        const last1 = list[list.length - 1];
+        const first2 = nextList[0];
+        if (last1 && first2 && last1.dest === first2.origin) {
+          const ok = `${last1.flightNo}>${first2.flightNo}`;
+          overnightTransitions.set(ok, (overnightTransitions.get(ok) || 0) + 1);
+        }
       }
     }
   }
-  return { catalog: [...flightCatalog.values()], flightCounts, transitions };
+  return { catalog: [...flightCatalog.values()], flightCounts, transitions, overnightTransitions };
 }
 
 function predictRegionalJet(jetMeta, ownFlights, peerFlights, todayStr, tmrStr) {
@@ -230,8 +279,8 @@ function predictRegionalJet(jetMeta, ownFlights, peerFlights, todayStr, tmrStr) 
     currentLocation = formatAirport(lastCompleted.dest);
   }
 
-  // モデル学習（自機＋同型ピア機）
-  const model = buildScheduleModelFromHistory([...ownFlights, ...peerFlights]);
+  // モデル学習（自機＋同型ピア機＋永続フリートDB）
+  const model = buildScheduleModelFromHistory([...ownFlights, ...peerFlights], jetMeta.airline);
   const startAirport = lastCompleted?.dest || jetMeta.homeHubs[0] || 'HND';
   const startArrMin = curLive
     ? (parseTimeToMinutes(curLive.arrTime) ?? 600)
@@ -298,7 +347,8 @@ function predictRegionalJet(jetMeta, ownFlights, peerFlights, todayStr, tmrStr) 
     }
   }
 
-  // 翌日の3大プラン予測（ビームサーチ）
+  // 翌日の3大プラン予測（ビームサーチ：前夜着便相関・夜間インターバル・第1便重複禁止・確率較正）
+  const lastTodayArrMin = lastCompleted ? parseTimeToMinutes(lastCompleted.arrTime) : null;
   const completed = [];
   for (const stay of nightStayProbabilities) {
     const morning = model.catalog.filter(f =>
@@ -306,10 +356,25 @@ function predictRegionalJet(jetMeta, ownFlights, peerFlights, todayStr, tmrStr) 
       (parseTimeToMinutes(f.depTime) ?? 0) >= 360 &&
       (parseTimeToMinutes(f.depTime) ?? 0) <= 660
     );
-    const mWeights = morning.map(f => ({ flights: [f], weight: 1 + Math.min(model.flightCounts.get(f.flightNo) || 0, 6) }));
+    const mWeights = morning.map(f => {
+      let w = 1.0 + Math.log1p(model.flightCounts.get(f.flightNo) || 0) * 0.55;
+      if (lastCompleted && lastCompleted.dest === stay.code) {
+        const ov = model.overnightTransitions.get(`${lastCompleted.flightNo}>${f.flightNo}`) || 0;
+        if (ov > 0) w *= (1.0 + Math.min(ov, 6) * 0.40);
+        const depM = parseTimeToMinutes(f.depTime);
+        if (lastTodayArrMin !== null && depM !== null) {
+          const gapH = ((24 * 60 - lastTodayArrMin) + depM) / 60;
+          if (gapH < 9.0) w *= 0.72;
+          else if (gapH < 10.0) w *= 0.85;
+          else if (gapH < 11.0) w *= 0.96;
+          else w *= 1.08;
+        }
+      }
+      return { flights: [f], weight: w };
+    });
     const totM = mWeights.reduce((s, it) => s + it.weight, 0) || 1;
     let beam = mWeights.map(it => ({ flights: it.flights, score: (stay.probability / 100) * it.weight / totM }))
-      .sort((a, b) => b.score - a.score).slice(0, 10);
+      .sort((a, b) => b.score - a.score).slice(0, 12);
 
     for (let step = 1; step < 7 && beam.length; step++) {
       const nextBeam = [];
@@ -320,11 +385,11 @@ function predictRegionalJet(jetMeta, ownFlights, peerFlights, todayStr, tmrStr) 
         const nexts = model.catalog.filter(f => {
           const depM = parseTimeToMinutes(f.depTime) ?? 0;
           const turn = depM - arrM;
-          return f.origin === last.dest && turn >= 30 && turn <= 180 && !state.flights.some(p => p.flightNo === f.flightNo);
+          return f.origin === last.dest && turn >= 30 && turn <= 185 && !state.flights.some(p => p.flightNo === f.flightNo);
         }).map(f => {
           const tr = model.transitions.get(`${last.flightNo}>${f.flightNo}`) || 0;
           const cnt = model.flightCounts.get(f.flightNo) || 0;
-          return { flight: f, weight: (1 + tr * 2 + Math.min(cnt, 4) * 0.4) };
+          return { flight: f, weight: (1 + tr * 2.4 + Math.log1p(cnt) * 0.4) };
         }).sort((a, b) => b.weight - a.weight).slice(0, 6);
 
         if (nexts.length === 0) { completed.push(state); continue; }
@@ -333,18 +398,44 @@ function predictRegionalJet(jetMeta, ownFlights, peerFlights, todayStr, tmrStr) 
       }
       beam = nextBeam.sort((a, b) => b.score - a.score).slice(0, 20);
     }
-    completed.push(...beam);
+    for (const st of beam) {
+      const lastArr = parseTimeToMinutes(st.flights[st.flights.length - 1]?.arrTime) ?? 0;
+      const legFactor = st.flights.length >= 3 && lastArr >= 960 ? 1.0 : 0.2;
+      completed.push({ ...st, score: st.score * legFactor });
+    }
   }
 
   const seen = new Set();
-  const top3 = completed.sort((a, b) => b.score - a.score).filter(p => {
+  const sortedAll = completed.sort((a, b) => b.score - a.score).filter(p => {
     const k = p.flights.map(f => f.flightNo).join('>');
     if (seen.has(k)) return false;
     seen.add(k);
     return true;
-  }).slice(0, 3);
+  });
+  const multiLeg = sortedAll.filter(p => p.flights.length >= 3);
+  const pool = multiLeg.length >= 3 ? multiLeg : sortedAll;
+  // Plan A〜C の第1便重複禁止（異なる始発便から上位3プランを選出）
+  const top3 = [];
+  const usedFirst = new Set();
+  for (const p of pool) {
+    const fn = p.flights[0]?.flightNo || '';
+    if (!usedFirst.has(fn)) {
+      top3.push(p);
+      usedFirst.add(fn);
+      if (top3.length >= 3) break;
+    }
+  }
+  if (top3.length < 3) {
+    for (const p of pool) {
+      if (!top3.includes(p)) {
+        top3.push(p);
+        if (top3.length >= 3) break;
+      }
+    }
+  }
 
-  const norm3 = normalizeTo100Percent(top3, 'score', 0);
+  const cal3 = top3.map(p => ({ ...p, calScore: Math.pow(Math.max(1e-6, p.score), 0.80) }));
+  const norm3 = normalizeTo100Percent(cal3, 'calScore', 0);
   const tomorrowPlans = norm3.map((plan, idx) => {
     const pathF = plan.flights;
     const routeSummary = [pathF[0].origin, ...pathF.map(f => f.dest)].map(shortAirportName).join(' ➔ ');
