@@ -5,6 +5,11 @@
 ---
 
 ## 2026-12-07
+### 0. 非767確定便（73H/78P等）の翌日ダイヤ混入バグを修正
+- **変更ファイル**: `scripts/weekly_chiikawa_predictor.mjs`
+- **内容**:
+  - `dayFlights` 抽出条件を `!f.isCancelled && (f.is767 || f.is76P || !f.model)` へ厳格化し、ODPT時刻表上で明確に他機種（例：`NH85` の `73H`）と指定されている便が過去実績経由で予想に混入するバグを根絶。
+
 ### 1. 羽田朝一便の出現回数バイアス圧縮・夜間インターバル倍率・通常日peerMult適用修正
 - **変更ファイル**: `scripts/weekly_chiikawa_predictor.mjs`
 - **内容**:

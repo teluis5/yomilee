@@ -1657,7 +1657,7 @@ export function generateDayPlansViaBeamSearch(priorStays, targetDateStr, anaFlee
     }];
   }));
   const dayFlights = Object.values(dayFlightsMap).filter(f =>
-    !f.isCancelled && (f.modelSource !== 'ANA運航状況' || f.is767)
+    !f.isCancelled && (f.is767 || f.is76P || !f.model)
   );
 
   const dowType = getDowType(targetDateStr);
