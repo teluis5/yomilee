@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026年12月8日 07:00",
-  "updatedAtIso": "2026-12-07T22:00:44.388Z",
+  "updatedAt": "2026年12月8日 08:00",
+  "updatedAtIso": "2026-12-07T23:00:33.876Z",
   "regionalJets": [
     {
       "id": "rokon-ado",
@@ -18,9 +18,26 @@
         "HND",
         "CTS"
       ],
-      "flightState": "駐機待機中 🟡",
-      "currentLocation": "東京(羽田) (HND)",
-      "currentFlight": null,
+      "flightState": "飛行中 🟢",
+      "currentLocation": "東京(羽田) (HND) ➔ 旭川 (AKJ)",
+      "currentFlight": {
+        "flightNo": "HD81",
+        "origin": "HND",
+        "dest": "AKJ",
+        "origCode": "HND",
+        "destCode": "AKJ",
+        "originName": "東京(羽田) (HND)",
+        "destinationName": "旭川 (AKJ)",
+        "route": "東京(羽田) ➔ 旭川",
+        "depTime": "07:00",
+        "arrTime": "08:35",
+        "timeRange": "07:00 - 08:35",
+        "dateJst": "2026-12-08",
+        "status": "Estimated 08:25",
+        "isLive": true,
+        "isLanded": false,
+        "isToday": true
+      },
       "todayFlights": [
         {
           "flightNo": "HD81",
@@ -35,8 +52,8 @@
           "arrTime": "08:35",
           "timeRange": "07:00 - 08:35",
           "dateJst": "2026-12-08",
-          "status": "Estimated dep 06:56",
-          "isLive": false,
+          "status": "Estimated 08:25",
+          "isLive": true,
           "isLanded": false,
           "isToday": true
         }
@@ -55,8 +72,8 @@
           "arrTime": "08:35",
           "timeRange": "07:00 - 08:35",
           "dateJst": "2026-12-08",
-          "status": "Estimated dep 06:56",
-          "isLive": false,
+          "status": "Estimated 08:25",
+          "isLive": true,
           "isLanded": false,
           "isToday": true
         },
@@ -151,14 +168,27 @@
           "isToday": false
         }
       ],
-      "nightStayName": "旭川 (予定)",
-      "nightStayCode": "AKJ",
+      "nightStayName": "新千歳 (67%)",
+      "nightStayCode": "CTS",
       "isNightStayConfirmed": false,
       "nightStayProbabilities": [
         {
-          "airport": "旭川",
+          "code": "CTS",
+          "airport": "新千歳",
+          "weight": 93.70240000000004,
+          "floored": 67,
+          "remainder": 0.6666666666666572,
+          "originalIndex": 0,
+          "probability": 67
+        },
+        {
           "code": "AKJ",
-          "probability": 100
+          "airport": "旭川",
+          "weight": 46.85120000000002,
+          "floored": 33,
+          "remainder": 0.3333333333333286,
+          "originalIndex": 1,
+          "probability": 33
         }
       ],
       "tomorrowDate": "2026-12-09",
@@ -166,9 +196,46 @@
         {
           "planId": "tomorrow-plan-1",
           "planName": "プランA",
-          "stayCode": "AKJ",
+          "stayCode": "HND",
           "rank": "本命",
-          "probability": 34,
+          "probability": 49,
+          "routeSummary": "新千歳 ➔ 羽田 ➔ 函館 ➔ 羽田",
+          "flights": [
+            {
+              "step": "第1便",
+              "flightNo": "HD16",
+              "orig": "CTS",
+              "dest": "HND",
+              "route": "札幌(新千歳) ➔ 東京(羽田)",
+              "time": "10:20発 - 12:00着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第2便",
+              "flightNo": "HD59",
+              "orig": "HND",
+              "dest": "HKD",
+              "route": "東京(羽田) ➔ 函館",
+              "time": "14:40発 - 16:00着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第3便",
+              "flightNo": "HD60",
+              "orig": "HKD",
+              "dest": "HND",
+              "route": "函館 ➔ 東京(羽田)",
+              "time": "16:45発 - 18:10着",
+              "tag": "FR24履歴予想"
+            }
+          ]
+        },
+        {
+          "planId": "tomorrow-plan-2",
+          "planName": "プランB",
+          "stayCode": "AKJ",
+          "rank": "候補",
+          "probability": 28,
           "routeSummary": "旭川 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 旭川",
           "flights": [
             {
@@ -210,102 +277,56 @@
           ]
         },
         {
-          "planId": "tomorrow-plan-2",
-          "planName": "プランB",
-          "stayCode": "AKJ",
-          "rank": "候補",
-          "probability": 33,
-          "routeSummary": "旭川 ➔ 羽田 ➔ 旭川 ➔ 羽田 ➔ 旭川",
-          "flights": [
-            {
-              "step": "第1便",
-              "flightNo": "HD82",
-              "orig": "AKJ",
-              "dest": "HND",
-              "route": "旭川 ➔ 東京(羽田)",
-              "time": "09:25発 - 11:10着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第2便",
-              "flightNo": "HD83",
-              "orig": "HND",
-              "dest": "AKJ",
-              "route": "東京(羽田) ➔ 旭川",
-              "time": "12:15発 - 13:50着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第3便",
-              "flightNo": "HD84",
-              "orig": "AKJ",
-              "dest": "HND",
-              "route": "旭川 ➔ 東京(羽田)",
-              "time": "14:30発 - 16:15着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第4便",
-              "flightNo": "HD87",
-              "orig": "HND",
-              "dest": "AKJ",
-              "route": "東京(羽田) ➔ 旭川",
-              "time": "17:15発 - 18:50着",
-              "tag": "FR24履歴予想"
-            }
-          ]
-        },
-        {
           "planId": "tomorrow-plan-3",
           "planName": "プランC",
           "stayCode": "HND",
           "rank": "候補",
-          "probability": 33,
-          "routeSummary": "旭川 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 旭川 ➔ 羽田",
+          "probability": 23,
+          "routeSummary": "新千歳 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 函館 ➔ 羽田",
           "flights": [
             {
               "step": "第1便",
-              "flightNo": "HD82",
-              "orig": "AKJ",
+              "flightNo": "HD12",
+              "orig": "CTS",
               "dest": "HND",
-              "route": "旭川 ➔ 東京(羽田)",
-              "time": "09:25発 - 11:10着",
+              "route": "札幌(新千歳) ➔ 東京(羽田)",
+              "time": "08:00発 - 09:35着",
               "tag": "FR24履歴予想"
             },
             {
               "step": "第2便",
-              "flightNo": "HD23",
+              "flightNo": "HD19",
               "orig": "HND",
               "dest": "CTS",
               "route": "東京(羽田) ➔ 札幌(新千歳)",
-              "time": "12:50発 - 14:25着",
+              "time": "10:15発 - 11:45着",
               "tag": "FR24履歴予想"
             },
             {
               "step": "第3便",
-              "flightNo": "HD26",
+              "flightNo": "HD20",
               "orig": "CTS",
               "dest": "HND",
               "route": "札幌(新千歳) ➔ 東京(羽田)",
-              "time": "15:00発 - 16:40着",
+              "time": "12:20発 - 14:00着",
               "tag": "FR24履歴予想"
             },
             {
               "step": "第4便",
-              "flightNo": "HD87",
+              "flightNo": "HD59",
               "orig": "HND",
-              "dest": "AKJ",
-              "route": "東京(羽田) ➔ 旭川",
-              "time": "17:15発 - 18:50着",
+              "dest": "HKD",
+              "route": "東京(羽田) ➔ 函館",
+              "time": "14:40発 - 16:00着",
               "tag": "FR24履歴予想"
             },
             {
               "step": "第5便",
-              "flightNo": "HD88",
-              "orig": "AKJ",
+              "flightNo": "HD60",
+              "orig": "HKD",
               "dest": "HND",
-              "route": "旭川 ➔ 東京(羽田)",
-              "time": "19:40発 - 21:25着",
+              "route": "函館 ➔ 東京(羽田)",
+              "time": "16:45発 - 18:10着",
               "tag": "FR24履歴予想"
             }
           ]
@@ -330,11 +351,65 @@
         "UKB",
         "FUK"
       ],
-      "flightState": "駐機待機中 🟡",
-      "currentLocation": "名古屋(中部) (NGO)",
-      "currentFlight": null,
-      "todayFlights": [],
+      "flightState": "飛行中 🟢",
+      "currentLocation": "名古屋(中部) (NGO) ➔ 札幌(新千歳) (CTS)",
+      "currentFlight": {
+        "flightNo": "BC761",
+        "origin": "NGO",
+        "dest": "CTS",
+        "origCode": "NGO",
+        "destCode": "CTS",
+        "originName": "名古屋(中部) (NGO)",
+        "destinationName": "札幌(新千歳) (CTS)",
+        "route": "名古屋(中部) ➔ 札幌(新千歳)",
+        "depTime": "07:10",
+        "arrTime": "08:50",
+        "timeRange": "07:10 - 08:50",
+        "dateJst": "2026-12-08",
+        "status": "Estimated 08:45",
+        "isLive": true,
+        "isLanded": false,
+        "isToday": true
+      },
+      "todayFlights": [
+        {
+          "flightNo": "BC761",
+          "origin": "NGO",
+          "dest": "CTS",
+          "origCode": "NGO",
+          "destCode": "CTS",
+          "originName": "名古屋(中部) (NGO)",
+          "destinationName": "札幌(新千歳) (CTS)",
+          "route": "名古屋(中部) ➔ 札幌(新千歳)",
+          "depTime": "07:10",
+          "arrTime": "08:50",
+          "timeRange": "07:10 - 08:50",
+          "dateJst": "2026-12-08",
+          "status": "Estimated 08:45",
+          "isLive": true,
+          "isLanded": false,
+          "isToday": true
+        }
+      ],
       "recentFlights": [
+        {
+          "flightNo": "BC761",
+          "origin": "NGO",
+          "dest": "CTS",
+          "origCode": "NGO",
+          "destCode": "CTS",
+          "originName": "名古屋(中部) (NGO)",
+          "destinationName": "札幌(新千歳) (CTS)",
+          "route": "名古屋(中部) ➔ 札幌(新千歳)",
+          "depTime": "07:10",
+          "arrTime": "08:50",
+          "timeRange": "07:10 - 08:50",
+          "dateJst": "2026-12-08",
+          "status": "Estimated 08:45",
+          "isLive": true,
+          "isLanded": false,
+          "isToday": true
+        },
         {
           "flightNo": "BC556",
           "origin": "OKA",
@@ -424,38 +499,38 @@
           "isLive": false,
           "isLanded": true,
           "isToday": false
-        },
-        {
-          "flightNo": "BC141",
-          "origin": "UKB",
-          "dest": "NGS",
-          "origCode": "UKB",
-          "destCode": "NGS",
-          "originName": "神戸 (UKB)",
-          "destinationName": "長崎 (NGS)",
-          "route": "神戸 ➔ 長崎",
-          "depTime": "10:00",
-          "arrTime": "11:15",
-          "timeRange": "10:00 - 11:15",
-          "dateJst": "2026-12-07",
-          "status": "Landed 11:22",
-          "isLive": false,
-          "isLanded": true,
-          "isToday": false
         }
       ],
-      "nightStayName": "中部 (100%)",
-      "nightStayCode": "NGO",
+      "nightStayName": "羽田 (38%)",
+      "nightStayCode": "HND",
       "isNightStayConfirmed": false,
       "nightStayProbabilities": [
         {
+          "code": "HND",
+          "airport": "羽田",
+          "weight": 66.82639999999999,
+          "floored": 38,
+          "remainder": 0.6263334335555157,
+          "originalIndex": 0,
+          "probability": 38
+        },
+        {
           "code": "NGO",
           "airport": "中部",
-          "weight": 0.7,
-          "floored": 100,
-          "remainder": 0,
-          "originalIndex": 0,
-          "probability": 100
+          "weight": 60.32640000000001,
+          "floored": 34,
+          "remainder": 0.9665348013067216,
+          "originalIndex": 1,
+          "probability": 34
+        },
+        {
+          "code": "UKB",
+          "airport": "神戸",
+          "weight": 50.45259999999999,
+          "floored": 28,
+          "remainder": 0.40713176513777327,
+          "originalIndex": 2,
+          "probability": 28
         }
       ],
       "tomorrowDate": "2026-12-09",
@@ -465,7 +540,7 @@
           "planName": "プランA",
           "stayCode": "HND",
           "rank": "本命",
-          "probability": 48,
+          "probability": 38,
           "routeSummary": "中部 ➔ 那覇 ➔ 下地島 ➔ 神戸 ➔ 羽田",
           "flights": [
             {
@@ -511,7 +586,44 @@
           "planName": "プランB",
           "stayCode": "HND",
           "rank": "候補",
-          "probability": 30,
+          "probability": 33,
+          "routeSummary": "羽田 ➔ 新千歳 ➔ 福岡 ➔ 羽田",
+          "flights": [
+            {
+              "step": "第1便",
+              "flightNo": "BC705",
+              "orig": "HND",
+              "dest": "CTS",
+              "route": "東京(羽田) ➔ 札幌(新千歳)",
+              "time": "08:15発 - 09:55着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第2便",
+              "flightNo": "BC772",
+              "orig": "CTS",
+              "dest": "FUK",
+              "route": "札幌(新千歳) ➔ 福岡",
+              "time": "10:30発 - 13:15着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第3便",
+              "flightNo": "BC18",
+              "orig": "FUK",
+              "dest": "HND",
+              "route": "福岡 ➔ 東京(羽田)",
+              "time": "16:15発 - 17:55着",
+              "tag": "FR24履歴予想"
+            }
+          ]
+        },
+        {
+          "planId": "tomorrow-plan-3",
+          "planName": "プランC",
+          "stayCode": "HND",
+          "rank": "候補",
+          "probability": 29,
           "routeSummary": "中部 ➔ 新千歳 ➔ 福岡 ➔ 羽田",
           "flights": [
             {
@@ -539,61 +651,6 @@
               "dest": "HND",
               "route": "福岡 ➔ 東京(羽田)",
               "time": "16:15発 - 17:55着",
-              "tag": "FR24履歴予想"
-            }
-          ]
-        },
-        {
-          "planId": "tomorrow-plan-3",
-          "planName": "プランC",
-          "stayCode": "CTS",
-          "rank": "候補",
-          "probability": 22,
-          "routeSummary": "中部 ➔ 那覇 ➔ 中部 ➔ 新千歳 ➔ 神戸 ➔ 新千歳",
-          "flights": [
-            {
-              "step": "第1便",
-              "flightNo": "BC551",
-              "orig": "NGO",
-              "dest": "OKA",
-              "route": "名古屋(中部) ➔ 沖縄(那覇)",
-              "time": "06:05発 - 08:30着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第2便",
-              "flightNo": "BC552",
-              "orig": "OKA",
-              "dest": "NGO",
-              "route": "沖縄(那覇) ➔ 名古屋(中部)",
-              "time": "09:55発 - 11:50着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第3便",
-              "flightNo": "BC765",
-              "orig": "NGO",
-              "dest": "CTS",
-              "route": "名古屋(中部) ➔ 札幌(新千歳)",
-              "time": "12:35発 - 14:20着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第4便",
-              "flightNo": "BC174",
-              "orig": "CTS",
-              "dest": "UKB",
-              "route": "札幌(新千歳) ➔ 神戸",
-              "time": "14:55発 - 16:55着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第5便",
-              "flightNo": "BC177",
-              "orig": "UKB",
-              "dest": "CTS",
-              "route": "神戸 ➔ 札幌(新千歳)",
-              "time": "17:25発 - 19:15着",
               "tag": "FR24履歴予想"
             }
           ]
@@ -766,9 +823,26 @@
         "KMI",
         "OKA"
       ],
-      "flightState": "駐機待機中 🟡",
-      "currentLocation": "東京(羽田) (HND)",
-      "currentFlight": null,
+      "flightState": "飛行中 🟢",
+      "currentLocation": "東京(羽田) (HND) ➔ 宮崎 (KMI)",
+      "currentFlight": {
+        "flightNo": "6J51",
+        "origin": "HND",
+        "dest": "KMI",
+        "origCode": "HND",
+        "destCode": "KMI",
+        "originName": "東京(羽田) (HND)",
+        "destinationName": "宮崎 (KMI)",
+        "route": "東京(羽田) ➔ 宮崎",
+        "depTime": "06:45",
+        "arrTime": "08:35",
+        "timeRange": "06:45 - 08:35",
+        "dateJst": "2026-12-08",
+        "status": "Estimated 08:35",
+        "isLive": true,
+        "isLanded": false,
+        "isToday": true
+      },
       "todayFlights": [
         {
           "flightNo": "6J51",
@@ -783,8 +857,8 @@
           "arrTime": "08:35",
           "timeRange": "06:45 - 08:35",
           "dateJst": "2026-12-08",
-          "status": "Estimated dep 06:52",
-          "isLive": false,
+          "status": "Estimated 08:35",
+          "isLive": true,
           "isLanded": false,
           "isToday": true
         }
@@ -803,8 +877,8 @@
           "arrTime": "08:35",
           "timeRange": "06:45 - 08:35",
           "dateJst": "2026-12-08",
-          "status": "Estimated dep 06:52",
-          "isLive": false,
+          "status": "Estimated 08:35",
+          "isLive": true,
           "isLanded": false,
           "isToday": true
         },
@@ -899,14 +973,36 @@
           "isToday": false
         }
       ],
-      "nightStayName": "宮崎 (予定)",
+      "nightStayName": "宮崎 (35%)",
       "nightStayCode": "KMI",
       "isNightStayConfirmed": false,
       "nightStayProbabilities": [
         {
-          "airport": "宮崎",
           "code": "KMI",
-          "probability": 100
+          "airport": "宮崎",
+          "weight": 33.049600000000005,
+          "floored": 35,
+          "remainder": 0.14180234437469608,
+          "originalIndex": 0,
+          "probability": 35
+        },
+        {
+          "code": "HND",
+          "airport": "羽田",
+          "weight": 32.998400000000004,
+          "floored": 35,
+          "remainder": 0.08736113237721099,
+          "originalIndex": 1,
+          "probability": 35
+        },
+        {
+          "code": "OKA",
+          "airport": "那覇",
+          "weight": 27.998400000000004,
+          "floored": 30,
+          "remainder": 0.7708365232481,
+          "originalIndex": 2,
+          "probability": 30
         }
       ],
       "tomorrowDate": "2026-12-09",
@@ -914,10 +1010,47 @@
         {
           "planId": "tomorrow-plan-1",
           "planName": "プランA",
-          "stayCode": "KMI",
+          "stayCode": "NGO",
           "rank": "本命",
-          "probability": 49,
-          "routeSummary": "宮崎 ➔ 那覇 ➔ 神戸 ➔ 那覇 ➔ 宮崎",
+          "probability": 43,
+          "routeSummary": "那覇 ➔ 福岡 ➔ 那覇 ➔ 中部",
+          "flights": [
+            {
+              "step": "第1便",
+              "flightNo": "6J102",
+              "orig": "OKA",
+              "dest": "FUK",
+              "route": "沖縄(那覇) ➔ 福岡",
+              "time": "10:40発 - 12:20着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第2便",
+              "flightNo": "6J101",
+              "orig": "FUK",
+              "dest": "OKA",
+              "route": "福岡 ➔ 沖縄(那覇)",
+              "time": "13:00発 - 14:55着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第3便",
+              "flightNo": "6J122",
+              "orig": "OKA",
+              "dest": "NGO",
+              "route": "沖縄(那覇) ➔ 名古屋(中部)",
+              "time": "15:35発 - 17:30着",
+              "tag": "FR24履歴予想"
+            }
+          ]
+        },
+        {
+          "planId": "tomorrow-plan-2",
+          "planName": "プランB",
+          "stayCode": "HND",
+          "rank": "候補",
+          "probability": 35,
+          "routeSummary": "宮崎 ➔ 那覇 ➔ 神戸 ➔ 那覇 ➔ 宮崎 ➔ 羽田",
           "flights": [
             {
               "step": "第1便",
@@ -954,42 +1087,14 @@
               "route": "沖縄(那覇) ➔ 宮崎",
               "time": "16:50発 - 18:05着",
               "tag": "FR24履歴予想"
-            }
-          ]
-        },
-        {
-          "planId": "tomorrow-plan-2",
-          "planName": "プランB",
-          "stayCode": "NGO",
-          "rank": "候補",
-          "probability": 30,
-          "routeSummary": "宮崎 ➔ 中部 ➔ 那覇 ➔ 中部",
-          "flights": [
+            },
             {
-              "step": "第1便",
-              "flightNo": "6J108",
+              "step": "第5便",
+              "flightNo": "6J64",
               "orig": "KMI",
-              "dest": "NGO",
-              "route": "宮崎 ➔ 名古屋(中部)",
-              "time": "07:45発 - 08:55着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第2便",
-              "flightNo": "6J121",
-              "orig": "NGO",
-              "dest": "OKA",
-              "route": "名古屋(中部) ➔ 沖縄(那覇)",
-              "time": "12:00発 - 14:40着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第3便",
-              "flightNo": "6J122",
-              "orig": "OKA",
-              "dest": "NGO",
-              "route": "沖縄(那覇) ➔ 名古屋(中部)",
-              "time": "15:35発 - 17:30着",
+              "dest": "HND",
+              "route": "宮崎 ➔ 東京(羽田)",
+              "time": "18:40発 - 20:10着",
               "tag": "FR24履歴予想"
             }
           ]
@@ -999,34 +1104,34 @@
           "planName": "プランC",
           "stayCode": "HND",
           "rank": "候補",
-          "probability": 21,
-          "routeSummary": "宮崎 ➔ 羽田 ➔ 宮崎 ➔ 羽田",
+          "probability": 22,
+          "routeSummary": "那覇 ➔ 羽田 ➔ 大分 ➔ 羽田",
           "flights": [
             {
               "step": "第1便",
-              "flightNo": "6J52",
-              "orig": "KMI",
+              "flightNo": "6J22",
+              "orig": "OKA",
               "dest": "HND",
-              "route": "宮崎 ➔ 東京(羽田)",
-              "time": "07:35発 - 09:05着",
+              "route": "沖縄(那覇) ➔ 東京(羽田)",
+              "time": "10:15発 - 12:30着",
               "tag": "FR24履歴予想"
             },
             {
               "step": "第2便",
-              "flightNo": "6J57",
+              "flightNo": "6J95",
               "orig": "HND",
-              "dest": "KMI",
-              "route": "東京(羽田) ➔ 宮崎",
-              "time": "12:00発 - 13:50着",
+              "dest": "OIT",
+              "route": "東京(羽田) ➔ 大分",
+              "time": "14:30発 - 16:15着",
               "tag": "FR24履歴予想"
             },
             {
               "step": "第3便",
-              "flightNo": "6J62",
-              "orig": "KMI",
+              "flightNo": "6J96",
+              "orig": "OIT",
               "dest": "HND",
-              "route": "宮崎 ➔ 東京(羽田)",
-              "time": "16:55発 - 18:30着",
+              "route": "大分 ➔ 東京(羽田)",
+              "time": "16:50発 - 18:20着",
               "tag": "FR24履歴予想"
             }
           ]
@@ -1042,12 +1147,109 @@
       "aircraftType": "B787-9",
       "color": "#16a34a",
       "currentFlight": null,
-      "latestFlight": null,
+      "latestFlight": {
+        "flightNo": "NH879",
+        "origin": "HND",
+        "dest": "SYD",
+        "origCode": "HND",
+        "destCode": "SYD",
+        "originName": "東京(羽田) (HND)",
+        "destinationName": "シドニー (SYD)",
+        "route": "東京(羽田) ➔ シドニー",
+        "depTime": "22:45",
+        "arrTime": "08:30",
+        "timeRange": "22:45 - 08:30",
+        "dateJst": "2026-12-07",
+        "status": "Landed 09:50",
+        "isLive": false,
+        "isLanded": true,
+        "isToday": false
+      },
       "rareDomesticAlert": false,
       "todayRareDomesticFlights": [],
       "recentRareDomesticFlights": [],
-      "recentFlights": [],
-      "predictedNextFlights": []
+      "recentFlights": [
+        {
+          "flightNo": "NH879",
+          "origin": "HND",
+          "dest": "SYD",
+          "origCode": "HND",
+          "destCode": "SYD",
+          "originName": "東京(羽田) (HND)",
+          "destinationName": "シドニー (SYD)",
+          "route": "東京(羽田) ➔ シドニー",
+          "depTime": "22:45",
+          "arrTime": "08:30",
+          "timeRange": "22:45 - 08:30",
+          "dateJst": "2026-12-07",
+          "status": "Landed 09:50",
+          "isLive": false,
+          "isLanded": true,
+          "isToday": false
+        },
+        {
+          "flightNo": "NH880",
+          "origin": "SYD",
+          "dest": "HND",
+          "origCode": "SYD",
+          "destCode": "HND",
+          "originName": "シドニー (SYD)",
+          "destinationName": "東京(羽田) (HND)",
+          "route": "シドニー ➔ 東京(羽田)",
+          "depTime": "19:45",
+          "arrTime": "05:20",
+          "timeRange": "19:45 - 05:20",
+          "dateJst": "2026-12-05",
+          "status": "Landed 05:18",
+          "isLive": false,
+          "isLanded": true,
+          "isToday": false
+        }
+      ],
+      "predictedNextFlights": [
+        {
+          "flightNo": "NH890",
+          "origin": "SYD",
+          "dest": "HND",
+          "origCode": "SYD",
+          "destCode": "HND",
+          "originName": "シドニー (SYD)",
+          "destinationName": "東京(羽田) (HND)",
+          "route": "シドニー ➔ 東京(羽田)",
+          "depTime": "10:25",
+          "arrTime": "20:15",
+          "timeRange": "10:25 - 20:15",
+          "dateJst": "2026-12-08",
+          "status": "Landed 19:46",
+          "isLive": false,
+          "isLanded": false,
+          "isToday": false,
+          "count": 2,
+          "isPredicted": true,
+          "predTag": "ローテ予想"
+        },
+        {
+          "flightNo": "NH879",
+          "origin": "HND",
+          "dest": "SYD",
+          "origCode": "HND",
+          "destCode": "SYD",
+          "originName": "東京(羽田) (HND)",
+          "destinationName": "シドニー (SYD)",
+          "route": "東京(羽田) ➔ シドニー",
+          "depTime": "22:45",
+          "arrTime": "08:30",
+          "timeRange": "22:45 - 08:30",
+          "dateJst": "2026-12-08",
+          "status": "Landed 09:53",
+          "isLive": false,
+          "isLanded": false,
+          "isToday": false,
+          "count": 1,
+          "isPredicted": true,
+          "predTag": "ローテ予想"
+        }
+      ]
     },
     {
       "id": "pikachu-nh",
@@ -1056,12 +1258,103 @@
       "aircraftType": "B787-9",
       "color": "#eab308",
       "currentFlight": null,
-      "latestFlight": null,
+      "latestFlight": {
+        "flightNo": "NH118",
+        "origin": "HND",
+        "dest": "SEA",
+        "origCode": "HND",
+        "destCode": "SEA",
+        "originName": "東京(羽田) (HND)",
+        "destinationName": "シアトル (SEA)",
+        "route": "東京(羽田) ➔ シアトル",
+        "depTime": "21:15",
+        "arrTime": "06:20",
+        "timeRange": "21:15 - 06:20",
+        "dateJst": "2026-12-07",
+        "status": "Landed 12:35",
+        "isLive": false,
+        "isLanded": true,
+        "isToday": false
+      },
       "rareDomesticAlert": false,
       "todayRareDomesticFlights": [],
       "recentRareDomesticFlights": [],
-      "recentFlights": [],
-      "predictedNextFlights": []
+      "recentFlights": [
+        {
+          "flightNo": "NH118",
+          "origin": "HND",
+          "dest": "SEA",
+          "origCode": "HND",
+          "destCode": "SEA",
+          "originName": "東京(羽田) (HND)",
+          "destinationName": "シアトル (SEA)",
+          "route": "東京(羽田) ➔ シアトル",
+          "depTime": "21:15",
+          "arrTime": "06:20",
+          "timeRange": "21:15 - 06:20",
+          "dateJst": "2026-12-07",
+          "status": "Landed 12:35",
+          "isLive": false,
+          "isLanded": true,
+          "isToday": false
+        },
+        {
+          "flightNo": "NH115",
+          "origin": "YVR",
+          "dest": "HND",
+          "origCode": "YVR",
+          "destCode": "HND",
+          "originName": "バンクーバー (YVR)",
+          "destinationName": "東京(羽田) (HND)",
+          "route": "バンクーバー ➔ 東京(羽田)",
+          "depTime": "08:20",
+          "arrTime": "18:55",
+          "timeRange": "08:20 - 18:55",
+          "dateJst": "2026-12-07",
+          "status": "Landed 18:24",
+          "isLive": false,
+          "isLanded": true,
+          "isToday": false
+        }
+      ],
+      "predictedNextFlights": [
+        {
+          "flightNo": "NH117",
+          "origin": "SEA",
+          "dest": "HND",
+          "origCode": "SEA",
+          "destCode": "HND",
+          "route": "シアトル ➔ 東京(羽田)",
+          "depTime": "08:10",
+          "arrTime": "15:10",
+          "dateJst": "2026-12-08",
+          "isLive": false,
+          "isLanded": false,
+          "isPredicted": true,
+          "predTag": "ローテ予想"
+        },
+        {
+          "flightNo": "NH116",
+          "origin": "HND",
+          "dest": "YVR",
+          "origCode": "HND",
+          "destCode": "YVR",
+          "originName": "東京(羽田) (HND)",
+          "destinationName": "バンクーバー (YVR)",
+          "route": "東京(羽田) ➔ バンクーバー",
+          "depTime": "21:50",
+          "arrTime": "06:40",
+          "timeRange": "21:50 - 06:40",
+          "dateJst": "2026-12-08",
+          "status": "Landed 14:34",
+          "isLive": false,
+          "isLanded": false,
+          "isToday": false,
+          "count": 2,
+          "isPredicted": true,
+          "predTag": "ローテ予想"
+        }
+      ]
     },
     {
       "id": "eevee-nh",
@@ -1069,13 +1362,127 @@
       "name": "イーブイジェット NH",
       "aircraftType": "B777-300ER",
       "color": "#d97706",
-      "currentFlight": null,
-      "latestFlight": null,
+      "currentFlight": {
+        "flightNo": "NH109",
+        "origin": "JFK",
+        "dest": "HND",
+        "origCode": "JFK",
+        "destCode": "HND",
+        "originName": "ニューヨーク (JFK)",
+        "destinationName": "東京(羽田) (HND)",
+        "route": "ニューヨーク ➔ 東京(羽田)",
+        "depTime": "03:05",
+        "arrTime": "17:40",
+        "timeRange": "03:05 - 17:40",
+        "dateJst": "2026-12-08",
+        "status": "Estimated 17:03",
+        "isLive": true,
+        "isLanded": false,
+        "isToday": true
+      },
+      "latestFlight": {
+        "flightNo": "NH109",
+        "origin": "JFK",
+        "dest": "HND",
+        "origCode": "JFK",
+        "destCode": "HND",
+        "originName": "ニューヨーク (JFK)",
+        "destinationName": "東京(羽田) (HND)",
+        "route": "ニューヨーク ➔ 東京(羽田)",
+        "depTime": "03:05",
+        "arrTime": "17:40",
+        "timeRange": "03:05 - 17:40",
+        "dateJst": "2026-12-08",
+        "status": "Estimated 17:03",
+        "isLive": true,
+        "isLanded": false,
+        "isToday": true
+      },
       "rareDomesticAlert": false,
       "todayRareDomesticFlights": [],
       "recentRareDomesticFlights": [],
-      "recentFlights": [],
-      "predictedNextFlights": []
+      "recentFlights": [
+        {
+          "flightNo": "NH109",
+          "origin": "JFK",
+          "dest": "HND",
+          "origCode": "JFK",
+          "destCode": "HND",
+          "originName": "ニューヨーク (JFK)",
+          "destinationName": "東京(羽田) (HND)",
+          "route": "ニューヨーク ➔ 東京(羽田)",
+          "depTime": "03:05",
+          "arrTime": "17:40",
+          "timeRange": "03:05 - 17:40",
+          "dateJst": "2026-12-08",
+          "status": "Estimated 17:03",
+          "isLive": true,
+          "isLanded": false,
+          "isToday": true
+        },
+        {
+          "flightNo": "NH110",
+          "origin": "HND",
+          "dest": "JFK",
+          "origCode": "HND",
+          "destCode": "JFK",
+          "originName": "東京(羽田) (HND)",
+          "destinationName": "ニューヨーク (JFK)",
+          "route": "東京(羽田) ➔ ニューヨーク",
+          "depTime": "11:35",
+          "arrTime": "00:30",
+          "timeRange": "11:35 - 00:30",
+          "dateJst": "2026-12-07",
+          "status": "Landed 09:54",
+          "isLive": false,
+          "isLanded": true,
+          "isToday": false
+        }
+      ],
+      "predictedNextFlights": [
+        {
+          "flightNo": "NH160",
+          "origin": "HND",
+          "dest": "JFK",
+          "origCode": "HND",
+          "destCode": "JFK",
+          "originName": "東京(羽田) (HND)",
+          "destinationName": "ニューヨーク (JFK)",
+          "route": "東京(羽田) ➔ ニューヨーク",
+          "depTime": "22:55",
+          "arrTime": "11:55",
+          "timeRange": "22:55 - 11:55",
+          "dateJst": "2026-12-08",
+          "status": "Landed 21:28",
+          "isLive": false,
+          "isLanded": false,
+          "isToday": false,
+          "count": 1,
+          "isPredicted": true,
+          "predTag": "ローテ予想"
+        },
+        {
+          "flightNo": "NH159",
+          "origin": "JFK",
+          "dest": "HND",
+          "origCode": "JFK",
+          "destCode": "HND",
+          "originName": "ニューヨーク (JFK)",
+          "destinationName": "東京(羽田) (HND)",
+          "route": "ニューヨーク ➔ 東京(羽田)",
+          "depTime": "14:55",
+          "arrTime": "05:25",
+          "timeRange": "14:55 - 05:25",
+          "dateJst": "2026-12-09",
+          "status": "Landed 04:40",
+          "isLive": false,
+          "isLanded": false,
+          "isToday": false,
+          "count": 2,
+          "isPredicted": true,
+          "predTag": "ローテ予想"
+        }
+      ]
     }
   ]
 }
