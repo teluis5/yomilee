@@ -9,6 +9,7 @@ import { generateRegionalAndIntlPrediction } from './weekly_regional_intl_predic
 import { buildSpecialLiveriesSummary } from './build_special_liveries_summary.mjs';
 import { generateDailyChiikawaArticle } from './generate_daily_chiikawa_article.mjs';
 import { generateDailyPokemonArticle } from './generate_daily_pokemon_article.mjs';
+import { generateDailyOtherLiveriesArticle } from './generate_daily_other_liveries_article.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -63,7 +64,8 @@ function performAutoPush(updatedAt) {
         'data/special_liveries_registry.json',
         'public/data/special_liveries.json',
         'public/brand/special_cards',
-        'src/pages/site/special-liveries'
+        'src/pages/site/special-liveries',
+        'src/pages/site/flights'
       ];
       for (const rel of extraTargets) {
         if (fs.existsSync(path.join(YOMILEE_ROOT, rel))) {
@@ -99,17 +101,15 @@ async function main() {
     } catch (err) {
       console.warn('⚠️ 日次スケジュール記事の生成に失敗しました:', err.message);
     }
+    let pokemonResult = null;
     try {
-      const pokemonResult = await generatePokemonWeeklyPrediction();
-      if (pokemonResult) {
-        generateDailyPokemonArticle(pokemonResult);
-      }
+      pokemonResult = await generatePokemonWeeklyPrediction();
       const pokemonCardScript = path.resolve(YOMILEE_ROOT, '..', '..', '5_script', 'generate_pokemon_tweet_card.py');
       if (fs.existsSync(pokemonCardScript)) {
         execSync(`python "${pokemonCardScript}"`, { stdio: 'inherit' });
       }
     } catch (err) {
-      console.warn('⚠️ ポケモンジェットの予想・記事・画像更新に失敗しました:', err.message);
+      console.warn('⚠️ ポケモンジェットの予想・画像更新に失敗しました:', err.message);
     }
 
     // JAL Jubilee・中堅4機・国際3機・11機統合サマリー・個別カード生成
@@ -131,6 +131,18 @@ async function main() {
       }
     } catch (err) {
       console.warn('⚠️ 11機統合サマリー・個別カード画像生成に失敗しました:', err.message);
+    }
+
+    // ブログ記事更新（ポケモンジェット全9機 / ポケモン以外の特別塗装機）
+    try {
+      generateDailyPokemonArticle(pokemonResult);
+    } catch (err) {
+      console.warn('⚠️ ポケモンジェット記事の生成に失敗しました:', err.message);
+    }
+    try {
+      generateDailyOtherLiveriesArticle();
+    } catch (err) {
+      console.warn('⚠️ 特別塗装機（ポケモン以外）記事の生成に失敗しました:', err.message);
     }
 
     // 運行予想インフォグラフィック画像（Twitterカード/OGP）を最新データで自動生成

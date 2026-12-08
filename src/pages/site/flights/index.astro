@@ -1,0 +1,544 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../../layouts/BlogPost.astro';
+import summaryData from '../../../data/special_liveries_predictions.json';
+
+const title = '飛行機情報ハブ｜特別塗装機（ポケモン・ちいかわ・JAL）運航予想・リアルタイム追跡まとめ';
+const description =
+	'日本の空を飛ぶ特別塗装機（ポケモンジェット全9機・ちいかわジェット・JAL Jubilee Express）のリアルタイム現在地MAP、空港別飛来予測、明日の運航予想記事、搭乗ノウハウを1ページに集約した飛行機情報ハブです。';
+
+const aircraft = summaryData.aircraft || [];
+const pokemonJets = aircraft.filter((a) => a.category === 'ポケモン');
+const otherJets = aircraft.filter((a) => a.category !== 'ポケモン');
+const domesticCount = aircraft.filter((a) => a.scope === 'domestic').length;
+const intlCount = aircraft.filter((a) => a.scope === 'international').length;
+const updatedLabel = (summaryData.updatedAt || '').slice(0, 16).replace('T', ' ');
+
+// 飛行機・特別塗装機関連のブログ記事を自動抽出
+const allPosts = await getCollection('blog');
+const flightSlugs = new Set([
+	'pokemon-jet-schedule',
+	'special-liveries-schedule',
+	'chiikawa-jet-schedule',
+	'ana-chiikawa-jet-schedule-guide',
+	'2026-11-10-airplane-domestic-emergency-exit-legroom-seat-hacks'
+]);
+const flightPosts = allPosts
+	.filter((post) => {
+		if (flightSlugs.has(post.slug)) return true;
+		const text = `${post.slug} ${post.data.title} ${post.data.description || ''}`;
+		return /飛行機|航空|ジェット|特別塗装|空港|機内|座席/.test(text);
+	})
+	.sort((a, b) => new Date(b.data.updatedDate || b.data.pubDate).valueOf() - new Date(a.data.updatedDate || a.data.pubDate).valueOf());
+
+const tools = [
+	{
+		badge: 'LIVE MAP',
+		title: '特別塗装機 リアルタイムMAP',
+		desc: '国内主要特別塗装機の現在位置・飛行ルートを日本地図上でライブ追跡。',
+		href: '/site/special-liveries-map/'
+	},
+	{
+		badge: 'AIRPORT',
+		title: '空港別 在駐状況・飛来予測',
+		desc: '羽田・伊丹・新千歳・福岡・那覇など空港ごとに駐機中＆飛来予定機を確認。',
+		href: '/site/airport-special-liveries/'
+	},
+	{
+		badge: 'SUMMARY',
+		title: '特別塗装機 11機 予想まとめ',
+		desc: '国内8機・国際3機の明日予想（本命・対抗ルート）と便名内訳を一覧表示。',
+		href: '/site/special-liveries/'
+	},
+	{
+		badge: 'CHIIKAWA',
+		title: 'ちいかわジェット 週間予想',
+		desc: 'JA609Aの週間運航予測・ナイトステイ確率・的中率検証ダッシュボード。',
+		href: '/site/chiikawajet/'
+	},
+	{
+		badge: 'POKEMON',
+		title: 'ANAポケモンジェット 詳細',
+		desc: 'JA819A（赤）のリアルタイム充当便や国際線機材の最新動向を追跡。',
+		href: '/site/pokemonjet/'
+	}
+];
+---
+
+<Layout
+	title={title}
+	description={description}
+	pubDate={new Date('2026-12-08')}
+	updatedDate={new Date(summaryData.updatedAt || Date.now())}
+>
+	<div class="fh-wrap">
+		<!-- ヒーローサマリー -->
+		<section class="fh-hero">
+			<div class="fh-hero-meta">
+				<span class="fh-tag">FLIGHT INFORMATION HUB</span>
+				<span class="fh-updated">最終更新: {updatedLabel} (UTC)</span>
+			</div>
+			<p class="fh-lead">
+				特別塗装機の<strong>「今日の現在地」</strong>と<strong>「明日の運航予想」</strong>、空港別の飛来情報、搭乗ノウハウをひとまとめにした飛行機情報ハブです。
+			</p>
+			<div class="fh-kpis">
+				<div class="fh-kpi">
+					<span class="fh-kpi-label">追跡中の特別塗装機</span>
+					<strong class="fh-kpi-val">{aircraft.length}機</strong>
+				</div>
+				<div class="fh-kpi">
+					<span class="fh-kpi-label">ポケモンジェット</span>
+					<strong class="fh-kpi-val">{pokemonJets.length}機</strong>
+				</div>
+				<div class="fh-kpi">
+					<span class="fh-kpi-label">その他特別塗装機</span>
+					<strong class="fh-kpi-val">{otherJets.length}機</strong>
+				</div>
+				<div class="fh-kpi">
+					<span class="fh-kpi-label">運航区分</span>
+					<strong class="fh-kpi-val">国内{domesticCount} / 国際{intlCount}</strong>
+				</div>
+			</div>
+		</section>
+
+		<!-- 2大予想ブログ記事（ポケモン / それ以外） -->
+		<section class="fh-section">
+			<h2 class="fh-h2">特別塗装機の本日の運行状況＆明日予想（カテゴリ別）</h2>
+			<div class="fh-split-grid">
+				<article class="fh-feature-card">
+					<div class="fh-card-top">
+						<span class="fh-badge fh-badge-pokemon">ポケモンジェット全{pokemonJets.length}機</span>
+						<span class="fh-airlines">ANA / AIRDO / SKY / SNA</span>
+					</div>
+					<h3 class="fh-card-title">ポケモンジェット 本日の運行状況＆明日予想</h3>
+					<p class="fh-card-desc">
+						ANA（赤・青・緑・ピカチュウNH・イーブイNH）、AIRDO（ロコン）、スカイマーク（ピカチュウBC1/BC2）、ソラシドエア（ナッシー）の全{pokemonJets.length}機を網羅。
+					</p>
+					<div class="fh-card-actions">
+						<a href="/blog/pokemon-jet-schedule/" class="fh-btn-primary">予想記事を見る →</a>
+						<a href="/site/pokemonjet/" class="fh-btn-ghost">詳細トラッカー</a>
+					</div>
+				</article>
+
+				<article class="fh-feature-card">
+					<div class="fh-card-top">
+						<span class="fh-badge fh-badge-other">ポケモン以外 全{otherJets.length}機</span>
+						<span class="fh-airlines">ANA / JAL</span>
+					</div>
+					<h3 class="fh-card-title">特別塗装機（ちいかわ・JAL等）本日の運行状況＆明日予想</h3>
+					<p class="fh-card-desc">
+						ANAちいかわジェット（JA609A）とJAL Jubilee Express（JA339J）など、ポケモン以外の特別塗装機の現在地・今夜ステイ・明日予想を一覧化。
+					</p>
+					<div class="fh-card-actions">
+						<a href="/blog/special-liveries-schedule/" class="fh-btn-primary">予想記事を見る →</a>
+						<a href="/blog/chiikawa-jet-schedule/" class="fh-btn-ghost">ちいかわ単体記事</a>
+					</div>
+				</article>
+			</div>
+		</section>
+
+		<!-- リアルタイム追跡ツール -->
+		<section class="fh-section">
+			<h2 class="fh-h2">リアルタイム追跡ツール・空港別ガイド</h2>
+			<div class="fh-tool-grid">
+				{tools.map((tool) => (
+					<a href={tool.href} class="fh-tool-card">
+						<span class="fh-tool-badge">{tool.badge}</span>
+						<h3 class="fh-tool-title">{tool.title}</h3>
+						<p class="fh-tool-desc">{tool.desc}</p>
+					</a>
+				))}
+			</div>
+		</section>
+
+		<!-- 追跡中の全機クイック一覧 -->
+		<section class="fh-section">
+			<h2 class="fh-h2">追跡中の特別塗装機一覧（{aircraft.length}機）</h2>
+
+			<h3 class="fh-h3">ポケモンジェット（{pokemonJets.length}機）</h3>
+			<div class="fh-table-wrap">
+				<table class="fh-table">
+					<thead>
+						<tr>
+							<th>航空会社</th>
+							<th>機体名 / レジ</th>
+							<th>区分</th>
+							<th>現在地・状況</th>
+							<th>今夜ステイ / 本命予想</th>
+						</tr>
+					</thead>
+					<tbody>
+						{pokemonJets.map((a) => {
+							const planA = (a.tomorrowPlans || [])[0];
+							const nextInfo = planA
+								? `${a.nightStayName || '-'} / ${planA.routeSummary}`
+								: (a.nightStayName || '国際線ローテ');
+							return (
+								<tr>
+									<td><span class="fh-airline-pill">{a.airline}</span></td>
+									<td>
+										<strong>{a.name}</strong>
+										<span class="fh-reg">{a.reg} ({a.model})</span>
+									</td>
+									<td>{a.scope === 'international' ? '国際線' : '国内線'}</td>
+									<td>{a.currentLocation || a.flightState || '確認中'}</td>
+									<td>{nextInfo}</td>
+								</tr>
+							);
+						})}
+					</tbody>
+				</table>
+			</div>
+
+			<h3 class="fh-h3">その他の特別塗装機（{otherJets.length}機）</h3>
+			<div class="fh-table-wrap">
+				<table class="fh-table">
+					<thead>
+						<tr>
+							<th>航空会社</th>
+							<th>機体名 / レジ</th>
+							<th>テーマ</th>
+							<th>現在地・状況</th>
+							<th>今夜ステイ / 本命予想</th>
+						</tr>
+					</thead>
+					<tbody>
+						{otherJets.map((a) => {
+							const planA = (a.tomorrowPlans || [])[0];
+							const nextInfo = planA
+								? `${a.nightStayName || '-'} / ${planA.routeSummary}`
+								: (a.nightStayName || '確認中');
+							return (
+								<tr>
+									<td><span class="fh-airline-pill">{a.airline}</span></td>
+									<td>
+										<strong>{a.name}</strong>
+										<span class="fh-reg">{a.reg} ({a.model})</span>
+									</td>
+									<td>{a.category || '特別塗装'}</td>
+									<td>{a.currentLocation || a.flightState || '確認中'}</td>
+									<td>{nextInfo}</td>
+								</tr>
+							);
+						})}
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<!-- 飛行機・特別塗装機 関連記事 -->
+		<section class="fh-section">
+			<h2 class="fh-h2">飛行機・特別塗装機の解説＆最新記事</h2>
+			<div class="fh-post-list">
+				{flightPosts.map((post) => {
+					const d = new Date(post.data.updatedDate || post.data.pubDate);
+					const dateLabel = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+					return (
+						<a href={`/blog/${post.slug}/`} class="fh-post-item">
+							<div class="fh-post-meta">
+								<span class="fh-post-date">{dateLabel}</span>
+								{(post.data.categories || []).slice(0, 2).map((cat) => (
+									<span class="fh-post-cat">{cat}</span>
+								))}
+							</div>
+							<h3 class="fh-post-title">{post.data.title}</h3>
+							{post.data.description && <p class="fh-post-desc">{post.data.description}</p>}
+						</a>
+					);
+				})}
+			</div>
+		</section>
+	</div>
+</Layout>
+
+<style>
+	.fh-wrap {
+		max-width: 1040px;
+		margin: 0 auto;
+		padding: 8px 0 40px;
+		color: #1f2937;
+	}
+	.fh-hero {
+		background: #f8fafc;
+		border-radius: 16px;
+		padding: 24px;
+		margin-bottom: 32px;
+	}
+	.fh-hero-meta {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-bottom: 12px;
+	}
+	.fh-tag {
+		background: #0f2d59;
+		color: #ffffff;
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		padding: 4px 12px;
+		border-radius: 999px;
+	}
+	.fh-updated {
+		font-size: 0.85rem;
+		color: #475569;
+		font-variant-numeric: tabular-nums;
+	}
+	.fh-lead {
+		font-size: 1rem;
+		line-height: 1.7;
+		margin: 0 0 20px;
+		color: #1f2937;
+	}
+	.fh-kpis {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+		gap: 12px;
+	}
+	.fh-kpi {
+		background: #ffffff;
+		border-radius: 12px;
+		padding: 12px 16px;
+	}
+	.fh-kpi-label {
+		display: block;
+		font-size: 0.75rem;
+		color: #475569;
+		margin-bottom: 4px;
+	}
+	.fh-kpi-val {
+		font-size: 1.25rem;
+		font-weight: 700;
+		color: #0f2d59;
+		font-variant-numeric: tabular-nums;
+	}
+	.fh-section {
+		margin-bottom: 40px;
+	}
+	.fh-h2 {
+		font-size: 1.25rem;
+		font-weight: 700;
+		color: #0f2d59;
+		margin: 0 0 16px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid #e2e8f0;
+		line-height: 1.3;
+	}
+	.fh-h3 {
+		font-size: 1.05rem;
+		font-weight: 700;
+		color: #1f2937;
+		margin: 24px 0 12px;
+		line-height: 1.3;
+	}
+	.fh-split-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 16px;
+	}
+	.fh-feature-card {
+		background: #ffffff;
+		border: 1px solid #e2e8f0;
+		border-radius: 16px;
+		padding: 20px 24px;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+	.fh-card-top {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+	.fh-badge {
+		font-size: 0.75rem;
+		font-weight: 700;
+		padding: 4px 10px;
+		border-radius: 999px;
+	}
+	.fh-badge-pokemon {
+		background: #fef3c7;
+		color: #92400e;
+	}
+	.fh-badge-other {
+		background: #e0f2fe;
+		color: #075985;
+	}
+	.fh-airlines {
+		font-size: 0.78rem;
+		color: #475569;
+		font-weight: 700;
+	}
+	.fh-card-title {
+		font-size: 1.1rem;
+		font-weight: 700;
+		color: #0f2d59;
+		margin: 0;
+		line-height: 1.35;
+	}
+	.fh-card-desc {
+		font-size: 0.92rem;
+		line-height: 1.65;
+		color: #334155;
+		margin: 0;
+		flex: 1;
+	}
+	.fh-card-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin-top: 4px;
+	}
+	.fh-btn-primary {
+		display: inline-block;
+		background: #0f2d59;
+		color: #ffffff;
+		font-size: 0.88rem;
+		font-weight: 700;
+		padding: 8px 16px;
+		border-radius: 8px;
+		text-decoration: none;
+	}
+	.fh-btn-primary:hover {
+		background: #1d4ed8;
+	}
+	.fh-btn-ghost {
+		display: inline-block;
+		background: #f1f5f9;
+		color: #0f2d59;
+		font-size: 0.88rem;
+		font-weight: 700;
+		padding: 8px 14px;
+		border-radius: 8px;
+		text-decoration: none;
+	}
+	.fh-tool-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+		gap: 16px;
+	}
+	.fh-tool-card {
+		background: #f8fafc;
+		border-radius: 12px;
+		padding: 16px 20px;
+		text-decoration: none;
+		color: inherit;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		transition: background-color 0.15s ease;
+	}
+	.fh-tool-card:hover {
+		background: #eef5fc;
+	}
+	.fh-tool-badge {
+		font-size: 0.72rem;
+		font-weight: 700;
+		color: #1d558f;
+		letter-spacing: 0.04em;
+	}
+	.fh-tool-title {
+		font-size: 1rem;
+		font-weight: 700;
+		color: #0f2d59;
+		margin: 0;
+		line-height: 1.3;
+	}
+	.fh-tool-desc {
+		font-size: 0.85rem;
+		line-height: 1.6;
+		color: #475569;
+		margin: 0;
+	}
+	.fh-table-wrap {
+		overflow-x: auto;
+	}
+	.fh-table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.88rem;
+		text-align: left;
+	}
+	.fh-table th {
+		padding: 10px 12px;
+		border-bottom: 2px solid #cbd5e1;
+		color: #0f2d59;
+		font-weight: 700;
+		white-space: nowrap;
+	}
+	.fh-table td {
+		padding: 10px 12px;
+		border-bottom: 1px solid #e2e8f0;
+		vertical-align: top;
+		color: #1f2937;
+	}
+	.fh-airline-pill {
+		display: inline-block;
+		background: #0f2d59;
+		color: #ffffff;
+		font-size: 0.75rem;
+		font-weight: 700;
+		padding: 2px 8px;
+		border-radius: 999px;
+	}
+	.fh-reg {
+		display: block;
+		font-size: 0.78rem;
+		color: #475569;
+		font-variant-numeric: tabular-nums;
+	}
+	.fh-post-list {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 12px;
+	}
+	.fh-post-item {
+		display: block;
+		background: #ffffff;
+		border: 1px solid #e2e8f0;
+		border-radius: 12px;
+		padding: 16px 20px;
+		text-decoration: none;
+		color: inherit;
+	}
+	.fh-post-item:hover {
+		border-color: #93c5fd;
+	}
+	.fh-post-meta {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-bottom: 6px;
+		flex-wrap: wrap;
+	}
+	.fh-post-date {
+		font-size: 0.78rem;
+		color: #475569;
+		font-variant-numeric: tabular-nums;
+	}
+	.fh-post-cat {
+		font-size: 0.72rem;
+		font-weight: 700;
+		background: #f1f5f9;
+		color: #0f2d59;
+		padding: 2px 8px;
+		border-radius: 999px;
+	}
+	.fh-post-title {
+		font-size: 1rem;
+		font-weight: 700;
+		color: #0f2d59;
+		margin: 0 0 4px;
+		line-height: 1.4;
+	}
+	.fh-post-desc {
+		font-size: 0.85rem;
+		color: #475569;
+		margin: 0;
+		line-height: 1.55;
+	}
+</style>
