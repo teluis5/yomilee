@@ -104,7 +104,7 @@ export function resolveHndArea(gateOrArrivalText) {
  * - 北ピア ⇄ 南ピア: 80分以下で 0.45 / 81〜100分で 0.75
  * - 同一スポット番号: 1.22 / 同一エリア: 1.15
  */
-export function evaluateHndSpotAffinityEnhanced(currentSpot, candidateDepGate, turnaroundMin = null) {
+export function evaluateHndSpotAffinityEnhanced(currentSpot, candidateDepGate, turnaroundMin = null, depTimeMin = null) {
   const spot = String(currentSpot || '').trim().toUpperCase();
   const gate = String(candidateDepGate || '').trim().toUpperCase();
   if (!spot || !gate) return 1.0;
@@ -116,7 +116,7 @@ export function evaluateHndSpotAffinityEnhanced(currentSpot, candidateDepGate, t
   }
 
   // 105分超の長時間インターバルはトーイング移動が可能なため中立
-  if (turnaroundMin !== null && (turnaroundMin < 35 || turnaroundMin > 105)) {
+  if (turnaroundMin !== null && (turnaroundMin < 30 || turnaroundMin > 105)) {
     return 1.0;
   }
 
@@ -127,8 +127,11 @@ export function evaluateHndSpotAffinityEnhanced(currentSpot, candidateDepGate, t
   if (spotArea === gateArea) {
     return 1.15;
   }
-  // 沖止め(BUS) ⇄ 本館/サテライトの短時間移動は原則不可
+  // 沖止め(BUS) ⇄ 本館/サテライトの判定
+  // ※到着口表記("1,2,3" / "4,5,6")にはバス到着も含まれるため 0.82 へ緩和、夕方18:30以降も地方送り込みで許容
   if (spotArea === 'BUS' || gateArea === 'BUS') {
+    if (depTimeMin !== null && depTimeMin >= 1110) return 0.95;
+    if (!isExactSpotNum && gateArea === 'BUS') return 0.82;
     return 0.12;
   }
   // サテライト(46〜48) ⇄ 本館の短時間移動を強く抑制
@@ -267,8 +270,9 @@ export function buildHndBipartiteMatching(allDayFlights, learnedModel, excludedF
     const dFn = normalizeFlightNo(depF.flightNo);
     const tr = transitions[aFn]?.[dFn] || 0;
 
+    const minTurn = tr > 0 ? 30 : 35;
     const maxTurn = tr > 0 ? 185 : 125;
-    if (turn < 35 || turn > maxTurn) return 0;
+    if (turn < minTurn || turn > maxTurn) return 0;
 
     // 過去実績があるスジは長めインターバルでも過度に減点しない
     let turnScore = tr > 0 ? 0.65 : 0.35;
@@ -286,7 +290,7 @@ export function buildHndBipartiteMatching(allDayFlights, learnedModel, excludedF
     }
     const strictBonus = (depF.is767Strict ? 1.15 : 0.85);
     const gateAffinity = arrF.arrGate && depF.depGate
-      ? evaluateHndSpotAffinityEnhanced(arrF.arrGate, depF.depGate, turn)
+      ? evaluateHndSpotAffinityEnhanced(arrF.arrGate, depF.depGate, turn, depM)
       : 1.0;
     return turnScore * transScore * strictBonus * gateAffinity;
   };

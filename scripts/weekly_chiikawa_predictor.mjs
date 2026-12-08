@@ -131,8 +131,8 @@ function resolveGroundSighting(todayStr, todayFlights) {
 }
 
 // 羽田スポット/ピア連動評価（同一番号・クイックターン同ピアを穏当に加点）
-export function evaluateHndSpotAffinity(currentSpot, candidateDepGate, turnaroundMin = null) {
-  return evaluateHndSpotAffinityEnhanced(currentSpot, candidateDepGate, turnaroundMin);
+export function evaluateHndSpotAffinity(currentSpot, candidateDepGate, turnaroundMin = null, depTimeMin = null) {
+  return evaluateHndSpotAffinityEnhanced(currentSpot, candidateDepGate, turnaroundMin, depTimeMin);
 }
 
 // ============================================================================
@@ -894,7 +894,7 @@ function evaluateHndTurnaroundScore(arrMins, candidateDepFlight, dayFlights, cur
   const depM = parseTimeToMinutes(candidateDepFlight.depTime);
   if (depM === null || arrMins === null) return 1.0;
   const turnaround = depM - arrMins;
-  if (turnaround < 35) return 0.05;
+  if (turnaround < 30) return 0.05;
 
   // 1. ターンアラウンド時間の自然さ（過去の筋＝遷移実績が時間差で押し潰されないよう穏やかな傾斜に設定）
   let factor = 1.0;
@@ -902,6 +902,8 @@ function evaluateHndTurnaroundScore(arrMins, candidateDepFlight, dayFlights, cur
     factor = 1.25; // 理想ゾーン
   } else if (turnaround >= 35 && turnaround < 50) {
     factor = 1.08;
+  } else if (turnaround >= 30 && turnaround < 35) {
+    factor = 0.72; // NH682→NH669等の30分実績スジを許容
   } else if (turnaround > 95 && turnaround <= 125) {
     factor = 0.92; // 幹線・実スジの自然な待機
   } else if (turnaround > 125 && turnaround <= 150) {
@@ -941,7 +943,7 @@ function evaluateHndTurnaroundScore(arrMins, candidateDepFlight, dayFlights, cur
 
   // 4. 【スポット連動判定】羽田駐機スポット ➔ 次便出発ゲート連動評価！
   if (currentSpot && candidateDepFlight.depGate) {
-    const spotAffinity = evaluateHndSpotAffinity(currentSpot, candidateDepFlight.depGate, turnaround);
+    const spotAffinity = evaluateHndSpotAffinity(currentSpot, candidateDepFlight.depGate, turnaround, depM);
     factor *= spotAffinity;
   }
 
@@ -1109,10 +1111,11 @@ function predictTodayRemainderAndNightStay(todayFlights, todayStr, anaFleetData,
     if (isFlightAlreadyGone(df, isPairOrReturn)) return false;
 
     const schedTurn = (parseTimeToMinutes(df.depTime) ?? 0) - startSchedArrMin;
-    // 到着予定時刻 + 30分（羽田は35分）以降に出発する便があるか
-    if (depM !== null && depM >= startActArrMin + minTurn) return true;
+    const effMinTurn = (startAirport === 'HND' && isPairOrReturn) ? 30 : minTurn;
+    // 到着予定時刻 + 30〜35分以降に出発する便があるか
+    if (depM !== null && depM >= startActArrMin + effMinTurn) return true;
     // 💡 玉突き遅延候補: 前便が遅延しても、ピストン折返しや強い遷移実績がある便は出発を遅延させて同一機材で運航する
-    if (isPairOrReturn && schedTurn >= minTurn && schedTurn <= 120) return true;
+    if (isPairOrReturn && schedTurn >= effMinTurn && schedTurn <= 120) return true;
     return false;
   });
 
@@ -1197,10 +1200,11 @@ function predictTodayRemainderAndNightStay(todayFlights, todayStr, anaFleetData,
       const actDepM = parseTimeToMinutes(df.actDepTime || df.depTime);
       if (schedDepM === null) return false;
 
-      // 実到着時刻ベースで間に合うか（羽田では実到着見込+35分以降に出発する便のみを厳密に許可し、定時出発済み・先行便を除外）
-      const isActTurnValid = actDepM !== null && actDepM >= curArrMin + minTurn && actDepM <= curArrMin + maxTurn;
+      // 実到着時刻ベースで間に合うか（過去実績スジは羽田でも30分まで許容、未実績は35分）
+      const effMinTurn = (curAirport === 'HND' && isPairOrReturn) ? 30 : minTurn;
+      const isActTurnValid = actDepM !== null && actDepM >= curArrMin + effMinTurn && actDepM <= curArrMin + maxTurn;
       const isSchedTurnValid = (curAirport !== 'HND') &&
-        schedDepM >= curSchedArrMin + minTurn && schedDepM <= curSchedArrMin + maxTurn;
+        schedDepM >= curSchedArrMin + effMinTurn && schedDepM <= curSchedArrMin + maxTurn;
 
       return isActTurnValid || isSchedTurnValid;
     });
@@ -2048,7 +2052,9 @@ export function generateDayPlansViaBeamSearch(priorStays, targetDateStr, anaFlee
             const depM = parseTimeToMinutes(df.depTime);
             const arrM = parseTimeToMinutes(df.arrTime);
             if (depM === null || arrM === null) return false;
-            if (depM < curArrMin + minTurn || depM > curArrMin + maxTurn) return false;
+            const hasHistEdge = (transitions[curFn]?.[df.flightNo] || 0) > 0;
+            const effMinTurn = (curAirport === 'HND' && hasHistEdge) ? 30 : minTurn;
+            if (depM < curArrMin + effMinTurn || depM > curArrMin + maxTurn) return false;
 
             // もし昼間（18:30以前）に地方空港へ行く便なら、その地方空港から当日中に戻る便があるか確認（取り残され防止）
             if (df.dest !== 'HND' && arrM < 1110) {

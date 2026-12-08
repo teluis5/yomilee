@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-12-08
+### 過去実績ありスジの羽田30分折返し許容＆出口表記時・夕方の沖止めペナルティ緩和
+- **変更ファイル**: `scripts/chiikawa_analytics_enhancements.mjs`, `scripts/weekly_chiikawa_predictor.mjs`
+- **内容**:
+  - 羽田第2ターミナルの到着口表記（`1,2,3` / `4,5,6`）にはランプバス到着（沖止め）も含まれるため、到着口表記のみのときは出発側 `500番台（沖止め）` への移動を `0.12 → 0.82` へ緩和。
+  - 夕方18:30以降の便（地方泊送り込み等）については、沖止め（509番等）発でもペナルティをほぼ掛けない（`0.95`）。
+  - `NH682(18:45着) ➔ NH669(19:15発)` のように定刻30分折返しでも過去実績があるスジ（`tr > 0`）は、羽田でも最低折返し `30分` まで許容するように修正。
+
+---
+
 ## 2026-12-07
 ### -1. 他特別塗装機（JAL・ポケモン赤・ロコン・BC1/BC2・ナッシー）のSNS一時非公開化＆予測精度3施策一括適用
 - **変更ファイル**: `5_script/run_chiikawa_daily_pipeline.ps1`, `scripts/weekly_jal_predictor.mjs`, `scripts/weekly_regional_intl_predictor.mjs`, `scripts/weekly_pokemon_predictor.mjs`
