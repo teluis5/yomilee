@@ -61,13 +61,15 @@ const websiteSchema = {
   } catch (e) {}
 
   if (isAdmin) {
+    w.__teluis_admin = true;
+    d.documentElement.dataset.teluisAdmin = 'true';
     w[l] = w[l] || [];
-    console.info('[Admin Mode] GTMの読み込みをスキップしました (自アクセス除外中)');
+    console.info('[Admin Mode] GTM・AdSenseの読み込みをスキップしました (管理者モード)');
     function showAdminBadge() {
       if (d.getElementById('admin-badge')) return;
       var b = d.createElement('div');
       b.id = 'admin-badge';
-      b.innerHTML = '🛡️ 計測停止中';
+      b.innerHTML = '🛡️ 計測・広告停止中';
       b.title = '管理者除外中。タップで解除できます';
       b.style.cssText = 'position:fixed;top:10px;left:10px;z-index:999999;background:rgba(220,38,38,0.92);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:9999px;box-shadow:0 2px 8px rgba(0,0,0,0.25);pointer-events:auto;cursor:pointer;user-select:none;backdrop-filter:blur(4px);letter-spacing:0.02em;';
       b.onclick = function() {
@@ -142,15 +144,21 @@ const websiteSchema = {
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={new URL(image.src, Astro.url)} />
 
-<!-- Google AdSense Script -->
-<script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8011635154814608" data-overlays="bottom" crossorigin="anonymous"></script>
-<!-- アンカー広告（下部せり上げオーバーレイ）の全ページ共通強制設定 -->
+<!-- Google AdSense Script (管理者表示中は読み込まない) -->
 <script is:inline>
-	(adsbygoogle = window.adsbygoogle || []).push({
-		google_ad_client: "ca-pub-8011635154814608",
-		enable_page_level_ads: true,
-		overlays: { bottom: true }
-	});
+if (!window.__teluis_admin && document.cookie.indexOf('teluis_admin=true') === -1) {
+  var ads = document.createElement('script');
+  ads.async = true;
+  ads.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8011635154814608';
+  ads.setAttribute('data-overlays', 'bottom');
+  ads.crossOrigin = 'anonymous';
+  document.head.appendChild(ads);
+  (adsbygoogle = window.adsbygoogle || []).push({
+    google_ad_client: "ca-pub-8011635154814608",
+    enable_page_level_ads: true,
+    overlays: { bottom: true }
+  });
+}
 </script>
 
 <!-- Twitter widgets Script (ツイート埋め込みが存在する場合のみ動的に遅延ロード) -->
@@ -165,3 +173,6 @@ const websiteSchema = {
 		}
 	});
 </script>
+
+
+
