@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026年12月10日 05:00",
-  "updatedAtIso": "2026-12-09T20:00:33.746Z",
+  "updatedAt": "2026年12月10日 06:00",
+  "updatedAtIso": "2026-12-09T21:00:24.312Z",
   "totalJets": 5,
   "jets": [
     {
@@ -150,43 +150,26 @@
       "color": "#2563eb",
       "serviceStart": "2026-12-12",
       "isPreService": true,
-      "flightState": "飛行中 🟢",
-      "currentLocation": "TNA ➔ ",
-      "currentFlight": {
-        "flightNo": "EH5662",
-        "origin": "TNA",
-        "dest": "",
-        "originName": "TNA",
-        "destinationName": "",
-        "origCode": "TNA",
-        "destCode": "",
-        "route": "TNA ➔ ",
-        "depTime": "02:53",
-        "arrTime": "",
-        "timeRange": "02:53 - ",
-        "dateJst": "2026-12-10",
-        "status": "Scheduled",
-        "isLive": true,
-        "isLanded": false,
-        "isToday": true
-      },
+      "flightState": "着陸済・駐機中 🟡",
+      "currentLocation": "東京(羽田) (HND)",
+      "currentFlight": null,
       "todayFlights": [
         {
           "flightNo": "EH5662",
           "origin": "TNA",
-          "dest": "",
+          "dest": "HND",
           "originName": "TNA",
-          "destinationName": "",
+          "destinationName": "東京(羽田) (HND)",
           "origCode": "TNA",
-          "destCode": "",
-          "route": "TNA ➔ ",
+          "destCode": "HND",
+          "route": "TNA ➔ 東京(羽田)",
           "depTime": "02:53",
-          "arrTime": "",
-          "timeRange": "02:53 - ",
+          "arrTime": "05:22",
+          "timeRange": "02:53 - 05:22",
           "dateJst": "2026-12-10",
-          "status": "Scheduled",
-          "isLive": true,
-          "isLanded": false,
+          "status": "Landed 05:22",
+          "isLive": false,
+          "isLanded": true,
           "isToday": true
         }
       ],
@@ -194,19 +177,19 @@
         {
           "flightNo": "EH5662",
           "origin": "TNA",
-          "dest": "",
+          "dest": "HND",
           "originName": "TNA",
-          "destinationName": "",
+          "destinationName": "東京(羽田) (HND)",
           "origCode": "TNA",
-          "destCode": "",
-          "route": "TNA ➔ ",
+          "destCode": "HND",
+          "route": "TNA ➔ 東京(羽田)",
           "depTime": "02:53",
-          "arrTime": "",
-          "timeRange": "02:53 - ",
+          "arrTime": "05:22",
+          "timeRange": "02:53 - 05:22",
           "dateJst": "2026-12-10",
-          "status": "Scheduled",
-          "isLive": true,
-          "isLanded": false,
+          "status": "Landed 05:22",
+          "isLive": false,
+          "isLanded": true,
           "isToday": true
         }
       ]
@@ -1054,45 +1037,440 @@
       "reg": "JA56AN",
       "name": "ポケモンジェット 青",
       "isPreService": true,
-      "nightStayName": " (確定)",
-      "nightStayCode": "",
-      "isNightStayConfirmed": true,
+      "nightStayName": "那覇 (42%)",
+      "nightStayCode": "OKA",
+      "isNightStayConfirmed": false,
       "nightStayProbabilities": [
         {
-          "code": "",
-          "airport": "",
-          "weight": 0.6,
-          "floored": 100,
-          "remainder": 0,
+          "code": "OKA",
+          "airport": "那覇",
+          "weight": 26.40420000000001,
+          "floored": 42,
+          "remainder": 0.7662824529437913,
           "originalIndex": 0,
-          "probability": 100
+          "probability": 42
+        },
+        {
+          "code": "HND",
+          "airport": "羽田",
+          "weight": 16.705800000000004,
+          "floored": 26,
+          "remainder": 0.4253096629471145,
+          "originalIndex": 1,
+          "probability": 26
+        },
+        {
+          "code": "NGO",
+          "airport": "名古屋(中部",
+          "weight": 11.157975000000002,
+          "floored": 18,
+          "remainder": 0.6497350971771674,
+          "originalIndex": 2,
+          "probability": 18
+        },
+        {
+          "code": "ITM",
+          "airport": "伊丹",
+          "weight": 8.950962500000003,
+          "floored": 14,
+          "remainder": 0.15867278693192155,
+          "originalIndex": 3,
+          "probability": 14
         }
       ],
-      "predictedRemainingToday": [],
+      "predictedRemainingToday": [
+        {
+          "flightNo": "NH239",
+          "origCode": "HND",
+          "destCode": "FUK",
+          "route": "東京(羽田) ➔ 福岡",
+          "depTime": "06:20",
+          "arrTime": "08:20",
+          "time": "06:20発 - 08:20着 (予想)",
+          "status": "後続便候補",
+          "isPredicted": true
+        },
+        {
+          "flightNo": "NH1205",
+          "origCode": "FUK",
+          "destCode": "OKA",
+          "route": "福岡 ➔ 沖縄(那覇)",
+          "depTime": "09:50",
+          "arrTime": "11:45",
+          "time": "09:50発 - 11:45着 (予想)",
+          "status": "後続便候補",
+          "isPredicted": true
+        },
+        {
+          "flightNo": "NH1767",
+          "origCode": "OKA",
+          "destCode": "ISG",
+          "route": "沖縄(那覇) ➔ 石垣",
+          "depTime": "12:35",
+          "arrTime": "13:40",
+          "time": "12:35発 - 13:40着 (予想)",
+          "status": "後続便候補",
+          "isPredicted": true
+        },
+        {
+          "flightNo": "NH580",
+          "origCode": "ISG",
+          "destCode": "NGO",
+          "route": "石垣 ➔ 名古屋(中部)",
+          "depTime": "14:45",
+          "arrTime": "17:00",
+          "time": "14:45発 - 17:00着 (予想)",
+          "status": "予想 (那覇泊候補)",
+          "isPredicted": true
+        }
+      ],
       "todayPlans": [
         {
           "planId": "today-plan-1",
-          "planName": "プランA (泊)",
-          "stayCode": "",
+          "planName": "プランA (名古屋(中部泊)",
+          "stayCode": "NGO",
           "rank": "本命 ◎",
-          "probability": 100,
-          "title": "【今夜泊シナリオ】TNA(泊)",
-          "routeSummary": "TNA(泊)",
+          "probability": 36,
+          "title": "【今夜名古屋(中部泊シナリオ】TNA ➔ 羽田 ➔ 福岡 ➔ 那覇 ➔ 石垣 ➔ 名古屋(中部(泊)",
+          "routeSummary": "TNA ➔ 羽田 ➔ 福岡 ➔ 那覇 ➔ 石垣 ➔ 名古屋(中部(泊)",
           "flights": [
             {
               "flightNo": "EH5662",
               "orig": "TNA",
-              "dest": "",
-              "route": "TNA ➔ ",
-              "time": "02:53発 - 着",
-              "tag": "飛行中 🟢",
+              "dest": "HND",
+              "route": "TNA ➔ 東京(羽田)",
+              "time": "02:53発 - 05:22着",
+              "tag": "運航完了",
               "step": "第1便"
+            },
+            {
+              "flightNo": "NH239",
+              "orig": "HND",
+              "dest": "FUK",
+              "route": "東京(羽田) ➔ 福岡",
+              "time": "06:20発 - 08:20着",
+              "tag": "予想接続 (78P)",
+              "step": "第2便"
+            },
+            {
+              "flightNo": "NH1205",
+              "orig": "FUK",
+              "dest": "OKA",
+              "route": "福岡 ➔ 沖縄(那覇)",
+              "time": "09:50発 - 11:45着",
+              "tag": "予想接続 (78P)",
+              "step": "第3便"
+            },
+            {
+              "flightNo": "NH1767",
+              "orig": "OKA",
+              "dest": "ISG",
+              "route": "沖縄(那覇) ➔ 石垣",
+              "time": "12:35発 - 13:40着",
+              "tag": "予想接続 (78P)",
+              "step": "第4便"
+            },
+            {
+              "flightNo": "NH580",
+              "orig": "ISG",
+              "dest": "NGO",
+              "route": "石垣 ➔ 名古屋(中部)",
+              "time": "14:45発 - 17:00着",
+              "tag": "🌙名古屋(中部泊候補",
+              "step": "第5便"
+            }
+          ]
+        },
+        {
+          "planId": "today-plan-2",
+          "planName": "プランB (那覇泊)",
+          "stayCode": "OKA",
+          "rank": "有力 ◯",
+          "probability": 32,
+          "title": "【今夜那覇泊シナリオ】TNA ➔ 羽田 ➔ 福岡 ➔ 伊丹 ➔ 福岡 ➔ 那覇(泊)",
+          "routeSummary": "TNA ➔ 羽田 ➔ 福岡 ➔ 伊丹 ➔ 福岡 ➔ 那覇(泊)",
+          "flights": [
+            {
+              "flightNo": "EH5662",
+              "orig": "TNA",
+              "dest": "HND",
+              "route": "TNA ➔ 東京(羽田)",
+              "time": "02:53発 - 05:22着",
+              "tag": "運航完了",
+              "step": "第1便"
+            },
+            {
+              "flightNo": "NH239",
+              "orig": "HND",
+              "dest": "FUK",
+              "route": "東京(羽田) ➔ 福岡",
+              "time": "06:20発 - 08:20着",
+              "tag": "予想接続 (78P)",
+              "step": "第2便"
+            },
+            {
+              "flightNo": "NH420",
+              "orig": "FUK",
+              "dest": "ITM",
+              "route": "福岡 ➔ 大阪(伊丹)",
+              "time": "08:55発 - 10:00着",
+              "tag": "予想接続 (78P)",
+              "step": "第3便"
+            },
+            {
+              "flightNo": "NH1189",
+              "orig": "ITM",
+              "dest": "FUK",
+              "route": "大阪(伊丹) ➔ 福岡",
+              "time": "10:45発 - 12:00着",
+              "tag": "予想接続 (78P)",
+              "step": "第4便"
+            },
+            {
+              "flightNo": "NH1209",
+              "orig": "FUK",
+              "dest": "OKA",
+              "route": "福岡 ➔ 沖縄(那覇)",
+              "time": "13:05発 - 15:00着",
+              "tag": "🌙那覇泊候補",
+              "step": "第5便"
+            }
+          ]
+        },
+        {
+          "planId": "today-plan-3",
+          "planName": "プランC (那覇泊)",
+          "stayCode": "OKA",
+          "rank": "対抗 ▲",
+          "probability": 32,
+          "title": "【今夜那覇泊シナリオ】TNA ➔ 羽田 ➔ 福岡 ➔ 名古屋(中部 ➔ 宮古 ➔ 那覇(泊)",
+          "routeSummary": "TNA ➔ 羽田 ➔ 福岡 ➔ 名古屋(中部 ➔ 宮古 ➔ 那覇(泊)",
+          "flights": [
+            {
+              "flightNo": "EH5662",
+              "orig": "TNA",
+              "dest": "HND",
+              "route": "TNA ➔ 東京(羽田)",
+              "time": "02:53発 - 05:22着",
+              "tag": "運航完了",
+              "step": "第1便"
+            },
+            {
+              "flightNo": "NH239",
+              "orig": "HND",
+              "dest": "FUK",
+              "route": "東京(羽田) ➔ 福岡",
+              "time": "06:20発 - 08:20着",
+              "tag": "予想接続 (78P)",
+              "step": "第2便"
+            },
+            {
+              "flightNo": "NH434",
+              "orig": "FUK",
+              "dest": "NGO",
+              "route": "福岡 ➔ 名古屋(中部)",
+              "time": "09:00発 - 10:15着",
+              "tag": "予想接続 (78P)",
+              "step": "第3便"
+            },
+            {
+              "flightNo": "NH329",
+              "orig": "NGO",
+              "dest": "MMY",
+              "route": "名古屋(中部) ➔ 宮古",
+              "time": "11:25発 - 14:20着",
+              "tag": "予想接続 (78P)",
+              "step": "第4便"
+            },
+            {
+              "flightNo": "NH1728",
+              "orig": "MMY",
+              "dest": "OKA",
+              "route": "宮古 ➔ 沖縄(那覇)",
+              "time": "15:35発 - 16:25着",
+              "tag": "🌙那覇泊候補",
+              "step": "第5便"
             }
           ]
         }
       ],
       "tomorrowDate": "2026-12-11",
-      "tomorrowPlans": [],
+      "tomorrowPlans": [
+        {
+          "planId": "tomorrow-plan-1",
+          "planName": "プランA",
+          "stayCode": "HND",
+          "rank": "本命",
+          "probability": 44,
+          "routeSummary": "名古屋(中部 ➔ 新千歳 ➔ 名古屋(中部 ➔ 成田 ➔ 名古屋(中部 ➔ 福岡 ➔ 羽田",
+          "flights": [
+            {
+              "step": "第1便",
+              "flightNo": "NH701",
+              "orig": "NGO",
+              "dest": "CTS",
+              "route": "名古屋(中部) ➔ 札幌(新千歳)",
+              "time": "07:45発 - 09:25着",
+              "tag": "予想"
+            },
+            {
+              "step": "第2便",
+              "flightNo": "NH706",
+              "orig": "CTS",
+              "dest": "NGO",
+              "route": "札幌(新千歳) ➔ 名古屋(中部)",
+              "time": "10:05発 - 11:55着",
+              "tag": "予想"
+            },
+            {
+              "step": "第3便",
+              "flightNo": "NH494",
+              "orig": "NGO",
+              "dest": "NRT",
+              "route": "名古屋(中部) ➔ 東京(成田)",
+              "time": "14:00発 - 15:20着",
+              "tag": "予想"
+            },
+            {
+              "step": "第4便",
+              "flightNo": "NH493",
+              "orig": "NRT",
+              "dest": "NGO",
+              "route": "東京(成田) ➔ 名古屋(中部)",
+              "time": "17:25発 - 18:40着",
+              "tag": "予想"
+            },
+            {
+              "step": "第5便",
+              "flightNo": "NH447",
+              "orig": "NGO",
+              "dest": "FUK",
+              "route": "名古屋(中部) ➔ 福岡",
+              "time": "19:20発 - 20:50着",
+              "tag": "予想"
+            },
+            {
+              "step": "第6便",
+              "flightNo": "NH274",
+              "orig": "FUK",
+              "dest": "HND",
+              "route": "福岡 ➔ 東京(羽田)",
+              "time": "21:25発 - 23:00着",
+              "tag": "予想"
+            }
+          ]
+        },
+        {
+          "planId": "tomorrow-plan-2",
+          "planName": "プランB",
+          "stayCode": "NGO",
+          "rank": "候補",
+          "probability": 36,
+          "routeSummary": "名古屋(中部 ➔ 長崎 ➔ 名古屋(中部 ➔ 宮古 ➔ 名古屋(中部",
+          "flights": [
+            {
+              "step": "第1便",
+              "flightNo": "NH371",
+              "orig": "NGO",
+              "dest": "NGS",
+              "route": "名古屋(中部) ➔ 長崎",
+              "time": "07:20発 - 08:55着",
+              "tag": "予想"
+            },
+            {
+              "step": "第2便",
+              "flightNo": "NH372",
+              "orig": "NGS",
+              "dest": "NGO",
+              "route": "長崎 ➔ 名古屋(中部)",
+              "time": "09:30発 - 10:40着",
+              "tag": "予想"
+            },
+            {
+              "step": "第3便",
+              "flightNo": "NH329",
+              "orig": "NGO",
+              "dest": "MMY",
+              "route": "名古屋(中部) ➔ 宮古",
+              "time": "11:25発 - 14:20着",
+              "tag": "予想"
+            },
+            {
+              "step": "第4便",
+              "flightNo": "NH330",
+              "orig": "MMY",
+              "dest": "NGO",
+              "route": "宮古 ➔ 名古屋(中部)",
+              "time": "15:00発 - 17:10着",
+              "tag": "予想"
+            }
+          ]
+        },
+        {
+          "planId": "tomorrow-plan-3",
+          "planName": "プランC",
+          "stayCode": "HND",
+          "rank": "候補",
+          "probability": 20,
+          "routeSummary": "羽田 ➔ 新千歳 ➔ 名古屋(中部 ➔ 成田 ➔ 名古屋(中部 ➔ 福岡 ➔ 羽田",
+          "flights": [
+            {
+              "step": "第1便",
+              "flightNo": "NH987",
+              "orig": "HND",
+              "dest": "CTS",
+              "route": "東京(羽田) ➔ 札幌(新千歳)",
+              "time": "06:30発 - 08:00着",
+              "tag": "予想"
+            },
+            {
+              "step": "第2便",
+              "flightNo": "NH706",
+              "orig": "CTS",
+              "dest": "NGO",
+              "route": "札幌(新千歳) ➔ 名古屋(中部)",
+              "time": "10:05発 - 11:55着",
+              "tag": "予想"
+            },
+            {
+              "step": "第3便",
+              "flightNo": "NH494",
+              "orig": "NGO",
+              "dest": "NRT",
+              "route": "名古屋(中部) ➔ 東京(成田)",
+              "time": "14:00発 - 15:20着",
+              "tag": "予想"
+            },
+            {
+              "step": "第4便",
+              "flightNo": "NH493",
+              "orig": "NRT",
+              "dest": "NGO",
+              "route": "東京(成田) ➔ 名古屋(中部)",
+              "time": "17:25発 - 18:40着",
+              "tag": "予想"
+            },
+            {
+              "step": "第5便",
+              "flightNo": "NH447",
+              "orig": "NGO",
+              "dest": "FUK",
+              "route": "名古屋(中部) ➔ 福岡",
+              "time": "19:20発 - 20:50着",
+              "tag": "予想"
+            },
+            {
+              "step": "第6便",
+              "flightNo": "NH274",
+              "orig": "FUK",
+              "dest": "HND",
+              "route": "福岡 ➔ 東京(羽田)",
+              "time": "21:25発 - 23:00着",
+              "tag": "予想"
+            }
+          ]
+        }
+      ],
       "previousPredictionAt": "2026-12-09T14:00:28.592Z",
       "todayComparison": [
         {
@@ -1108,19 +1486,19 @@
           "actual": {
             "flightNo": "EH5662",
             "origin": "TNA",
-            "dest": "",
+            "dest": "HND",
             "originName": "TNA",
-            "destinationName": "",
+            "destinationName": "東京(羽田) (HND)",
             "origCode": "TNA",
-            "destCode": "",
-            "route": "TNA ➔ ",
+            "destCode": "HND",
+            "route": "TNA ➔ 東京(羽田)",
             "depTime": "02:53",
-            "arrTime": "",
-            "timeRange": "02:53 - ",
+            "arrTime": "05:22",
+            "timeRange": "02:53 - 05:22",
             "dateJst": "2026-12-10",
-            "status": "Scheduled",
-            "isLive": true,
-            "isLanded": false,
+            "status": "Landed 05:22",
+            "isLive": false,
+            "isLanded": true,
             "isToday": true
           },
           "update": null
