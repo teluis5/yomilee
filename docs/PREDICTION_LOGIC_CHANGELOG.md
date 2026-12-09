@@ -5,7 +5,13 @@
 ---
 
 ## 2026-12-09
-### 当日・翌日の確定76P便における `getAircraftModelPriority` の過去回数バイアスを解消
+### 1. 他76P 9機およびちいかわジェット以外の全特別塗装機のFR24実績を永続DBへ自動蓄積
+- **変更ファイル**: `scripts/chiikawa_analytics_enhancements.mjs`, `scripts/weekly_pokemon_predictor.mjs`, `scripts/weekly_jal_predictor.mjs`
+- **内容**:
+  - `fetchPeer76PFleetSnapshot` で取得した他76P 9機の実績を `ana_b767_flight_history.json` とマスターDBへ自動マージ保存（API負荷ゼロ増で `NH1135` 等の最新スジを自動学習）。
+  - ポケモンジェット全5機（`ANA_POKEMON`）および JAL Jubilee Express（`JAL_JUBILEE`）のFR24実績も `data/special_liveries_fleet_history.json` へ毎日自動蓄積（グループCと合わせ全11機＋同型機を完全保存）。
+
+### 2. 当日・翌日の確定76P便における `getAircraftModelPriority` の過去回数バイアスを解消
 - **変更ファイル**: `scripts/weekly_chiikawa_predictor.mjs`
 - **内容**:
   - `df.is76P || model === '76P'`（単一確定の76P便）は `modelSource` ラベルに関わらず一律フラット `3.8` で評価するよう修正。

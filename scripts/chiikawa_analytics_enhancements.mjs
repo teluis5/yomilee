@@ -883,6 +883,7 @@ export function fetchPeer76PFleetSnapshot(todayStr, cacheFilePath, options = {})
   }
 
   const peers = [];
+  const allPeerRawRecs = [];
   for (const reg of ANA_PEER_76P_REGS) {
     const url = `https://api.flightradar24.com/common/v1/flight/list.json?query=${reg}&fetchBy=reg&page=1&limit=8`;
     let rawFlights = [];
@@ -911,7 +912,8 @@ export function fetchPeer76PFleetSnapshot(todayStr, cacheFilePath, options = {})
       const depTime = toJstTimeStrFromEpoch(depTs);
       const arrTime = toJstTimeStrFromEpoch(arrTs);
       const statusText = f?.status?.text || '';
-      const rec = { flightNo: fno, orig, dest, dateStr: dStr, depTime, arrTime, statusText };
+      const rec = { reg, flightNo: fno, orig, dest, dateStr: dStr, depTime, arrTime, statusText };
+      allPeerRawRecs.push(rec);
 
       if (dStr === todayStr) {
         todayFlights.push(rec);
@@ -957,6 +959,43 @@ export function fetchPeer76PFleetSnapshot(todayStr, cacheFilePath, options = {})
     try {
       atomicWriteFileSync(cacheFilePath, JSON.stringify(snapshot, null, 2), 'utf-8');
     } catch {}
+    // 取得した他76P 9機のフライト実績を ana_b767_flight_history.json ＆ マスターDBへ自動マージ保存（API負荷ゼロ増）
+    if (allPeerRawRecs.length > 0) {
+      try {
+        const dataDir = cacheFilePath.replace(/[\\/][^\\/]+$/, '');
+        const histFiles = [
+          `${dataDir}/ana_b767_flight_history.json`,
+          `${dataDir}/../../../private_data/flight_db/ana_b767_master_history.json`
+        ];
+        for (const hf of histFiles) {
+          if (!fs.existsSync(hf)) continue;
+          const db = JSON.parse(fs.readFileSync(hf, 'utf-8'));
+          db.flights = db.flights || {};
+          let added = 0;
+          for (const r of allPeerRawRecs) {
+            if (!r.orig || !r.dest || !r.depTime || !r.dateStr) continue;
+            const k = `${r.reg}_${r.dateStr}_${r.flightNo}_${r.orig}_${r.dest}`;
+            if (!db.flights[k]) {
+              db.flights[k] = {
+                reg: r.reg,
+                date: r.dateStr,
+                flightNo: r.flightNo,
+                orig: r.orig,
+                dest: r.dest,
+                depTime: r.depTime,
+                arrTime: r.arrTime,
+                status: r.statusText,
+                source: 'peer_snapshot_auto_merge'
+              };
+              added++;
+            }
+          }
+          if (added > 0) {
+            atomicWriteFileSync(hf, JSON.stringify(db, null, 2), 'utf-8');
+          }
+        }
+      } catch {}
+    }
   }
   return snapshot;
 }

@@ -780,6 +780,21 @@ export async function generatePokemonWeeklyPrediction() {
   }
 
   fs.writeFileSync(SNAPSHOT_FILE, JSON.stringify(snapshots, null, 2), 'utf-8');
+  // 全ポケモンジェット（赤・青・緑・ピカチュウNH・イーブイNH）の履歴を永続DBへ自動蓄積
+  try {
+    const fleetHistFile = path.join(DATA_DIR, 'special_liveries_fleet_history.json');
+    let fdb = {};
+    if (fs.existsSync(fleetHistFile)) fdb = JSON.parse(fs.readFileSync(fleetHistFile, 'utf-8'));
+    const bucket = (fdb.ANA_POKEMON ||= {});
+    for (const jet of rawJetsData) {
+      for (const f of (jet.history || [])) {
+        if (!f?.flightNo || !f?.dateJst || !f?.origCode || !f?.destCode || !f?.depTime) continue;
+        const k = `${jet.reg}|${f.dateJst}|${f.flightNo}|${f.origCode}|${f.destCode}`;
+        bucket[k] = { reg: jet.reg, dateJst: f.dateJst, flightNo: f.flightNo, origin: f.origCode, dest: f.destCode, depTime: f.depTime, arrTime: f.arrTime || '' };
+      }
+    }
+    fs.writeFileSync(fleetHistFile, JSON.stringify(fdb, null, 2), 'utf-8');
+  } catch {}
   const domesticPrediction = domesticPredictions['pokemon-red'] || null;
 
   for (const jet of rawJetsData) delete jet.history;
