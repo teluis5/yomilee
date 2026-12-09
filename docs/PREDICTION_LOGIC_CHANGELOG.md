@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-12-09
+### 当日・翌日の確定76P便における `getAircraftModelPriority` の過去回数バイアスを解消
+- **変更ファイル**: `scripts/weekly_chiikawa_predictor.mjs`
+- **内容**:
+  - `df.is76P || model === '76P'`（単一確定の76P便）は `modelSource` ラベルに関わらず一律フラット `3.8` で評価するよう修正。
+  - `NH38`（`activeDays>=10` で `4.2`）と `NH1135`（`activeDays=2` で `2.1`）のように、同じ当日76P確定便同士で過去の総出現回数による2倍のスコア差が付くバグを解消（Day 2以降の複数機種併記枠は従来通り `activeDays` フィルタを維持）。
+
+---
+
 ## 2026-12-08
 ### 過去実績ありスジの羽田30分折返し許容＆出口表記時・夕方の沖止めペナルティ緩和
 - **変更ファイル**: `scripts/chiikawa_analytics_enhancements.mjs`, `scripts/weekly_chiikawa_predictor.mjs`

@@ -301,9 +301,10 @@ function getAircraftModelPriority(df, learnedModel = null) {
   const empiricalRate = activeDays / totalObsDays;
   const hasSufficientHistory = (learnedModel?.totalFlights || 0) >= 150 && totalObsDays >= 7;
 
-  // 当日・翌日のANA公式リアルタイム確定機材（ANA運航状況）は絶対優先
+  // 当日・翌日の確定76P機材（model === '76P' または is76P）は過去出現回数に左右されず一律フラット(3.8)に評価
+  if (df.is76P || model === '76P') return 3.8;
   if (df.modelSource === 'ANA運航状況') {
-    if (df.is767Strict || df.is76P || model === '76P' || model === '763') return 3.8;
+    if (df.is767Strict || model === '763') return 3.8;
     if (df.is767 || model.includes('76')) return 2.2;
     return 0.05;
   }

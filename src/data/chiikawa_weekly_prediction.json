@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026年12月9日 17:30",
-  "updatedAtIso": "2026-12-09T08:30:15.701Z",
+  "updatedAt": "2026年12月9日 17:34",
+  "updatedAtIso": "2026-12-09T08:34:11.192Z",
   "aircraft": {
     "model": "ボーイング 767-300ER",
     "reg": "JA609A",
@@ -28,12 +28,12 @@
     ]
   },
   "accuracyStats": {
-    "dailyFullHitRate": 79.3,
+    "dailyFullHitRate": 78.5,
     "firstFlightHitRate": 87.8,
     "totalEvaluatedDays": 49,
     "perfectDays": 33,
     "totalFlightsEvaluated": 256,
-    "totalFlightsHit": 203,
+    "totalFlightsHit": 201,
     "streakHits": 2,
     "failureBreakdown": {
       "hnd_morning_branch": {
@@ -218,9 +218,9 @@
       "dateStr": "2026-12-08",
       "date": "12月8日(火)",
       "type": "1日通しダイヤ (全6便)",
-      "hitLabel": "🎯 プランA 完全的中 (6/6便)",
+      "hitLabel": "🎯 プランB 完全的中 (6/6便)",
       "hitRate": "100%",
-      "predicted": "プランA: 長崎 ➔ 羽田 ➔ 伊丹 ➔ 羽田 ➔ 広島 ➔ 羽田(泊)",
+      "predicted": "プランB: 長崎 ➔ 羽田 ➔ 伊丹 ➔ 羽田 ➔ 広島 ➔ 羽田 ➔ 長崎(泊)",
       "actual": "実運航: 長崎 ➔ 羽田 ➔ 伊丹 ➔ 羽田 ➔ 広島 ➔ 羽田 ➔ 長崎(泊)",
       "flights": [
         {
@@ -2441,9 +2441,9 @@
       "dateStr": "2026-10-31",
       "date": "10月31日(土)",
       "type": "1日通しダイヤ (全6便)",
-      "hitLabel": "🎯 プランC 完全的中 (6/6便)",
-      "hitRate": "100%",
-      "predicted": "プランC: 伊丹 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
+      "hitLabel": "📊 6便中3便的中 (50%)",
+      "hitRate": "50%",
+      "predicted": "プランC: 伊丹 ➔ 羽田 ➔ 伊丹 ➔ 羽田 ➔ 広島 ➔ 羽田 ➔ 広島(泊)",
       "actual": "実運航: 伊丹 ➔ 羽田 ➔ 伊丹 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
       "flights": [
         {
@@ -2475,42 +2475,42 @@
           "flightNo": "NH593",
           "route": "羽田 ➔ 松山",
           "time": "14:15発 - 15:50着",
-          "isHit": true,
-          "hitLabel": "🎯 的中"
+          "isHit": false,
+          "hitLabel": "△ プラン外分岐"
         },
         {
           "step": "⑤ 第5便",
           "flightNo": "NH596",
           "route": "松山 ➔ 羽田",
           "time": "16:40発 - 18:10着",
-          "isHit": true,
-          "hitLabel": "🎯 的中"
+          "isHit": false,
+          "hitLabel": "△ プラン外分岐"
         },
         {
           "step": "⑥ 夜最終便",
           "flightNo": "NH669",
           "route": "羽田 ➔ 長崎",
           "time": "19:15発 - 21:15着",
-          "isHit": true,
-          "hitLabel": "🎯 的中"
+          "isHit": false,
+          "hitLabel": "△ プラン外分岐"
         }
       ],
-      "dayHitFlights": 6,
+      "dayHitFlights": 3,
       "dayTotalFlights": 6,
-      "isPerfect": true,
+      "isPerfect": false,
       "isFirstHit": true,
-      "failureCategory": "perfect",
-      "failureCategoryLabel": "完全的中",
-      "failureDetail": "全6便が予測シナリオと一致",
-      "reason": "前夜伊丹泊からの初便(NH18)および後続の全6便が予測シナリオと完全一致"
+      "failureCategory": "hnd_turnaround_branch",
+      "failureCategoryLabel": "羽田折返し分岐",
+      "failureDetail": "NH26着後の羽田発 第4便 NH593(羽田➔MYJ) で別スジへ分岐",
+      "reason": "羽田折返し分岐: NH26着後の羽田発 第4便 NH593(羽田➔MYJ) で別スジへ分岐（3/6便的中）"
     },
     {
       "dateStr": "2026-10-30",
       "date": "10月30日(金)",
       "type": "1日通しダイヤ (全5便)",
-      "hitLabel": "📊 5便中4便的中 (80%)",
-      "hitRate": "80%",
-      "predicted": "プランA: 羽田 ➔ 長崎 ➔ 羽田 ➔ 広島 ➔ 羽田 ➔ 長崎(泊)",
+      "hitLabel": "🎯 プランA 完全的中 (5/5便)",
+      "hitRate": "100%",
+      "predicted": "プランA: 羽田 ➔ 長崎 ➔ 羽田 ➔ 広島 ➔ 羽田 ➔ 伊丹(泊)",
       "actual": "実運航: 羽田 ➔ 長崎 ➔ 羽田 ➔ 広島 ➔ 羽田 ➔ 伊丹(泊)",
       "flights": [
         {
@@ -2550,18 +2550,18 @@
           "flightNo": "NH39",
           "route": "羽田 ➔ 伊丹",
           "time": "19:00発 - 20:20着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         }
       ],
-      "dayHitFlights": 4,
+      "dayHitFlights": 5,
       "dayTotalFlights": 5,
-      "isPerfect": false,
+      "isPerfect": true,
       "isFirstHit": true,
-      "failureCategory": "hnd_turnaround_branch",
-      "failureCategoryLabel": "羽田折返し分岐",
-      "failureDetail": "NH680着後の羽田発 第5便 NH39(羽田➔ITM) で別スジへ分岐",
-      "reason": "羽田折返し分岐: NH680着後の羽田発 第5便 NH39(羽田➔ITM) で別スジへ分岐（4/5便的中）"
+      "failureCategory": "perfect",
+      "failureCategoryLabel": "完全的中",
+      "failureDetail": "全5便が予測シナリオと一致",
+      "reason": "前夜羽田泊からの初便(NH661)および後続の全5便が予測シナリオと完全一致"
     },
     {
       "dateStr": "2026-10-29",
@@ -3014,7 +3014,7 @@
       "type": "1日通しダイヤ (全4便)",
       "hitLabel": "📊 4便中2便的中 (50%)",
       "hitRate": "50%",
-      "predicted": "プランB: 羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
+      "predicted": "プランC: 羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
       "actual": "実運航: 羽田 ➔ 福岡 ➔ 羽田 ➔ 長崎 ➔ 羽田(泊)",
       "flights": [
         {
@@ -4124,7 +4124,7 @@
           ],
           "description": "前夜名古屋(中部)駐機シナリオから連動。朝一NH703(08:40発 - 10:25着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に羽田泊となる予測スジ。 [フリート整合: 他機体10機スジ整合（76P確定枠カバー率100%）]",
           "fleetConsistency": {
-            "fleetScore": 2.619834375,
+            "fleetScore": 2.619796875,
             "is100Percent": true,
             "strictCoverageRate": 100,
             "otherLinesCount": 10,
@@ -4221,7 +4221,7 @@
           ],
           "description": "前夜東京(羽田)駐機シナリオから連動。朝一NH661(08:30発 - 10:30着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に中部泊となる予測スジ。 [フリート整合: 他機体10機スジ整合（76P確定枠カバー率94%）]",
           "fleetConsistency": {
-            "fleetScore": 1.9608539062500001,
+            "fleetScore": 1.9608257812500003,
             "is100Percent": false,
             "strictCoverageRate": 94,
             "otherLinesCount": 10,
@@ -4570,7 +4570,7 @@
           ],
           "description": "前夜東京(羽田)駐機シナリオから連動。朝一NH661(08:30発 - 10:30着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に中部泊となる予測スジ。 [フリート整合: 他機体10機スジ整合（76P確定枠カバー率100%）]",
           "fleetConsistency": {
-            "fleetScore": 2.604684375,
+            "fleetScore": 2.60465625,
             "is100Percent": true,
             "strictCoverageRate": 100,
             "otherLinesCount": 10,
@@ -4666,7 +4666,7 @@
           ],
           "description": "前夜名古屋(中部)駐機シナリオから連動。朝一NH703(08:40発 - 10:25着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に羽田泊となる予測スジ。 [フリート整合: 他機体10機スジ整合（76P確定枠カバー率100%）]",
           "fleetConsistency": {
-            "fleetScore": 2.542809375,
+            "fleetScore": 2.54278125,
             "is100Percent": true,
             "strictCoverageRate": 100,
             "otherLinesCount": 10,
@@ -4761,7 +4761,7 @@
           ],
           "description": "前夜広島駐機シナリオから連動。朝一NH672(07:35発 - 08:55着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に羽田泊となる予測スジ。 [フリート整合: 他機体10機スジ整合（76P確定枠カバー率100%）]",
           "fleetConsistency": {
-            "fleetScore": 2.6132531250000004,
+            "fleetScore": 2.613215625,
             "is100Percent": true,
             "strictCoverageRate": 100,
             "otherLinesCount": 10,
@@ -5527,7 +5527,7 @@
           ],
           "description": "前夜名古屋(中部)駐機シナリオから連動。朝一NH703(08:40発 - 10:25着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に羽田泊となる予測スジ。 [フリート整合: 他機体9機スジ整合（76P確定枠カバー率87%）]",
           "fleetConsistency": {
-            "fleetScore": 1.5459000000000003,
+            "fleetScore": 1.545875,
             "is100Percent": false,
             "strictCoverageRate": 87,
             "otherLinesCount": 9,
@@ -5875,7 +5875,7 @@
           ],
           "description": "前夜名古屋(中部)駐機シナリオから連動。朝一NH703(08:40発 - 10:25着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に羽田泊となる予測スジ。 [フリート整合: 他機体9機スジ整合（76P確定枠カバー率87%）]",
           "fleetConsistency": {
-            "fleetScore": 1.5459000000000003,
+            "fleetScore": 1.545875,
             "is100Percent": false,
             "strictCoverageRate": 87,
             "otherLinesCount": 9,
@@ -5971,7 +5971,7 @@
           ],
           "description": "前夜東京(羽田)駐機シナリオから連動。朝一NH245(08:55発 - 10:55着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に長崎泊となる予測スジ。 [フリート整合: 他機体9機スジ整合（76P確定枠カバー率85%）]",
           "fleetConsistency": {
-            "fleetScore": 1.487630859375,
+            "fleetScore": 1.487607421875,
             "is100Percent": false,
             "strictCoverageRate": 85,
             "otherLinesCount": 9,
