@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026年12月10日 18:30",
-  "updatedAtIso": "2026-12-10T09:30:20.020Z",
+  "updatedAt": "2026年12月10日 18:45",
+  "updatedAtIso": "2026-12-10T09:45:12.146Z",
   "aircraft": {
     "model": "ボーイング 767-300ER",
     "reg": "JA609A",
@@ -23,12 +23,12 @@
     ]
   },
   "accuracyStats": {
-    "dailyFullHitRate": 80.8,
+    "dailyFullHitRate": 80.5,
     "firstFlightHitRate": 90,
     "totalEvaluatedDays": 50,
-    "perfectDays": 36,
+    "perfectDays": 35,
     "totalFlightsEvaluated": 261,
-    "totalFlightsHit": 211,
+    "totalFlightsHit": 210,
     "streakHits": 3,
     "failureBreakdown": {
       "hnd_morning_branch": {
@@ -38,8 +38,8 @@
       },
       "hnd_turnaround_branch": {
         "label": "羽田折返し分岐",
-        "count": 4,
-        "ratePct": 8
+        "count": 5,
+        "ratePct": 10
       },
       "regional_mid_branch": {
         "label": "地方中盤分岐",
@@ -53,8 +53,8 @@
       },
       "perfect": {
         "label": "完全的中",
-        "count": 36,
-        "ratePct": 72
+        "count": 35,
+        "ratePct": 70
       },
       "delay_or_disruption": {
         "label": "遅延・イレギュラー運航",
@@ -339,9 +339,9 @@
       "dateStr": "2026-12-07",
       "date": "12月7日(月)",
       "type": "1日通しダイヤ (全5便)",
-      "hitLabel": "🎯 プランB 完全的中 (5/5便)",
+      "hitLabel": "🎯 プランC 完全的中 (5/5便)",
       "hitRate": "100%",
-      "predicted": "プランB: 羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
+      "predicted": "プランC: 羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
       "actual": "実運航: 羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
       "flights": [
         {
@@ -2243,9 +2243,9 @@
       "dateStr": "2026-11-04",
       "date": "11月4日(水)",
       "type": "1日通しダイヤ (全5便)",
-      "hitLabel": "🎯 プランB 完全的中 (5/5便)",
-      "hitRate": "100%",
-      "predicted": "プランB: 羽田 ➔ 松山 ➔ 羽田 ➔ 宮古 ➔ 羽田 ➔ 広島(泊)",
+      "hitLabel": "📊 5便中4便的中 (80%)",
+      "hitRate": "80%",
+      "predicted": "プランB: 羽田 ➔ 松山 ➔ 羽田 ➔ 宮古 ➔ 羽田(泊)",
       "actual": "実運航: 羽田 ➔ 松山 ➔ 羽田 ➔ 宮古 ➔ 羽田 ➔ 広島(泊)",
       "flights": [
         {
@@ -2285,18 +2285,18 @@
           "flightNo": "NH685",
           "route": "羽田 ➔ 広島",
           "time": "19:40発 - 21:10着",
-          "isHit": true,
-          "hitLabel": "🎯 的中"
+          "isHit": false,
+          "hitLabel": "△ プラン外分岐"
         }
       ],
-      "dayHitFlights": 5,
+      "dayHitFlights": 4,
       "dayTotalFlights": 5,
-      "isPerfect": true,
+      "isPerfect": false,
       "isFirstHit": true,
-      "failureCategory": "perfect",
-      "failureCategoryLabel": "完全的中",
-      "failureDetail": "全5便が予測シナリオと一致",
-      "reason": "前夜羽田泊からの初便(NH583)および後続の全5便が予測シナリオと完全一致"
+      "failureCategory": "hnd_turnaround_branch",
+      "failureCategoryLabel": "羽田折返し分岐",
+      "failureDetail": "NH88着後の羽田発 第5便 NH685(羽田➔HIJ) で別スジへ分岐",
+      "reason": "羽田折返し分岐: NH88着後の羽田発 第5便 NH685(羽田➔HIJ) で別スジへ分岐（4/5便的中）"
     },
     {
       "dateStr": "2026-11-03",
@@ -4424,13 +4424,13 @@
       "statusType": "forecast",
       "statusLabel": "週間ルート＆タイムテーブル予測（前日宿泊地確率連鎖・ビームサーチ）",
       "topRoute": "【前夜中部泊(NH703始発)】中部 ➔ 新千歳 ➔ 中部 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
-      "topProbability": 51,
+      "topProbability": 49,
       "routes": [
         {
           "route": "東京(羽田) ⇔ 福岡",
           "destCode": "FUK",
           "isInterCity": false,
-          "probability": 31,
+          "probability": 32,
           "candidateFlights": "NH1077 / NH1078 / NH245 / NH250",
           "note": "羽田発着B767幹線スジ",
           "star": "★★★★★",
@@ -4441,7 +4441,7 @@
           "route": "札幌(新千歳) ⇔ 名古屋(中部)",
           "destCode": "CTS",
           "isInterCity": true,
-          "probability": 29,
+          "probability": 28,
           "candidateFlights": "NH703 / NH710 / NH707 / NH712",
           "note": "地方間直行B767スジ",
           "star": "★★★★☆",
@@ -4489,7 +4489,7 @@
           "stayCode": "HND",
           "startAirportCode": "NGO",
           "rank": "本命 ◎",
-          "probability": 51,
+          "probability": 49,
           "title": "【前夜中部泊(NH703始発)】中部 ➔ 新千歳 ➔ 中部 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
           "routeSummary": "中部 ➔ 新千歳 ➔ 中部 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
           "airports": [
@@ -4585,7 +4585,7 @@
           "stayCode": "HND",
           "startAirportCode": "HND",
           "rank": "有力 ◯",
-          "probability": 26,
+          "probability": 27,
           "title": "【前夜羽田泊(NH1077始発)】羽田 ➔ 福岡 ➔ 新千歳 ➔ 福岡 ➔ 羽田(泊)",
           "routeSummary": "羽田 ➔ 福岡 ➔ 新千歳 ➔ 福岡 ➔ 羽田(泊)",
           "airports": [
@@ -4666,7 +4666,7 @@
           "stayCode": "NGS",
           "startAirportCode": "HND",
           "rank": "対抗 ▲",
-          "probability": 23,
+          "probability": 24,
           "title": "【前夜羽田泊(NH245始発)】羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
           "routeSummary": "羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
           "airports": [
@@ -5255,13 +5255,13 @@
       "statusType": "forecast",
       "statusLabel": "週間ルート＆タイムテーブル予測（前日宿泊地確率連鎖・ビームサーチ）",
       "topRoute": "【前夜中部泊(NH703始発)】中部 ➔ 新千歳 ➔ 中部 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
-      "topProbability": 44,
+      "topProbability": 43,
       "routes": [
         {
           "route": "札幌(新千歳) ⇔ 名古屋(中部)",
           "destCode": "CTS",
           "isInterCity": true,
-          "probability": 27,
+          "probability": 26,
           "candidateFlights": "NH703 / NH710 / NH707 / NH712",
           "note": "地方間直行B767スジ",
           "star": "★★★★☆",
@@ -5294,7 +5294,7 @@
           "route": "東京(羽田) ⇔ 大阪(伊丹)",
           "destCode": "ITM",
           "isInterCity": false,
-          "probability": 16,
+          "probability": 17,
           "candidateFlights": "NH38 / NH27 / NH15 / NH21",
           "note": "羽田発着B767幹線スジ",
           "star": "★★★☆☆",
@@ -5320,7 +5320,7 @@
           "stayCode": "HND",
           "startAirportCode": "NGO",
           "rank": "本命 ◎",
-          "probability": 44,
+          "probability": 43,
           "title": "【前夜中部泊(NH703始発)】中部 ➔ 新千歳 ➔ 中部 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
           "routeSummary": "中部 ➔ 新千歳 ➔ 中部 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
           "airports": [
@@ -5416,7 +5416,7 @@
           "stayCode": "NGO",
           "startAirportCode": "HND",
           "rank": "有力 ◯",
-          "probability": 39,
+          "probability": 40,
           "title": "【前夜羽田泊(NH661始発)】羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
           "routeSummary": "羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
           "airports": [
@@ -5703,7 +5703,7 @@
           "route": "東京(羽田) ⇔ 福岡",
           "destCode": "FUK",
           "isInterCity": false,
-          "probability": 21,
+          "probability": 22,
           "candidateFlights": "NH1077 / NH1078 / NH244 / NH1076",
           "note": "羽田発着B767幹線スジ",
           "star": "★★★★☆",
@@ -5725,11 +5725,11 @@
           "route": "東京(羽田) ⇔ 大阪(伊丹)",
           "destCode": "ITM",
           "isInterCity": false,
-          "probability": 18,
+          "probability": 17,
           "candidateFlights": "NH27 / NH38 / NH15 / NH21",
           "note": "羽田発着B767幹線スジ",
-          "star": "★★★★☆",
-          "rank": "有力 ◯",
+          "star": "★★★☆☆",
+          "rank": "注目 ▲",
           "planName": "プランD"
         },
         {
@@ -5848,7 +5848,7 @@
           "stayCode": "HND",
           "startAirportCode": "NGO",
           "rank": "有力 ◯",
-          "probability": 36,
+          "probability": 35,
           "title": "【前夜中部泊(NH703始発)】中部 ➔ 新千歳 ➔ 中部 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
           "routeSummary": "中部 ➔ 新千歳 ➔ 中部 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
           "airports": [
@@ -5944,7 +5944,7 @@
           "stayCode": "HND",
           "startAirportCode": "HND",
           "rank": "対抗 ▲",
-          "probability": 16,
+          "probability": 17,
           "title": "【前夜羽田泊(NH1077始発)】羽田 ➔ 福岡 ➔ 新千歳 ➔ 福岡 ➔ 羽田(泊)",
           "routeSummary": "羽田 ➔ 福岡 ➔ 新千歳 ➔ 福岡 ➔ 羽田(泊)",
           "airports": [
@@ -6113,7 +6113,7 @@
       "code": "NGO",
       "name": "名古屋(中部)",
       "note": "新千歳便（NH703/NH712等）や羽田便の夜間ステイ拠点。",
-      "prob": 56,
+      "prob": 57,
       "level": "A (高確率)"
     },
     {
@@ -6127,7 +6127,7 @@
       "code": "FUK",
       "name": "福岡空港",
       "note": "羽田幹線（NH245/NH250/NH265/NH270等）で連日高頻度運航。",
-      "prob": 40,
+      "prob": 39,
       "level": "B (中確率)"
     },
     {
@@ -6237,7 +6237,7 @@
     }
   ],
   "dbStats": {
-    "totalFleetFlights": 926,
+    "totalFleetFlights": 928,
     "fleetCount": 11
   }
 }
