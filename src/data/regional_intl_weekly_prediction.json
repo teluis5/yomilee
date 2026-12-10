@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026年12月10日 22:00",
-  "updatedAtIso": "2026-12-10T13:00:36.767Z",
+  "updatedAt": "2026年12月10日 23:00",
+  "updatedAtIso": "2026-12-10T14:00:39.646Z",
   "regionalJets": [
     {
       "id": "rokon-ado",
@@ -18,9 +18,26 @@
         "HND",
         "CTS"
       ],
-      "flightState": "着陸済・駐機中 🟡",
-      "currentLocation": "札幌(新千歳) (CTS)",
-      "currentFlight": null,
+      "flightState": "飛行中 🟢",
+      "currentLocation": "札幌(新千歳) (CTS) ➔ 東京(羽田) (HND)",
+      "currentFlight": {
+        "flightNo": "HD38",
+        "origin": "CTS",
+        "dest": "HND",
+        "origCode": "CTS",
+        "destCode": "HND",
+        "originName": "札幌(新千歳) (CTS)",
+        "destinationName": "東京(羽田) (HND)",
+        "route": "札幌(新千歳) ➔ 東京(羽田)",
+        "depTime": "21:00",
+        "arrTime": "22:40",
+        "timeRange": "21:00 - 22:40",
+        "dateJst": "2026-12-10",
+        "status": "Delayed 23:34",
+        "isLive": true,
+        "isLanded": false,
+        "isToday": true
+      },
       "todayFlights": [
         {
           "flightNo": "HD12",
@@ -143,8 +160,8 @@
           "arrTime": "22:40",
           "timeRange": "21:00 - 22:40",
           "dateJst": "2026-12-10",
-          "status": "Estimated dep 21:48",
-          "isLive": false,
+          "status": "Delayed 23:34",
+          "isLive": true,
           "isLanded": false,
           "isToday": true
         }
@@ -163,8 +180,8 @@
           "arrTime": "22:40",
           "timeRange": "21:00 - 22:40",
           "dateJst": "2026-12-10",
-          "status": "Estimated dep 21:48",
-          "isLive": false,
+          "status": "Delayed 23:34",
+          "isLive": true,
           "isLanded": false,
           "isToday": true
         },
@@ -259,13 +276,17 @@
           "isToday": true
         }
       ],
-      "nightStayName": "羽田 (予定)",
+      "nightStayName": "羽田 (確定)",
       "nightStayCode": "HND",
-      "isNightStayConfirmed": false,
+      "isNightStayConfirmed": true,
       "nightStayProbabilities": [
         {
-          "airport": "羽田",
           "code": "HND",
+          "airport": "羽田",
+          "weight": 1,
+          "floored": 100,
+          "remainder": 0,
+          "originalIndex": 0,
           "probability": 100
         }
       ],
@@ -276,7 +297,53 @@
           "planName": "プランA",
           "stayCode": "HND",
           "rank": "本命",
-          "probability": 39,
+          "probability": 42,
+          "routeSummary": "羽田 ➔ 新千歳 ➔ 羽田 ➔ 函館 ➔ 羽田",
+          "flights": [
+            {
+              "step": "第1便",
+              "flightNo": "HD11",
+              "orig": "HND",
+              "dest": "CTS",
+              "route": "東京(羽田) ➔ 札幌(新千歳)",
+              "time": "06:50発 - 08:20着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第2便",
+              "flightNo": "HD16",
+              "orig": "CTS",
+              "dest": "HND",
+              "route": "札幌(新千歳) ➔ 東京(羽田)",
+              "time": "10:20発 - 12:00着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第3便",
+              "flightNo": "HD59",
+              "orig": "HND",
+              "dest": "HKD",
+              "route": "東京(羽田) ➔ 函館",
+              "time": "14:40発 - 16:00着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第4便",
+              "flightNo": "HD60",
+              "orig": "HKD",
+              "dest": "HND",
+              "route": "函館 ➔ 東京(羽田)",
+              "time": "16:45発 - 18:10着",
+              "tag": "FR24履歴予想"
+            }
+          ]
+        },
+        {
+          "planId": "tomorrow-plan-2",
+          "planName": "プランB",
+          "stayCode": "HND",
+          "rank": "候補",
+          "probability": 35,
           "routeSummary": "羽田 ➔ 新千歳 ➔ 羽田 ➔ 函館 ➔ 羽田",
           "flights": [
             {
@@ -318,11 +385,11 @@
           ]
         },
         {
-          "planId": "tomorrow-plan-2",
-          "planName": "プランB",
+          "planId": "tomorrow-plan-3",
+          "planName": "プランC",
           "stayCode": "HND",
           "rank": "候補",
-          "probability": 31,
+          "probability": 23,
           "routeSummary": "羽田 ➔ 新千歳 ➔ 羽田 ➔ 函館 ➔ 羽田",
           "flights": [
             {
@@ -332,52 +399,6 @@
               "dest": "CTS",
               "route": "東京(羽田) ➔ 札幌(新千歳)",
               "time": "08:15発 - 09:45着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第2便",
-              "flightNo": "HD16",
-              "orig": "CTS",
-              "dest": "HND",
-              "route": "札幌(新千歳) ➔ 東京(羽田)",
-              "time": "10:20発 - 12:00着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第3便",
-              "flightNo": "HD59",
-              "orig": "HND",
-              "dest": "HKD",
-              "route": "東京(羽田) ➔ 函館",
-              "time": "14:40発 - 16:00着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第4便",
-              "flightNo": "HD60",
-              "orig": "HKD",
-              "dest": "HND",
-              "route": "函館 ➔ 東京(羽田)",
-              "time": "16:45発 - 18:10着",
-              "tag": "FR24履歴予想"
-            }
-          ]
-        },
-        {
-          "planId": "tomorrow-plan-3",
-          "planName": "プランC",
-          "stayCode": "HND",
-          "rank": "候補",
-          "probability": 30,
-          "routeSummary": "羽田 ➔ 新千歳 ➔ 羽田 ➔ 函館 ➔ 羽田",
-          "flights": [
-            {
-              "step": "第1便",
-              "flightNo": "HD11",
-              "orig": "HND",
-              "dest": "CTS",
-              "route": "東京(羽田) ➔ 札幌(新千歳)",
-              "time": "06:50発 - 08:20着",
               "tag": "FR24履歴予想"
             },
             {
@@ -444,7 +465,7 @@
         "arrTime": "22:45",
         "timeRange": "21:15 - 22:45",
         "dateJst": "2026-12-10",
-        "status": "Delayed 23:18",
+        "status": "Estimated 23:00",
         "isLive": true,
         "isLanded": false,
         "isToday": true
@@ -535,7 +556,7 @@
           "arrTime": "22:45",
           "timeRange": "21:15 - 22:45",
           "dateJst": "2026-12-10",
-          "status": "Delayed 23:18",
+          "status": "Estimated 23:00",
           "isLive": true,
           "isLanded": false,
           "isToday": true
@@ -555,7 +576,7 @@
           "arrTime": "22:45",
           "timeRange": "21:15 - 22:45",
           "dateJst": "2026-12-10",
-          "status": "Delayed 23:18",
+          "status": "Estimated 23:00",
           "isLive": true,
           "isLanded": false,
           "isToday": true
@@ -1679,29 +1700,64 @@
       "name": "ピカチュウジェット NH",
       "aircraftType": "B787-9",
       "color": "#eab308",
-      "currentFlight": null,
-      "latestFlight": {
-        "flightNo": "NH802",
-        "origin": "SIN",
-        "dest": "NRT",
-        "origCode": "SIN",
-        "destCode": "NRT",
-        "originName": "シンガポール (SIN)",
-        "destinationName": "東京(成田) (NRT)",
-        "route": "シンガポール ➔ 東京(成田)",
-        "depTime": "07:35",
-        "arrTime": "14:30",
-        "timeRange": "07:35 - 14:30",
+      "currentFlight": {
+        "flightNo": "NH811",
+        "origin": "NRT",
+        "dest": "HKG",
+        "origCode": "NRT",
+        "destCode": "HKG",
+        "originName": "東京(成田) (NRT)",
+        "destinationName": "香港 (HKG)",
+        "route": "東京(成田) ➔ 香港",
+        "depTime": "18:25",
+        "arrTime": "23:50",
+        "timeRange": "18:25 - 23:50",
         "dateJst": "2026-12-10",
-        "status": "Landed 13:51",
-        "isLive": false,
-        "isLanded": true,
+        "status": "Delayed 01:36",
+        "isLive": true,
+        "isLanded": false,
+        "isToday": true
+      },
+      "latestFlight": {
+        "flightNo": "NH811",
+        "origin": "NRT",
+        "dest": "HKG",
+        "origCode": "NRT",
+        "destCode": "HKG",
+        "originName": "東京(成田) (NRT)",
+        "destinationName": "香港 (HKG)",
+        "route": "東京(成田) ➔ 香港",
+        "depTime": "18:25",
+        "arrTime": "23:50",
+        "timeRange": "18:25 - 23:50",
+        "dateJst": "2026-12-10",
+        "status": "Delayed 01:36",
+        "isLive": true,
+        "isLanded": false,
         "isToday": true
       },
       "rareDomesticAlert": false,
       "todayRareDomesticFlights": [],
       "recentRareDomesticFlights": [],
       "recentFlights": [
+        {
+          "flightNo": "NH811",
+          "origin": "NRT",
+          "dest": "HKG",
+          "origCode": "NRT",
+          "destCode": "HKG",
+          "originName": "東京(成田) (NRT)",
+          "destinationName": "香港 (HKG)",
+          "route": "東京(成田) ➔ 香港",
+          "depTime": "18:25",
+          "arrTime": "23:50",
+          "timeRange": "18:25 - 23:50",
+          "dateJst": "2026-12-10",
+          "status": "Delayed 01:36",
+          "isLive": true,
+          "isLanded": false,
+          "isToday": true
+        },
         {
           "flightNo": "NH802",
           "origin": "SIN",
@@ -1719,6 +1775,23 @@
           "isLive": false,
           "isLanded": true,
           "isToday": true
+        }
+      ],
+      "predictedNextFlights": [
+        {
+          "flightNo": "NH812",
+          "origin": "HKG",
+          "dest": "NRT",
+          "origCode": "HKG",
+          "destCode": "NRT",
+          "route": "香港 ➔ 東京(成田)",
+          "depTime": "01:40",
+          "arrTime": "08:40",
+          "dateJst": "2026-12-11",
+          "isLive": false,
+          "isLanded": false,
+          "isPredicted": true,
+          "predTag": "ローテ予想"
         },
         {
           "flightNo": "NH801",
@@ -1732,46 +1805,12 @@
           "depTime": "18:00",
           "arrTime": "01:45",
           "timeRange": "18:00 - 01:45",
-          "dateJst": "2026-12-09",
+          "dateJst": "2026-12-11",
           "status": "Landed 00:31",
           "isLive": false,
-          "isLanded": true,
-          "isToday": false
-        }
-      ],
-      "predictedNextFlights": [
-        {
-          "flightNo": "NH811",
-          "origin": "NRT",
-          "dest": "HKG",
-          "origCode": "NRT",
-          "destCode": "HKG",
-          "originName": "東京(成田) (NRT)",
-          "destinationName": "香港 (HKG)",
-          "route": "東京(成田) ➔ 香港",
-          "depTime": "18:25",
-          "arrTime": "23:50",
-          "timeRange": "18:25 - 23:50",
-          "dateJst": "2026-12-10",
-          "status": "Unknown",
-          "isLive": false,
           "isLanded": false,
-          "isToday": true,
-          "isPredicted": true,
-          "predTag": "FR24予定"
-        },
-        {
-          "flightNo": "NH812",
-          "origin": "HKG",
-          "dest": "NRT",
-          "origCode": "HKG",
-          "destCode": "NRT",
-          "route": "香港 ➔ 東京(成田)",
-          "depTime": "01:40",
-          "arrTime": "08:40",
-          "dateJst": "2026-12-11",
-          "isLive": false,
-          "isLanded": false,
+          "isToday": false,
+          "count": 1,
           "isPredicted": true,
           "predTag": "ローテ予想"
         }
