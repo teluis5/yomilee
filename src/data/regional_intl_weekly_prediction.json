@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026年12月10日 20:00",
-  "updatedAtIso": "2026-12-10T11:00:31.139Z",
+  "updatedAt": "2026年12月10日 21:00",
+  "updatedAtIso": "2026-12-10T12:00:37.838Z",
   "regionalJets": [
     {
       "id": "rokon-ado",
@@ -18,9 +18,26 @@
         "HND",
         "CTS"
       ],
-      "flightState": "着陸済・駐機中 🟡",
-      "currentLocation": "東京(羽田) (HND)",
-      "currentFlight": null,
+      "flightState": "飛行中 🟢",
+      "currentLocation": "東京(羽田) (HND) ➔ 札幌(新千歳) (CTS)",
+      "currentFlight": {
+        "flightNo": "HD35",
+        "origin": "HND",
+        "dest": "CTS",
+        "origCode": "HND",
+        "destCode": "CTS",
+        "originName": "東京(羽田) (HND)",
+        "destinationName": "札幌(新千歳) (CTS)",
+        "route": "東京(羽田) ➔ 札幌(新千歳)",
+        "depTime": "18:50",
+        "arrTime": "20:20",
+        "timeRange": "18:50 - 20:20",
+        "dateJst": "2026-12-10",
+        "status": "Delayed 21:10",
+        "isLive": true,
+        "isLanded": false,
+        "isToday": true
+      },
       "todayFlights": [
         {
           "flightNo": "HD12",
@@ -125,8 +142,8 @@
           "arrTime": "20:20",
           "timeRange": "18:50 - 20:20",
           "dateJst": "2026-12-10",
-          "status": "Estimated dep 19:51",
-          "isLive": false,
+          "status": "Delayed 21:10",
+          "isLive": true,
           "isLanded": false,
           "isToday": true
         }
@@ -145,8 +162,8 @@
           "arrTime": "20:20",
           "timeRange": "18:50 - 20:20",
           "dateJst": "2026-12-10",
-          "status": "Estimated dep 19:51",
-          "isLive": false,
+          "status": "Delayed 21:10",
+          "isLive": true,
           "isLanded": false,
           "isToday": true
         },
@@ -241,14 +258,27 @@
           "isToday": true
         }
       ],
-      "nightStayName": "新千歳 (予定)",
+      "nightStayName": "新千歳 (54%)",
       "nightStayCode": "CTS",
       "isNightStayConfirmed": false,
       "nightStayProbabilities": [
         {
-          "airport": "新千歳",
           "code": "CTS",
-          "probability": 100
+          "airport": "新千歳",
+          "weight": 2.6,
+          "floored": 54,
+          "remainder": 0.1666666666666643,
+          "originalIndex": 0,
+          "probability": 54
+        },
+        {
+          "code": "HND",
+          "airport": "羽田",
+          "weight": 2.2,
+          "floored": 46,
+          "remainder": 0.8333333333333286,
+          "originalIndex": 1,
+          "probability": 46
         }
       ],
       "tomorrowDate": "2026-12-11",
@@ -258,7 +288,7 @@
           "planName": "プランA",
           "stayCode": "HND",
           "rank": "本命",
-          "probability": 57,
+          "probability": 51,
           "routeSummary": "新千歳 ➔ 羽田 ➔ 函館 ➔ 羽田",
           "flights": [
             {
@@ -295,7 +325,53 @@
           "planName": "プランB",
           "stayCode": "HND",
           "rank": "候補",
-          "probability": 25,
+          "probability": 26,
+          "routeSummary": "羽田 ➔ 新千歳 ➔ 羽田 ➔ 函館 ➔ 羽田",
+          "flights": [
+            {
+              "step": "第1便",
+              "flightNo": "HD19",
+              "orig": "HND",
+              "dest": "CTS",
+              "route": "東京(羽田) ➔ 札幌(新千歳)",
+              "time": "10:15発 - 11:45着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第2便",
+              "flightNo": "HD20",
+              "orig": "CTS",
+              "dest": "HND",
+              "route": "札幌(新千歳) ➔ 東京(羽田)",
+              "time": "12:20発 - 14:00着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第3便",
+              "flightNo": "HD59",
+              "orig": "HND",
+              "dest": "HKD",
+              "route": "東京(羽田) ➔ 函館",
+              "time": "14:40発 - 16:00着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第4便",
+              "flightNo": "HD60",
+              "orig": "HKD",
+              "dest": "HND",
+              "route": "函館 ➔ 東京(羽田)",
+              "time": "16:45発 - 18:10着",
+              "tag": "FR24履歴予想"
+            }
+          ]
+        },
+        {
+          "planId": "tomorrow-plan-3",
+          "planName": "プランC",
+          "stayCode": "HND",
+          "rank": "候補",
+          "probability": 23,
           "routeSummary": "新千歳 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 函館 ➔ 羽田",
           "flights": [
             {
@@ -344,52 +420,6 @@
               "tag": "FR24履歴予想"
             }
           ]
-        },
-        {
-          "planId": "tomorrow-plan-3",
-          "planName": "プランC",
-          "stayCode": "AKJ",
-          "rank": "候補",
-          "probability": 18,
-          "routeSummary": "新千歳 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 旭川",
-          "flights": [
-            {
-              "step": "第1便",
-              "flightNo": "HD14",
-              "orig": "CTS",
-              "dest": "HND",
-              "route": "札幌(新千歳) ➔ 東京(羽田)",
-              "time": "09:00発 - 10:35着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第2便",
-              "flightNo": "HD23",
-              "orig": "HND",
-              "dest": "CTS",
-              "route": "東京(羽田) ➔ 札幌(新千歳)",
-              "time": "12:50発 - 14:25着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第3便",
-              "flightNo": "HD26",
-              "orig": "CTS",
-              "dest": "HND",
-              "route": "札幌(新千歳) ➔ 東京(羽田)",
-              "time": "15:00発 - 16:40着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第4便",
-              "flightNo": "HD87",
-              "orig": "HND",
-              "dest": "AKJ",
-              "route": "東京(羽田) ➔ 旭川",
-              "time": "17:15発 - 18:50着",
-              "tag": "FR24履歴予想"
-            }
-          ]
         }
       ]
     },
@@ -411,26 +441,9 @@
         "UKB",
         "FUK"
       ],
-      "flightState": "飛行中 🟢",
-      "currentLocation": "東京(羽田) (HND) ➔ 福岡 (FUK)",
-      "currentFlight": {
-        "flightNo": "BC25",
-        "origin": "HND",
-        "dest": "FUK",
-        "origCode": "HND",
-        "destCode": "FUK",
-        "originName": "東京(羽田) (HND)",
-        "destinationName": "福岡 (FUK)",
-        "route": "東京(羽田) ➔ 福岡",
-        "depTime": "18:25",
-        "arrTime": "20:35",
-        "timeRange": "18:25 - 20:35",
-        "dateJst": "2026-12-10",
-        "status": "Estimated 20:40",
-        "isLive": true,
-        "isLanded": false,
-        "isToday": true
-      },
+      "flightState": "着陸済・駐機中 🟡",
+      "currentLocation": "福岡 (FUK)",
+      "currentFlight": null,
       "todayFlights": [
         {
           "flightNo": "BC511",
@@ -499,9 +512,9 @@
           "arrTime": "20:35",
           "timeRange": "18:25 - 20:35",
           "dateJst": "2026-12-10",
-          "status": "Estimated 20:40",
-          "isLive": true,
-          "isLanded": false,
+          "status": "Landed 20:43",
+          "isLive": false,
+          "isLanded": true,
           "isToday": true
         }
       ],
@@ -519,9 +532,9 @@
           "arrTime": "20:35",
           "timeRange": "18:25 - 20:35",
           "dateJst": "2026-12-10",
-          "status": "Estimated 20:40",
-          "isLive": true,
-          "isLanded": false,
+          "status": "Landed 20:43",
+          "isLive": false,
+          "isLanded": true,
           "isToday": true
         },
         {
@@ -786,7 +799,7 @@
         "arrTime": "20:55",
         "timeRange": "19:15 - 20:55",
         "dateJst": "2026-12-10",
-        "status": "Delayed 21:12",
+        "status": "Estimated 21:10",
         "isLive": true,
         "isLanded": false,
         "isToday": true
@@ -895,7 +908,7 @@
           "arrTime": "20:55",
           "timeRange": "19:15 - 20:55",
           "dateJst": "2026-12-10",
-          "status": "Delayed 21:12",
+          "status": "Estimated 21:10",
           "isLive": true,
           "isLanded": false,
           "isToday": true
@@ -915,7 +928,7 @@
           "arrTime": "20:55",
           "timeRange": "19:15 - 20:55",
           "dateJst": "2026-12-10",
-          "status": "Delayed 21:12",
+          "status": "Estimated 21:10",
           "isLive": true,
           "isLanded": false,
           "isToday": true
@@ -1011,9 +1024,9 @@
           "isToday": true
         }
       ],
-      "nightStayName": "福岡 (100%)",
+      "nightStayName": "福岡 (確定)",
       "nightStayCode": "FUK",
-      "isNightStayConfirmed": false,
+      "isNightStayConfirmed": true,
       "nightStayProbabilities": [
         {
           "code": "FUK",
@@ -1172,7 +1185,7 @@
         "arrTime": "20:35",
         "timeRange": "19:05 - 20:35",
         "dateJst": "2026-12-10",
-        "status": "Delayed 21:17",
+        "status": "Delayed 21:19",
         "isLive": true,
         "isLanded": false,
         "isToday": true
@@ -1299,7 +1312,7 @@
           "arrTime": "20:35",
           "timeRange": "19:05 - 20:35",
           "dateJst": "2026-12-10",
-          "status": "Delayed 21:17",
+          "status": "Delayed 21:19",
           "isLive": true,
           "isLanded": false,
           "isToday": true
@@ -1319,7 +1332,7 @@
           "arrTime": "20:35",
           "timeRange": "19:05 - 20:35",
           "dateJst": "2026-12-10",
-          "status": "Delayed 21:17",
+          "status": "Delayed 21:19",
           "isLive": true,
           "isLanded": false,
           "isToday": true
@@ -1760,7 +1773,7 @@
           "arrTime": "23:50",
           "timeRange": "18:25 - 23:50",
           "dateJst": "2026-12-10",
-          "status": "Estimated dep 21:00",
+          "status": "Estimated dep 21:35",
           "isLive": false,
           "isLanded": false,
           "isToday": true,
@@ -1803,7 +1816,7 @@
         "arrTime": "22:20",
         "timeRange": "10:25 - 22:20",
         "dateJst": "2026-12-10",
-        "status": "Estimated 06:50",
+        "status": "Estimated 06:49",
         "isLive": true,
         "isLanded": false,
         "isToday": true
@@ -1821,7 +1834,7 @@
         "arrTime": "22:20",
         "timeRange": "10:25 - 22:20",
         "dateJst": "2026-12-10",
-        "status": "Estimated 06:50",
+        "status": "Estimated 06:49",
         "isLive": true,
         "isLanded": false,
         "isToday": true
@@ -1843,7 +1856,7 @@
           "arrTime": "22:20",
           "timeRange": "10:25 - 22:20",
           "dateJst": "2026-12-10",
-          "status": "Estimated 06:50",
+          "status": "Estimated 06:49",
           "isLive": true,
           "isLanded": false,
           "isToday": true
