@@ -6,6 +6,10 @@ interface Option { label: string; amazonAsin?: string; rakutenUrl?: string; }
 interface Props { title: string; imageUrl?: string; imageAlt?: string; description?: string; options: Option[]; optionLabel?: string; }
 const { title, imageUrl, imageAlt = title, description, options, optionLabel = '種類から選ぶ' } = Astro.props;
 const rakutenId = '5a39a069.732141c2.5a39a06a.f9ab64de';
+const amazonLink = (asin: string) => {
+  const encodedAsin = encodeURIComponent(asin);
+  return `https://www.amazon.co.jp/dp/${encodedAsin}?tag=teluis-22`;
+};
 const rakutenLink = (url: string) => url.includes('hb.afl.rakuten.co.jp') ? url : `https://hb.afl.rakuten.co.jp/hgc/${rakutenId}/?pc=${encodeURIComponent(url)}&m=${encodeURIComponent(url)}`;
 ---
 <section class="variant-product not-prose" aria-label={title}>
@@ -21,7 +25,7 @@ const rakutenLink = (url: string) => url.includes('hb.afl.rakuten.co.jp') ? url 
         <li>
           <span class="option-name">{option.label}</span>
           <span class="shops">
-            {option.amazonAsin && <a class="amazon" href={`https://www.amazon.co.jp/dp/${encodeURIComponent(option.amazonAsin)}?tag=teluis-22`} aria-label={`${option.label}をAmazonで見る`} target="_blank" rel="sponsored noopener noreferrer">Amazon</a>}
+            {option.amazonAsin && <a class="amazon" href={amazonLink(option.amazonAsin)} aria-label={`${option.label}をAmazonで見る`} target="_blank" rel="sponsored noopener noreferrer">Amazon</a>}
             {option.rakutenUrl && <a class="rakuten" href={rakutenLink(option.rakutenUrl)} aria-label={`${option.label}を楽天市場で見る`} target="_blank" rel="sponsored noopener noreferrer">楽天市場</a>}
           </span>
         </li>

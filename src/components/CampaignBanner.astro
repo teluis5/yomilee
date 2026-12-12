@@ -44,8 +44,9 @@ function getRakutenUrl(rawUrl: string) {
   return `https://hb.afl.rakuten.co.jp/hgc/${RAKUTEN_AFF_ID}/?pc=${enc}&m=${enc}`;
 }
 
+const rawUrl = (initialProvider === 'rakuten' && initialData?.url) || 'https://event.rakuten.co.jp/campaign/point-up/marathon/';
 const initialUrl = customUrl || (initialProvider === 'rakuten'
-  ? (initialData ? getRakutenUrl(initialData.url) : getRakutenUrl('https://event.rakuten.co.jp/campaign/point-up/marathon/'))
+  ? getRakutenUrl(rawUrl)
   : `https://www.amazon.co.jp/gp/goldbox?tag=${AMAZON_TAG}`);
 
 const initialBadge = initialProvider === 'rakuten' ? (initialData?.badge || 'ポイントアップ') : 'Amazon';
