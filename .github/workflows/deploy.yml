@@ -53,6 +53,69 @@ jobs:
                   file.write_bytes(healed.encode('utf-8'))
                   print(f'::notice file={file}::Repaired escaped MDX attribute quotes for this build')
           PY
+      - name: Check Affiliate Links
+        env:
+          RAKUTEN_AFFILIATE_ID: ${{ vars.RAKUTEN_AFFILIATE_ID || '5a39a069.732141c2.5a39a06a.f9ab64de' }}
+          AMAZON_TAG: ${{ vars.AMAZON_TAG || 'teluis-22' }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const rakutenId = process.env.RAKUTEN_AFFILIATE_ID;
+            const amazonTag = process.env.AMAZON_TAG;
+            const allowedExtra = new Set(["59996df7.62348333.59996df9.f8832ab8"]);
+            const files = [];
+            (function walk(dir) {
+              if (!fs.existsSync(dir)) return;
+              for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+                if (["node_modules", ".git", "dist"].includes(e.name)) continue;
+                const p = path.join(dir, e.name);
+                if (e.isDirectory()) walk(p);
+                else if (/\.(md|mdx|astro)$/i.test(e.name)) files.push(p);
+              }
+            })("src");
+            let errs = 0;
+            for (const f of files) {
+              const lines = fs.readFileSync(f, "utf8").split(/\r?\n/);
+              lines.forEach((line, idx) => {
+                const t = line.trim();
+                if (t.startsWith("//") || t.startsWith("#") || t.startsWith("<!--")) return;
+                for (const m of line.matchAll(/hb\.afl\.rakuten\.co\.jp\/(?:hgc|ichiba)\/([a-zA-Z0-9.]+)/g)) {
+                  if (m[1] !== rakutenId && !allowedExtra.has(m[1])) {
+                    console.error(`${f}:${idx + 1}: 古い楽天ID (${m[1]} != ${rakutenId})`);
+                    errs++;
+                  }
+                }
+                for (const m of line.matchAll(/rakuten_affiliateId=([a-zA-Z0-9.]+)/g)) {
+                  if (m[1] !== rakutenId && !allowedExtra.has(m[1])) {
+                    console.error(`${f}:${idx + 1}: 古い楽天ウィジェットID (${m[1]} != ${rakutenId})`);
+                    errs++;
+                  }
+                }
+                if (!/(?:rakutenUrl|rawUrl|searchUrl|baseUrl)\s*[:=]/.test(line)) {
+                  for (const m of line.matchAll(/https?:\/\/[a-zA-Z0-9.-]*rakuten\.co\.jp[^\s"\x27)\]>}]+/g)) {
+                    const u = m[0];
+                    if (/hb\.afl\.rakuten\.co\.jp|static\.affiliate\.rakuten\.co\.jp|img\.travel\.rakuten\.co\.jp|thumbnail\.image\.rakuten\.co\.jp|image\.rakuten\.co\.jp/.test(u)) continue;
+                    if (!line.includes("encodeURIComponent")) {
+                      console.error(`${f}:${idx + 1}: 非アフィリエイト楽天リンク -> ${u}`);
+                      errs++;
+                    }
+                  }
+                }
+                if (!/(?:amazonUrl)\s*[:=]/.test(line)) {
+                  for (const m of line.matchAll(/https?:\/\/(?:www\.)?amazon\.co\.jp[^\s"\x27)\]>]+/g)) {
+                    const u = m[0];
+                    if (!u.includes(`tag=${amazonTag}`) && !u.includes("tag=${")) {
+                      console.error(`${f}:${idx + 1}: タグなしAmazonリンク -> ${u}`);
+                      errs++;
+                    }
+                  }
+                }
+              });
+            }
+            if (errs > 0) { console.error(`計 ${errs} 件の不備を検出`); process.exit(1); }
+            console.log(`✅ ${files.length} ファイルのアフィリエイトリンク検査に合格`);
+          '
       - name: Install, build, and upload your site
         uses: withastro/action@v3
         with:
