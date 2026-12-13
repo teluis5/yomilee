@@ -1,0 +1,121 @@
+---
+import Layout from '../../../../layouts/BlogPost.astro';
+
+const title = '名探偵津田の配信ガイド｜見る順番・U-NEXT各話・TVerの期限';
+const description = '水曜日のダウンタウン「名探偵津田」の配信ガイド。第1弾から第5話までの見る順番とU-NEXTの各放送回への直リンクを一覧に。長袖SP、オールスター感謝祭、倉田SPの位置づけと、TVerの無料配信期限も確認できます。';
+const checked = '2026-12-13';
+const tverEnd = '2027-01-20T23:59:00+09:00';
+const tverEndLabel = '2027年1月20日（水）23:59まで';
+const latest = {
+	id: 'episode-5-part-1',
+	name: '第5話 海を渡った漢と血塗られたごいごいすー 前編',
+	date: '2026-12-09',
+	number: '#478',
+	unext: 'SID0088697/ED00870040',
+	tver: 'epxzwz1a6q',
+};
+
+const episodes = [
+	{ id: 'episode-1', name: '第1弾', date: '2023-01-25', number: '#320', unext: 'SID0159241/ED00596810' },
+	{ id: 'episode-2-part-1', name: '第2弾 前編', date: '2023-11-08', number: '#354', unext: 'SID0159241/ED00596845' },
+	{ id: 'episode-2-part-2', name: '第2弾 完結編', date: '2023-11-15', number: '#355', unext: 'SID0159241/ED00596846' },
+	{ id: 'episode-3-part-1', name: '第3話 前編', date: '2024-12-11', number: '#401', unext: 'SID0246771/ED00734759' },
+	{ id: 'episode-3-part-2', name: '第3話 怪盗vs名探偵〜狙われた白鳥の歌〜', date: '2024-12-18', number: '#SP', unext: 'SID0246771/ED00734760', tver: 'epyq7ol6k5' },
+	{ id: 'long-sleeves', name: '長袖SP', date: '2025-12-03', number: '#443', unext: 'SID0328066/ED00864733', note: '第3話の未公開シーンを含む番外編。' },
+	{ id: 'episode-4-part-1', name: '第4話 電気じかけの罠と100年の祈り 前編', date: '2025-12-17', number: '#SP', unext: 'SID0328066/ED00864734' },
+	{ id: 'episode-4-part-2', name: '第4話 電気じかけの罠と100年の祈り 後編', date: '2025-12-24', number: '#SP', unext: 'SID0328066/ED00864735' },
+	{ id: 'all-star', name: 'オールスター感謝祭’26秋', date: '2026-10-10', unext: 'SID0321848/ED00855164', note: '第5話の導入。感謝祭の名探偵津田パートが開きます。' },
+	{ id: 'kurata', name: '特別編 プロデューサー倉田SP', date: '2026-12-02', number: '#477', unext: 'SID0088697/ED00868204', tver: 'eph2z3n6dp' },
+	latest,
+];
+
+const formatDate = (date: string) => date.replace(/^(\d{4})-(\d{2})-(\d{2})$/, (_, year, month, day) => `${year}年${Number(month)}月${Number(day)}日`);
+const unextUrl = (id: string) => `https://video.unext.jp/episode/${id}`;
+const tverUrl = (id: string) => `https://tver.jp/episodes/${id}`;
+---
+
+<Layout title={title} description={description} pubDate={new Date(checked)}>
+	<div class="watch-guide">
+		<p>『水曜日のダウンタウン』の名探偵津田は、第1弾から放送順に見ると話を追いやすくなります。第5話から見るなら、先に<a href="#all-star">オールスター感謝祭の導入</a>を見ておくと、事件の発端がわかります。</p>
+
+		<section class="latest" aria-labelledby="latest-title">
+			<h2 id="latest-title">第5話前編の見逃し配信</h2>
+			<p>TVerは無料で、配信情報では <time datetime={tverEnd}>{tverEndLabel}</time>。続きは12月16日（水）21時からの<a href="https://www.tbs.co.jp/tv/20261216_C9A2.html">2時間スペシャル</a>で放送予定です。</p>
+			<div class="watch-links">
+				<a class="watch-link primary" href={tverUrl(latest.tver)}>TVerで第5話前編を見る</a>
+				<a class="watch-link" href={unextUrl(latest.unext)}>U-NEXTで第5話前編を見る</a>
+			</div>
+		</section>
+
+		<section aria-labelledby="watch-order">
+			<h2 id="watch-order">名探偵津田の見る順番とU-NEXT各話リンク</h2>
+			<p>本編と関連する特別編を初回放送順に並べました。U-NEXTは月額プランの見放題で、各回に直接進めます。第1弾をアプリで探すときは、放送回番号の <strong>#320</strong> が目印です。</p>
+			<ol class="episode-list" role="list">
+				{episodes.map((episode) => (
+					<li id={episode.id} class="episode">
+						<div>
+							<h3>{episode.name}</h3>
+							<p class="episode-meta"><time datetime={episode.date}>{formatDate(episode.date)}</time> 放送{episode.number && <> · {episode.number}</>}</p>
+							{episode.note && <p class="episode-note">{episode.note}</p>}
+						</div>
+						<div class="watch-links">
+							<a class="watch-link" href={unextUrl(episode.unext)} aria-label={`U-NEXTで${episode.name}を見る`}>U-NEXTで見る</a>
+							{episode.tver && <a class="watch-link" href={tverUrl(episode.tver)} aria-label={`TVerで${episode.name}を確認する`}>TVerで確認</a>}
+						</div>
+					</li>
+				))}
+			</ol>
+		</section>
+
+		<section aria-labelledby="free-streaming">
+			<h2 id="free-streaming">TVerの無料配信はいつまで？</h2>
+			<ul>
+				<li><a href={tverUrl(latest.tver)}>第5話 前編</a>と<a href={tverUrl('eph2z3n6dp')}>倉田SP</a>は、配信情報では <time datetime={tverEnd}>{tverEndLabel}</time>です。</li>
+				<li>第1弾〜第4話の本編7放送回は、12月上旬に期間限定の再配信が報じられました。各回の終了日時は確認できていません。最新の配信は<a href="https://tver.jp/series/srf5mcrw4o">TVerの番組ページ</a>で確認できます。</li>
+				<li>長袖SPと感謝祭の導入は、現在のTVer無料配信を確認できていません。感謝祭の導入はU-NEXTの配信情報では2026年12月18日（金）23:59までです。</li>
+			</ul>
+			<p class="sources">配信情報の確認日 <time datetime={checked}>{formatDate(checked)}</time>。配信期間は変更される場合があります。</p>
+			<p class="sources">参照 <a href="https://www.video.unext.jp/po2/suiyobinodowntown">U-NEXT公式特集</a>・<a href="https://www.tbs.co.jp/tv/20261209_C8B0.html">TBSの第5話放送情報</a>・<a href="https://x.com/wed_downtown/status/2130663629909540933">番組公式Xの告知</a>・<a href="https://myboxmovie.com/station/tbs/variety/">第5話前編と倉田SPの配信期限</a>・<a href="https://vod.app-liv.jp/archive/163311/">過去回と感謝祭の配信情報</a></p>
+		</section>
+	</div>
+</Layout>
+
+<style>
+	.watch-guide { display: grid; gap: 1.5rem; }
+	.watch-guide section { min-width: 0; }
+	.latest {
+		background: var(--bg-secondary, #f5f7fb);
+		border: 1px solid var(--border-color, #d5dce6);
+		border-radius: 0.875rem;
+		padding: 1rem 1.125rem;
+	}
+	.latest h2 { margin-block-start: 0; }
+	.episode-list { list-style: none; padding: 0; margin: 1rem 0 0; }
+	.episode {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.625rem 1rem;
+		padding: 0.875rem 0;
+		border-bottom: 1px solid var(--border-color, #d5dce6);
+		scroll-margin-top: 6rem;
+	}
+	.episode h3 { margin: 0; font-size: 1rem; }
+	.episode > div:first-child { flex: 1 1 15rem; }
+	.episode .episode-meta, .episode .episode-note { margin: 0.25rem 0 0; font-size: 0.875rem; }
+	.watch-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+	.watch-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0.375rem 0.75rem;
+		border-radius: 0.5rem;
+		border: 1px solid currentColor;
+		font-size: 0.875rem;
+		font-weight: 650;
+	}
+	.watch-link.primary { background: #24416c; border-color: #24416c; color: #fff; }
+	.watch-link:focus-visible { outline: 2px solid var(--text-main, #172132); outline-offset: 3px; }
+	.sources { font-size: 0.875rem; }
+</style>
