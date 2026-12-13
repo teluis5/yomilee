@@ -1,0 +1,90 @@
+---
+import Layout from '../../../layouts/BlogPost.astro';
+import { checkedDate, guides, seriesIndex, seriesPath, tverSeriesUrl, unextFeature } from '../../../data/suidow-series';
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+
+export const getStaticPaths = (() => guides.map((guide) => ({
+	params: { series: guide.slug },
+	props: { guide },
+}))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { guide } = Astro.props;
+const title = `${guide.name}の配信ガイド｜見る順番とU-NEXT各話リンク`;
+const description = `『水曜日のダウンタウン』の「${guide.name}」はどこで見られる？${guide.summary}放送順、U-NEXTの番組内の回番号と各話への直リンク、TVerの無料配信を確認する方法をまとめました。`;
+const formatDate = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long', timeZone: 'Asia/Tokyo' });
+---
+
+<Layout title={title} description={description} pubDate={new Date(checkedDate)}>
+	<p><a href="/site/tv/">水曜日のダウンタウンのシリーズ一覧</a></p>
+	<p>{guide.intro}</p>
+
+	<section aria-labelledby="episodes-heading">
+		<h2 id="episodes-heading">{guide.name}の見る順番と配信リンク</h2>
+		<p>各リンクは、企画を含むU-NEXTの放送回に直接つながります。ほかの企画が同じ放送回に入っている場合もあります。</p>
+		{guide.slug === 'electric-chair-game' && (
+			<p>2025年11月26日の劇団ひとり対津田篤宏は、<a href={seriesPath('meitantei-tsuda') + '#episode-4-part-1'}>名探偵津田 第4話</a>にもつながる回です。</p>
+		)}
+		{guide.groups.map((group) => (
+			<div class="episode-group">
+				<h3>{group.title}</h3>
+				<ol class="episodes" role="list">
+					{group.episodes.map((episode) => (
+						<li class="episode" id={episode.unext.split('/')[1].toLowerCase()}>
+							<div>
+								<strong>{episode.name}</strong>
+								<p class="broadcast"><time datetime={episode.date}>{formatDate.format(new Date(episode.date))}</time>放送 · {episode.number}</p>
+							</div>
+							<a class="watch" href={`https://video.unext.jp/episode/${episode.unext}`} aria-label={`U-NEXTで${guide.name} ${episode.name}を見る`}>U-NEXTで見る</a>
+						</li>
+					))}
+				</ol>
+			</div>
+		))}
+	</section>
+
+	<section aria-labelledby="tver-heading">
+		<h2 id="tver-heading">TVerの無料配信</h2>
+		<p><time datetime={checkedDate}>{formatDate.format(new Date(checkedDate))}</time>時点で、掲載回のTVer無料配信と終了日時は確認できていません。期間限定で再配信される場合があるので、<a href={tverSeriesUrl}>TVerの番組ページ</a>で最新情報を確認できます。</p>
+		<p class="sources">参照 <a href={unextFeature}>U-NEXT公式特集</a>・<a href={guide.source.url}>{guide.source.label}</a></p>
+	</section>
+
+	<nav aria-label="水曜日のダウンタウンのほかのシリーズ">
+		<h2>ほかのシリーズを見る</h2>
+		<ul>
+			{seriesIndex.filter((series) => series.slug !== guide.slug).map((series) => (
+				<li><a href={seriesPath(series.slug)}>{series.name}</a></li>
+			))}
+		</ul>
+	</nav>
+</Layout>
+
+<style>
+	.episodes { list-style: none; padding: 0; margin: 0; }
+	.episode {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 1rem;
+		padding: 0.75rem 0;
+		margin: 0;
+		border-bottom: 1px solid var(--border-color, #d5dce6);
+		scroll-margin-top: 6rem;
+	}
+	.episode > div { flex: 1 1 13rem; }
+	.episode strong { background: none; }
+	.episode .broadcast { margin: 0.125rem 0 0; font-size: 0.875rem; }
+	.watch {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0.25rem 0.75rem;
+		border: 1px solid currentColor;
+		border-radius: 0.5rem;
+		font-size: 0.875rem;
+		font-weight: 650;
+	}
+	.watch:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+	.sources { font-size: 0.875rem; }
+</style>

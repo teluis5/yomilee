@@ -1,0 +1,60 @@
+---
+import Layout from '../../../layouts/BlogPost.astro';
+import { checkedDate, seriesIndex, seriesPath, tverSeriesUrl, unextFeature } from '../../../data/suidow-series';
+
+const title = '水曜日のダウンタウンのシリーズ別配信ガイド';
+const description = '水曜日のダウンタウンの人気シリーズを企画別に探せる配信ガイド。名探偵津田、電気イスゲーム、モンスターハウス、モンスターアイドル、モンスターラブの見る順番とU-NEXTの各話リンクをまとめました。';
+---
+
+<Layout title={title} description={description} pubDate={new Date(checkedDate)}>
+	<p>『水曜日のダウンタウン』で見返したい企画を選んでください。各ガイドに見る順番、初回放送日、U-NEXTの該当回へのリンクを載せています。</p>
+
+	<section aria-labelledby="series-heading">
+		<h2 id="series-heading">シリーズから探す</h2>
+		<ul class="series-directory" role="list">
+			{seriesIndex.map((series) => (
+				<li>
+					<a class="series-card" href={seriesPath(series.slug)}>
+						<span class="series-name">{series.name}</span>
+						<span class="series-summary">{series.summary}</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	</section>
+
+	<section aria-labelledby="streaming-heading">
+		<h2 id="streaming-heading">過去回と見逃し配信</h2>
+		<p>U-NEXTでは、掲載している過去回を月額プランの見放題で視聴できます。TVerでは最新回や一部の過去回が期間限定で無料配信されます。</p>
+		<ul>
+			<li><a href={tverSeriesUrl}>TVerで現在の無料配信を確認する</a></li>
+			<li><a href={unextFeature}>U-NEXTの『水曜日のダウンタウン』公式特集</a></li>
+		</ul>
+	</section>
+</Layout>
+
+<style>
+	.series-directory {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+		gap: 0.75rem;
+		list-style: none;
+		margin: 1rem 0 1.75rem;
+		padding: 0;
+	}
+	.series-directory li { margin: 0; min-width: 0; }
+	.series-card {
+		display: grid;
+		align-content: start;
+		gap: 0.375rem;
+		box-sizing: border-box;
+		height: 100%;
+		padding: 0.875rem 1rem;
+		border: 1px solid var(--border-color, #d5dce6);
+		border-radius: 0.75rem;
+		text-decoration: none;
+	}
+	.series-card:hover, .series-card:focus-visible { border-color: currentColor; }
+	.series-name { font-weight: 750; text-decoration: underline; text-underline-offset: 0.2em; }
+	.series-summary { color: var(--text-main, #172132); font-size: 0.875rem; }
+</style>
