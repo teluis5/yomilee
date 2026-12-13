@@ -1,0 +1,21 @@
+---
+import { formatCatalogDate, seriesAnchor, seriesByEpisode, watchUrl, type CatalogEpisode } from '../data/crazyjourney-catalog';
+
+interface Props { episode: CatalogEpisode; showSeries?: boolean; }
+const { episode, showSeries = false } = Astro.props;
+const groups = showSeries ? seriesByEpisode.get(episode.id) ?? [] : [];
+const date = formatCatalogDate(episode.date);
+---
+<li class="catalog-episode" data-catalog-item={showSeries ? '' : undefined}>
+	<div>
+		<p class="air-date"><time datetime={episode.date}>{date}</time>{episode.number && <span>{episode.number}</span>}</p>
+		<p class="episode-title">{episode.title}</p>
+		{episode.description && <p class="episode-description">{episode.description}</p>}
+		{groups.length > 0 && <ul class="episode-series" aria-label="出演者・テーマ" role="list">{groups.map((series) => <li><a href={seriesAnchor(series.slug)}>{series.title}</a></li>)}</ul>}
+	</div>
+	<a class="watch" href={watchUrl(episode)} aria-label={`${date} ${episode.title}をU-NEXTで見る`}>U-NEXTで見る</a>
+</li>
+<style>
+.catalog-episode{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.35rem 1rem;margin:0;padding-block:.75rem;border-bottom:1px solid var(--border-color,#d5dce6)}
+.catalog-episode[hidden]{display:none}.catalog-episode>div{flex:1 1 17rem;min-width:0}p{margin:0;overflow-wrap:anywhere}.air-date,.episode-description{font-size:.875rem}.air-date span{margin-inline-start:.5em}.episode-title{font-weight:650}.episode-description{margin-block-start:.25rem}.episode-series{display:flex;flex-wrap:wrap;gap:.2rem .8rem;margin:.2rem 0 0;padding:0;list-style:none;font-size:.875rem}.episode-series li{margin:0}.watch{display:inline-flex;align-items:center;min-height:44px;padding-inline:.65rem;border:1px solid currentColor;border-radius:.45rem;font-size:.875rem;font-weight:650}
+</style>

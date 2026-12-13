@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../layouts/BlogPost.astro';
 import { checkedDate, suidowHubPath } from '../../../data/suidow-series';
+import { catalog as crazyJourneyCatalog, catalogPath as crazyJourneyCatalogPath, catalogSeriesPath as crazyJourneySeriesPath } from '../../../data/crazyjourney-catalog';
 
 const title = 'テレビ配信ガイド';
 const description = 'テレビ番組ごとの配信ガイド。水曜日のダウンタウンの名探偵津田、国道ラーメンマラソン、電気イスゲームなどを、見る順番やU-NEXTのリンクから探せます。';
@@ -11,7 +12,13 @@ const description = 'テレビ番組ごとの配信ガイド。水曜日のダ�
 		<h2 id="suidow-heading"><a href={suidowHubPath}>水曜日のダウンタウン 配信ハブ</a></h2>
 		<p>名探偵津田、国道ラーメンマラソン、マスクマン旅など、見返したい企画をジャンルから探せます。各企画の見る順番、放送日、U-NEXTへの直リンクを掲載しています。</p>
 	</section>
-</Layout>
+	<section class="program" aria-labelledby="crazy-journey-heading">
+		<h2 id="crazy-journey-heading"><a href="/site/tv/crazy-journey/">クレイジージャーニー 配信ガイド</a></h2>
+		<p>世界を旅するジャーニーと、気になるテーマからU-NEXTの配信回を探せます。</p>
+		<p><a href={crazyJourneyCatalogPath}>配信回一覧（{crazyJourneyCatalog.episodes.length}件）</a> · <a href={crazyJourneySeriesPath}>出演者・テーマ別一覧（{crazyJourneyCatalog.series.length}分類）</a></p>
+	</section>
+
+	</Layout>
 
 <style>
 	.program {

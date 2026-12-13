@@ -1,0 +1,29 @@
+---
+import Layout from '../../../../layouts/BlogPost.astro';
+import CatalogEpisode from '../../../../components/CrazyJourneyCatalogEpisode.astro';
+import CatalogSearch from '../../../../components/CrazyJourneyCatalogSearch.astro';
+import { catalog, catalogSeriesPath, formatCatalogDate } from '../../../../data/crazyjourney-catalog';
+const title = 'クレイジージャーニー全配信回一覧｜出演者・テーマ検索';
+const description = 'U-NEXTで配信中のクレイジージャーニー全83回を検索。放送日、出演者、テーマから探して各話へ直リンクできます。';
+const byYear = new Map<string, typeof catalog.episodes>();
+for (const episode of catalog.episodes.toReversed()) {
+	const year = episode.date.slice(0, 4);
+	const list = byYear.get(year) ?? [];
+	list.push(episode);
+	byYear.set(year, list);
+}
+---
+<Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
+	<p><a href="/site/tv/crazy-journey/">クレイジージャーニー配信ガイド</a> · <a href={catalogSeriesPath}>出演者・テーマ別</a></p>
+	<p>U-NEXTの公式一覧で確認できた{catalog.episodes.length}件を、放送日の新しい順に掲載しています。出演者・テーマ名でも探せます。</p>
+	<nav aria-label="放送年から探す"><ul role="list" class="year-nav">{[...byYear.keys()].map((year)=><li><a href={`#year-${year}`}>{year}年</a></li>)}</ul></nav>
+	<div data-catalog>
+		<CatalogSearch label="配信回を検索" placeholder="例：丸山ゴンザレス、佐藤健寿、アマゾン" unit="件" />
+		{[...byYear].map(([year, episodes])=><section id={`year-${year}`} aria-labelledby={`heading-${year}`} data-catalog-section>
+			<h2 id={`heading-${year}`}>{year}年の配信回（{episodes.length}件）</h2>
+			<ol class="episode-list" role="list">{episodes.map((episode)=><CatalogEpisode episode={episode} showSeries />)}</ol>
+		</section>)}
+	</div>
+	<p>配信情報は<time datetime={catalog.checkedOn}>{formatCatalogDate(catalog.checkedOn)}</time>に確認しました。<a href={catalog.source}>U-NEXT作品ページ</a></p>
+</Layout>
+<style>.year-nav{display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:.4rem}.year-nav li{margin:0}.year-nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.65rem;border:1px solid currentColor;border-radius:.45rem}section[id]{scroll-margin-block-start:5rem}.episode-list{list-style:none;padding:0}</style>

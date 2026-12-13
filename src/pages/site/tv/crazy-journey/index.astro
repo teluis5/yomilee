@@ -1,0 +1,17 @@
+---
+import Layout from '../../../../layouts/BlogPost.astro';
+import { catalog, catalogPath, catalogSeriesPath, formatCatalogDate } from '../../../../data/crazyjourney-catalog';
+const title = 'クレイジージャーニー配信ガイド｜出演者・テーマで探す';
+const description = 'クレイジージャーニーのU-NEXT全配信回を放送日順で検索。丸山ゴンザレスや佐藤健寿など出演者別、旅のテーマ別に各話へ直リンクします。';
+---
+<Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
+	<p>世界や日本を旅するジャーニーたちの配信回を、出演者とテーマから探せます。U-NEXTの作品ページで確認した全{catalog.episodes.length}回に、各話への直リンクを掲載しています。</p>
+	<ul class="guide-links">
+		<li><a href={catalogPath}>放送年別・全{catalog.episodes.length}回の一覧</a><p>放送日、出演者、企画名から検索できます。</p></li>
+		<li><a href={catalogSeriesPath}>出演者・テーマ別の一覧</a><p>丸山ゴンザレス、佐藤健寿、危険地帯、探検、生き物などから探せます。</p></li>
+	</ul>
+	<p>配信情報は<time datetime={catalog.checkedOn}>{formatCatalogDate(catalog.checkedOn)}</time>に確認しました。<a href={catalog.source}>U-NEXTの作品ページ</a> · <a href="https://www.tbs.co.jp/crazyjourney/">TBS番組サイト</a></p>
+</Layout>
+<style>
+.guide-links{list-style:none;padding:0}.guide-links li{margin:0;padding:1rem 0;border-bottom:1px solid var(--border-color,#d5dce6)}.guide-links li>a{font-size:1.1rem;font-weight:700}.guide-links p{margin:.35rem 0 0}
+</style>
