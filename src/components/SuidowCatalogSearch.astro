@@ -1,0 +1,61 @@
+---
+interface Props {
+	label: string;
+	placeholder: string;
+	unit: string;
+}
+
+const { label, placeholder, unit } = Astro.props;
+---
+
+<div class="catalog-search" data-catalog-search data-unit={unit} hidden>
+	<label for="suidow-query">{label}</label>
+	<input id="suidow-query" type="search" placeholder={placeholder} autocomplete="off" />
+	<p data-catalog-count role="status" aria-live="polite"></p>
+</div>
+
+<script>
+	const search = document.querySelector<HTMLElement>('[data-catalog-search]');
+	const catalog = search?.closest('[data-catalog]');
+	const input = search?.querySelector('input');
+	const status = search?.querySelector<HTMLElement>('[data-catalog-count]');
+
+	if (search && catalog && input && status) {
+		const normalize = (text: string) => text.normalize('NFKC').toLowerCase();
+		const groups = Array.from(catalog.querySelectorAll<HTMLElement>('[data-catalog-section]'), (section) => ({
+			section,
+			items: Array.from(section.querySelectorAll<HTMLElement>('[data-catalog-item]'), (element) => ({
+				element,
+				text: normalize(element.dataset.searchText ?? element.textContent ?? ''),
+			})),
+		}));
+		const unit = search.dataset.unit;
+
+		const render = () => {
+			const terms = normalize(input.value).trim().split(/\s+/).filter(Boolean);
+			let total = 0;
+			for (const { section, items } of groups) {
+				let matches = 0;
+				for (const { element, text } of items) {
+					const visible = terms.every((term) => text.includes(term));
+					element.hidden = !visible;
+					matches += Number(visible);
+				}
+				section.hidden = matches === 0;
+				total += matches;
+			}
+			status.textContent = total ? `${total}${unit}` : '該当する項目がありません';
+		};
+
+		input.addEventListener('input', render);
+		render();
+		search.hidden = false;
+	}
+</script>
+
+<style>
+	.catalog-search { margin-block: 1.25rem; }
+	label { display: block; margin-block-end: 0.35rem; font-weight: 700; }
+	input { width: min(100%, 29rem); min-height: 44px; box-sizing: border-box; padding: 0.45rem 0.7rem; font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 0.45rem; }
+	p { margin-block: 0.35rem; font-size: 0.875rem; }
+</style>

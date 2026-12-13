@@ -1,0 +1,49 @@
+---
+import Layout from '../../../../layouts/BlogPost.astro';
+import CatalogEpisode from '../../../../components/SuidowCatalogEpisode.astro';
+import CatalogSearch from '../../../../components/SuidowCatalogSearch.astro';
+import { catalog, catalogSeriesPath, formatCatalogDate } from '../../../../data/suidow-catalog';
+import { suidowHubPath } from '../../../../data/suidow-series';
+
+const title = '水曜日のダウンタウン配信回一覧｜放送日・U-NEXT';
+const description = 'U-NEXTで配信中の水曜日のダウンタウンを放送年ごとに検索。各放送日、配信タイトル、収録シリーズとU-NEXTの該当回への直リンクを掲載。';
+const byYear = new Map<string, typeof catalog.episodes>();
+for (const episode of catalog.episodes.toReversed()) {
+	const year = episode.date.slice(0, 4);
+	const list = byYear.get(year) ?? [];
+	list.push(episode);
+	byYear.set(year, list);
+}
+---
+
+<Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
+	<p class="back-links"><a href={suidowHubPath}>水ダウ配信ハブ</a><a href={catalogSeriesPath}>シリーズ別に見る</a></p>
+	<p>U-NEXTの公式一覧で確認した{catalog.episodes.length}件を、放送日の新しい順に掲載しています。タイトル、配信ページの回番号、シリーズ名で探せます。</p>
+	<nav aria-label="放送年から探す">
+		<ul role="list" class="year-nav">
+			{[...byYear.keys()].map((year) => <li><a href={`#year-${year}`}>{year}年</a></li>)}
+		</ul>
+	</nav>
+
+	<div data-catalog>
+		<CatalogSearch label="配信回を検索" placeholder="例：名探偵津田、#478、寿司合戦" unit="件" />
+		{[...byYear].map(([year, episodes]) => (
+			<section id={`year-${year}`} aria-labelledby={`heading-${year}`} data-catalog-section>
+				<h2 id={`heading-${year}`}>{year}年の配信回（{episodes.length}件）</h2>
+				<ol class="episode-list" role="list">
+					{episodes.map((episode) => <CatalogEpisode episode={episode} showSeries />)}
+				</ol>
+			</section>
+		))}
+	</div>
+	<p>配信情報は<time datetime={catalog.checkedOn}>{formatCatalogDate(catalog.checkedOn)}</time>に確認しました。<a href={catalog.source}>U-NEXTの番組特集</a></p>
+</Layout>
+
+<style>
+	.back-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+	.year-nav { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: 0.4rem; }
+	.year-nav li { margin: 0; }
+	.year-nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 0.65rem; border: 1px solid currentColor; border-radius: 0.45rem; }
+	section[id] { scroll-margin-block-start: 5rem; }
+	.episode-list { list-style: none; padding: 0; }
+</style>

@@ -2,9 +2,10 @@
 import Layout from '../../../../layouts/BlogPost.astro';
 import { checkedDate, seriesCategories, seriesIndex, seriesPath, unextFeature } from '../../../../data/suidow-series';
 import { themes, themePath } from '../../../../data/suidow-themes';
+import { catalog, catalogPath, catalogSeriesPath } from '../../../../data/suidow-catalog';
 
 const title = '水曜日のダウンタウン 配信ハブ｜企画一覧・見る順番';
-const description = '水曜日のダウンタウンの企画をシリーズ別・テーマ別に探せる配信ハブ。名探偵津田や国道ラーメンマラソンの見る順番、大食い・対決・ドッキリ・説検証などの放送日とU-NEXTリンクをまとめています。';
+const description = '水曜日のダウンタウンの企画をシリーズ別・テーマ別に探せる配信ハブ。U-NEXTの配信回データベースと、名探偵津田や国道ラーメンマラソンなどシリーズ別の見る順番をまとめています。';
 const groups = seriesCategories.map((category) => ({
 	...category,
 	series: seriesIndex.filter((guide) => guide.category === category.id),
@@ -14,6 +15,14 @@ const groups = seriesCategories.map((category) => ({
 <Layout title={title} description={description} pubDate={new Date(checkedDate)} inArticleAds={false}>
 	<p class="parent-link"><a href="/site/tv/">テレビ配信ガイド</a></p>
 	<p class="hub-intro">名探偵津田などのシリーズや、大食い・対決・ドッキリ・説検証のテーマから、見返したい回を探せます。各ガイドからU-NEXTの該当回へ進めます。</p>
+
+	<section aria-labelledby="catalog-heading" class="series-group">
+		<h2 id="catalog-heading">配信回データベース</h2>
+		<ul class="series-directory" role="list">
+			<li><a class="series-card catalog-card" href={catalogPath}><span class="series-name">放送年別の配信回一覧</span><span class="series-summary">{catalog.episodes.length}件の放送日・配信タイトルを検索できます。</span></a></li>
+			<li><a class="series-card catalog-card" href={catalogSeriesPath}><span class="series-name">シリーズ別の配信回一覧</span><span class="series-summary">{catalog.series.length}企画を放送順に探せます。</span></a></li>
+		</ul>
+	</section>
 
 	<nav class="category-jump" aria-label="企画のジャンル">
 		<ul role="list">

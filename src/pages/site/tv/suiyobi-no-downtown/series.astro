@@ -1,0 +1,58 @@
+---
+import Layout from '../../../../layouts/BlogPost.astro';
+import CatalogEpisode from '../../../../components/SuidowCatalogEpisode.astro';
+import CatalogSearch from '../../../../components/SuidowCatalogSearch.astro';
+import { catalog, catalogPath, episodesById } from '../../../../data/suidow-catalog';
+import { seriesPath, suidowHubPath } from '../../../../data/suidow-series';
+
+const title = '水曜日のダウンタウンのシリーズ一覧｜見る順番・U-NEXT';
+const description = '名探偵津田、タッグ相撲、1週間予告ドッキリなど、水曜日のダウンタウンのシリーズ企画を放送順に探せる配信データベース。';
+const categories = [...new Set(catalog.series.map((series) => series.category))].map((category) => ({
+	name: category,
+	series: catalog.series.filter((series) => series.category === category),
+}));
+---
+
+<Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
+	<p class="back-links"><a href={suidowHubPath}>水ダウ配信ハブ</a><a href={catalogPath}>放送年別の配信回一覧</a></p>
+	<p>U-NEXTで2回以上確認できた{catalog.series.length}企画をまとめました。企画名を開くと、該当する配信回が放送の古い順に並びます。1回の放送に複数の企画が入っている場合は、それぞれの企画に掲載しています。</p>
+
+	<div data-catalog>
+		<CatalogSearch label="シリーズ名で検索" placeholder="例：予告ドッキリ、タッグ相撲" unit="シリーズ" />
+		{categories.map((category, index) => (
+			<section aria-labelledby={`category-${index}`} data-catalog-section>
+				<h2 id={`category-${index}`}>{category.name}</h2>
+				{category.series.map((series) => (
+					<details id={series.slug} data-catalog-item data-search-text={series.title}>
+						<summary><span>{series.title}</span><span class="episode-count">{series.episodes.length}件</span></summary>
+						{series.guide && <p class="guide-link"><a href={seriesPath(series.guide)}>「{series.title}」の詳しいガイド</a></p>}
+						<ol class="episode-list" role="list">
+							{series.episodes.map((id) => {
+								const episode = episodesById.get(id);
+								return episode && <CatalogEpisode episode={episode} />;
+							})}
+						</ol>
+					</details>
+				))}
+			</section>
+		))}
+	</div>
+</Layout>
+
+<script>
+	const expandSeries = () => {
+		const series = document.getElementById(location.hash.slice(1));
+		if (series instanceof HTMLDetailsElement) series.open = true;
+	};
+	expandSeries();
+	window.addEventListener('hashchange', expandSeries);
+</script>
+
+<style>
+	.back-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+	details { scroll-margin-block-start: 5rem; margin-block: 0.6rem; border: 1px solid var(--border-color, #d5dce6); padding-inline: 0.75rem; border-radius: 0.5rem; }
+	summary { cursor: pointer; padding-block: 0.65rem; min-height: 44px; box-sizing: border-box; font-weight: 700; }
+	.episode-count { margin-inline-start: 0.6em; white-space: nowrap; font-weight: 400; font-size: 0.85rem; }
+	.guide-link { margin-block: 0.4rem; font-size: 0.875rem; }
+	.episode-list { list-style: none; padding: 0; margin-block: 0 0.5rem; }
+</style>
