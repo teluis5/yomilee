@@ -15,7 +15,7 @@ const description = `『水曜日のダウンタウン』の「${guide.name}」�
 const formatDate = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long', timeZone: 'Asia/Tokyo' });
 ---
 
-<Layout title={title} description={description} pubDate={new Date(checkedDate)}>
+<Layout title={title} description={description} pubDate={new Date(checkedDate)} inArticleAds={false}>
 	<p><a href="/site/tv/">水曜日のダウンタウンのシリーズ一覧</a></p>
 	<p>{guide.intro}</p>
 

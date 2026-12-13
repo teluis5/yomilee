@@ -15,9 +15,9 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import Sidebar from '../components/Sidebar.astro';
 import { Icon } from 'astro-icon/components';
 
-type Props = CollectionEntry<'blog'>['data'] & { headings?: any[]; currentSlug?: string };
+type Props = CollectionEntry<'blog'>['data'] & { headings?: any[]; currentSlug?: string; inArticleAds?: boolean };
 
-const { title, description, pubDate, updatedDate, heroImage, categories, headings } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, categories, headings, inArticleAds = true } = Astro.props;
 const currentSlug = Astro.props.currentSlug || Astro.url.pathname.replace(/^\/blog\//, '').replace(/\/$/, '');
 
 const breadcrumbItems = [
@@ -498,7 +498,7 @@ const articleSchema = {
 						<slot />
 						
 						<!-- 記事下広告枠（まとめ直後・シェアボタン前） -->
-						<Ad position="bottom" />
+						{inArticleAds && <Ad position="bottom" />}
 						
 						<ShareButtons title={title} />
 						
