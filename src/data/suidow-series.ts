@@ -5,10 +5,20 @@ type Episode = {
 	unext?: string;
 };
 
-type Series = {
+export const seriesCategories = [
+	{ id: 'mystery', label: 'ミステリー・ドッキリ' },
+	{ id: 'challenges', label: '対決・チャレンジ' },
+	{ id: 'kurochan', label: 'クロちゃん企画' },
+] as const;
+
+type SeriesCard = {
 	slug: string;
 	name: string;
 	summary: string;
+	category: (typeof seriesCategories)[number]['id'];
+};
+
+type Series = SeriesCard & {
 	intro: string;
 	groups: { title: string; episodes: Episode[] }[];
 	source: { label: string; url: string };
@@ -17,6 +27,7 @@ type Series = {
 export const checkedDate = '2026-12-13';
 export const unextFeature = 'https://www.video.unext.jp/po2/suiyobinodowntown';
 export const seriesPath = (slug: string) => `/site/tv/${slug}/`;
+export const suidowHubPath = seriesPath('suiyobi-no-downtown');
 
 const archivalRelease = {
 	label: 'U-NEXTの2018年・2019年放送回 配信発表',
@@ -26,6 +37,7 @@ const archivalRelease = {
 export const guides: Series[] = [
 	{
 		slug: 'kokudo-ramen-marathon',
+		category: 'challenges',
 		name: '国道ラーメンマラソン',
 		summary: '第1弾から第4弾までの放送日とコース。U-NEXTの第2〜4弾へのリンク付き。',
 		intro: '決められたコースを進み、ラーメン店の前を通ったら1杯食べる対決企画です。2022年の第1弾から放送順に並べました。第2弾はU-NEXTで「ひょうろく、キャラ作ってるんじゃないか説 ほか」（#391）に収録されています。',
@@ -42,6 +54,7 @@ export const guides: Series[] = [
 	},
 	{
 		slug: 'maskman-trip',
+		category: 'challenges',
 		name: '正体バレたら即脱落 マスクマン旅',
 		summary: 'マスクをかぶった芸能人が互いの正体を探る旅。第1〜4弾を掲載。',
 		intro: 'マスク姿の参加者が、声やしぐさを手がかりに互いの正体を当てる旅企画です。前回の伏線を次の回で回収することもあるので、第1弾から放送順に見ると追いやすくなります。',
@@ -58,6 +71,7 @@ export const guides: Series[] = [
 	},
 	{
 		slug: 'electric-chair-game',
+		category: 'challenges',
 		name: '電気イスゲーム',
 		summary: '初回と完結編、初代トーナメント全7試合、その後の対戦回。',
 		intro: '初めてなら2024年6月の初回と完結編から。初代トーナメントを追いたい人は、2024年11月の田村淳対小籔千豊から見ると試合順を追えます。',
@@ -93,6 +107,7 @@ export const guides: Series[] = [
 	},
 	{
 		slug: 'monster-house',
+		category: 'kurochan',
 		name: 'モンスターハウス',
 		summary: 'クロちゃんのシェアハウス生活を追う、2018年放送の全7回。',
 		intro: 'クロちゃんを含む男女6人の共同生活を追う企画です。2018年10月3日の第1話から、12月26日の最終回まで放送順に見られます。',
@@ -112,6 +127,7 @@ export const guides: Series[] = [
 	},
 	{
 		slug: 'monster-idol',
+		category: 'kurochan',
 		name: 'モンスターアイドル',
 		summary: 'クロちゃんのアイドルプロデュース企画。第5話のあとにFINALがあります。',
 		intro: 'クロちゃんがアイドルグループをプロデュースする2019年の企画です。U-NEXTでは第5話と「FINAL」が別の放送回なので、最後は12月25日放送分へ進みます。',
@@ -130,6 +146,7 @@ export const guides: Series[] = [
 	},
 	{
 		slug: 'monster-love',
+		category: 'kurochan',
 		name: 'モンスターラブ',
 		summary: 'クロちゃんの恋人探しを追う2022年の企画。本編は全6回。',
 		intro: 'クロちゃんの恋人探しを追う企画です。第1話はU-NEXTで「クロちゃん3年ぶりの新連載企画スタート！」というタイトルで掲載されています。第2話から沖縄での共同生活が始まります。',
@@ -148,6 +165,7 @@ export const guides: Series[] = [
 	},
 	{
 		slug: 'kurochan-sugoroku',
+		category: 'kurochan',
 		name: '新春クロちゃんリアル人生すごろく',
 		summary: '止まったマスの出来事が現実に起こるドッキリ。前編・中編・後編の3回。',
 		intro: 'クロちゃんが日常生活で選んだ数字ですごろくを進め、止まったマスの出来事が実際に起こる長期ドッキリです。2025年1月に3週連続で放送されました。',
@@ -163,6 +181,7 @@ export const guides: Series[] = [
 	},
 	{
 		slug: 'hyoroku-kenken',
+		category: 'mystery',
 		name: 'ひょうろくとケンケンの冬休み',
 		summary: 'ひょうろくとケンケンの共同生活を追う長期ドッキリ。前後編。',
 		intro: 'ひょうろくがケンケンを預かることになる長期ドッキリです。2025年2月19日の前編から、2月26日の完結編へ進みます。U-NEXTでの完結編の表記は「後編」です。',
@@ -177,6 +196,7 @@ export const guides: Series[] = [
 	},
 	{
 		slug: 'mujinto-weight-gain',
+		category: 'challenges',
 		name: '無人島で太ることも可能説',
 		summary: '無人島にある食材で体重を増やす対決。2025年7月の前後編。',
 		intro: '無人島にある食材だけで、24時間でどれだけ体重を増やせるか競う企画です。2025年7月9日の対決から、翌週の後編につながります。',
@@ -193,8 +213,9 @@ export const guides: Series[] = [
 
 export const detective = {
 	slug: 'meitantei-tsuda',
+	category: 'mystery',
 	name: '名探偵津田',
 	summary: '第1弾から第5話前編まで。長袖SPや倉田SPも放送順に掲載。',
-};
+} satisfies SeriesCard;
 
 export const seriesIndex = [detective, ...guides];

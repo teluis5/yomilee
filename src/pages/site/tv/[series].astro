@@ -1,6 +1,6 @@
 ---
 import Layout from '../../../layouts/BlogPost.astro';
-import { checkedDate, guides, seriesIndex, seriesPath, unextFeature } from '../../../data/suidow-series';
+import { checkedDate, guides, seriesIndex, seriesPath, suidowHubPath, unextFeature } from '../../../data/suidow-series';
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 
 export const getStaticPaths = (() => guides.map((guide) => ({
@@ -16,7 +16,7 @@ const formatDate = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long', timeZon
 ---
 
 <Layout title={title} description={description} pubDate={new Date(checkedDate)} inArticleAds={false}>
-	<p><a href="/site/tv/">水曜日のダウンタウンのシリーズ一覧</a></p>
+	<p><a class="program-hub-link" href={suidowHubPath}>水曜日のダウンタウン 配信ハブ</a></p>
 	<p>{guide.intro}</p>
 
 	<section aria-labelledby="episodes-heading">
