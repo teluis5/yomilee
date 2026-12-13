@@ -1,0 +1,57 @@
+import Layout from '../../../../../layouts/BlogPost.astro';
+import { allEpisodes, catalog, featuredEpisodes, formatDate } from '../../../../../data/aiseki-shokudo-catalog';
+const details = new Map(featuredEpisodes.map((episode) => [episode.number, episode]));
+const title = '相席食堂 U-NEXT全話一覧｜各話の直リンク';
+const description = `U-NEXTで配信中の相席食堂全${allEpisodes.length}話を話数順に一覧。公式YouTubeクリップから見つけた回やテーマ企画を検索して各話へ進めます。`;
+---
+<Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
+	<p>U-NEXTの番組ページに掲載されている全{allEpisodes.length}話を、各話の直リンクでまとめました。公式YouTubeのクリップから来た方は、出演者名・企画名・話数で検索してください。企画情報を確認できた回は題名とタグも表示しています。</p>
+	<p>掲載回数は<time datetime={catalog.checkedOn}>{formatDate(catalog.checkedOn)}</time>時点のものです。配信状況とエピソード名は<a href={catalog.source} target="_blank" rel="noopener noreferrer">U-NEXT番組ページ</a>で最新情報をご確認ください。</p>
+	<label for="episode-search">話数・企画名・出演者で検索</label>
+	<input id="episode-search" type="search" placeholder="例：第414話、猫相席、石塚英彦" autocomplete="off" />
+	<p id="result-count" role="status" aria-live="polite"></p>
+	<ol class="episode-list">
+		{allEpisodes.map((episode) => {
+			const detail = details.get(episode.number);
+			const title = detail?.title ?? `第${episode.number}話`;
+			const searchable = `${title} 第${episode.number}話 ${detail?.tags.join(' ') ?? ''} ${episode.id}`;
+			return <li data-episode data-search={searchable.toLowerCase()}>
+				<div><strong>{title}</strong>{detail && <p>{detail.tags.join(' ・ ')}</p>}</div>
+				<a href={episode.url} target="_blank" rel="noopener noreferrer">U-NEXTで見る</a>
+			</li>;
+		})}
+	</ol>
+	<p><a href="/site/tv/aiseki-shokudo/">相席食堂の配信ガイドへ戻る</a></p>
+</Layout>
+
+<script>
+	const input = document.querySelector<HTMLInputElement>('#episode-search');
+	const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-episode]'));
+	const status = document.querySelector<HTMLElement>('#result-count');
+	const render = () => {
+		const query = input?.value.normalize('NFKC').trim().toLowerCase() ?? '';
+		let shown = 0;
+		for (const row of rows) {
+			const terms = query.split(/\s+/).filter(Boolean);
+			const haystack = (row.dataset.search ?? '').normalize('NFKC').toLowerCase();
+			const match = terms.every((term) => haystack.includes(term));
+			row.hidden = !match;
+			shown += Number(match);
+		}
+		if (status) status.textContent = `${shown} / ${rows.length}話を表示中`;
+	};
+	input?.addEventListener('input', render);
+	render();
+</script>
+
+<style>
+	label{display:block;font-weight:700;margin-block:1rem .35rem}
+	input{box-sizing:border-box;width:min(100%,34rem);min-height:46px;padding:.55rem .75rem;border:1px solid #9aa6b2;border-radius:.5rem;font:inherit}
+	#result-count{font-size:.9rem;color:#4d5965}
+	.episode-list{padding:0;list-style:none}
+	.episode-list li{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--border-color,#d5dce6)}
+	.episode-list p{margin:.25rem 0 0;color:#596572;font-size:.88rem}
+	.episode-list a{flex:none;font-weight:700}
+	[hidden]{display:none!important}
+	@media(max-width:560px){.episode-list li{align-items:flex-start;flex-direction:column;gap:.35rem}}
+</style>

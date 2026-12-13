@@ -1,0 +1,88 @@
+import Layout from '../../../../layouts/BlogPost.astro';
+import { allEpisodes, catalog, episodeByNumber, featuredEpisodes, formatDate, youtubeClips } from '../../../../data/aiseki-shokudo-catalog';
+
+const title = '相席食堂の配信ガイド｜YouTubeクリップからフル尺を探す';
+const description = '相席食堂の公式YouTubeクリップから該当回を探し、U-NEXTのフル尺へ。配信中416話の各話直リンクと、出演者・テーマ別のシリーズ一覧を掲載。';
+const featured = featuredEpisodes.map((item) => ({ ...item, ...episodeByNumber.get(item.number)! }));
+const clips = youtubeClips.map((clip) => ({ ...clip, ...episodeByNumber.get(clip.episode)! }));
+---
+<Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
+	<p>公式YouTubeで見た名場面の続きを探している方へ。クリップのタイトルや出演者からこのページで該当回を見つけ、<strong>U-NEXTの各話ページからフル尺</strong>を視聴できます。</p>
+	<p class="notice"><strong>YouTubeは短い名場面クリップです。</strong>番組のフル尺ではありません。下の「フル尺をU-NEXTで見る」から、対応する配信回へ進んでください。クリップは公開終了になる場合があります。</p>
+
+	<section aria-labelledby="clip-heading">
+		<h2 id="clip-heading">YouTubeクリップからフル尺を探す</h2>
+		<label class="search-label" for="clip-search">クリップ名・出演者・テーマで検索</label>
+		<input id="clip-search" class="search" type="search" placeholder="例：石塚英彦、明日香村、M!LK" autocomplete="off" />
+		<p id="clip-count" role="status" aria-live="polite">公式クリップ {clips.length}本を掲載</p>
+		<div class="clip-grid">
+			{clips.map((clip) => (
+				<article class="clip-card" data-clip data-search={`${clip.title} ${clip.keywords} 第${clip.episode}話`}>
+					<p class="eyebrow">公式YouTubeの名場面クリップ</p>
+					<h3>{clip.title}</h3>
+					<p>該当回：第{clip.episode}話</p>
+					<div class="actions">
+						<a href={`https://www.youtube.com/watch?v=${clip.videoId}`} target="_blank" rel="noopener noreferrer">YouTubeクリップを見る</a>
+						<a class="primary" href={clip.url} target="_blank" rel="noopener noreferrer">フル尺をU-NEXTで見る</a>
+					</div>
+				</article>
+			))}
+		</div>
+		<p class="source-note">掲載動画はABCテレビ公式チャンネル「ナイトinナイト」のクリップです。見つからないクリップは、<a href="https://www.youtube.com/@Knight_in_night" target="_blank" rel="noopener noreferrer">公式YouTubeチャンネル</a>でタイトルや出演者名を検索してください。</p>
+	</section>
+
+	<section aria-labelledby="series-heading">
+		<h2 id="series-heading">テーマ・出演者からシリーズ回を探す</h2>
+		<p>企画名のある回を、グルメ・ランキング対決・おかわり賞・出演者などからまとめました。各話リンクはU-NEXTのエピソード詳細ページに直接つながります。</p>
+		<div class="series-grid">
+			{featured.map((episode) => (
+				<article class="episode-card" data-featured data-search={`${episode.title} ${episode.tags.join(' ')} 第${episode.number}話`}>
+					<p class="eyebrow">第{episode.number}話</p>
+					<h3>{episode.title}</h3>
+					<p class="tags">{episode.tags.join(' ・ ')}</p>
+					<a class="primary" href={episode.url} target="_blank" rel="noopener noreferrer">この回をU-NEXTで見る</a>
+				</article>
+			))}
+		</div>
+	</section>
+
+	<section aria-labelledby="all-heading">
+		<h2 id="all-heading">U-NEXT全{allEpisodes.length}話の直リンク</h2>
+		<p>配信回はU-NEXTの一覧で確認した全{allEpisodes.length}話です。各話の題名・配信可否は変わることがあるため、リンク先の最新表示をご確認ください。</p>
+		<p><a href="/site/tv/aiseki-shokudo/episodes/">全話を一覧・検索する</a> · <a href={catalog.source} target="_blank" rel="noopener noreferrer">U-NEXTの番組ページ</a></p>
+	</section>
+
+	<p class="fineprint">配信話数は<time datetime={catalog.checkedOn}>{formatDate(catalog.checkedOn)}</time>に確認しました。U-NEXTの配信状況、作品タイトル、視聴条件は変更される場合があります。番組情報は<a href="https://www.asahi.co.jp/aisekishokudou/backnumber/" target="_blank" rel="noopener noreferrer">ABCテレビ公式サイト</a>、クリップ情報は<a href="https://www.youtube.com/@Knight_in_night" target="_blank" rel="noopener noreferrer">公式YouTubeチャンネル</a>をご確認ください。</p>
+</Layout>
+
+<script>
+	const input = document.querySelector<HTMLInputElement>('#clip-search');
+	const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-clip], [data-featured]'));
+	const count = document.querySelector<HTMLElement>('#clip-count');
+	input?.addEventListener('input', () => {
+		const query = input.value.normalize('NFKC').trim().toLowerCase();
+		let visibleClips = 0;
+		for (const card of cards) {
+			const match = !query || (card.dataset.search ?? '').normalize('NFKC').toLowerCase().includes(query);
+			card.hidden = !match;
+			if (card.hasAttribute('data-clip') && match) visibleClips++;
+		}
+		if (count) count.textContent = query ? `一致する公式クリップ：${visibleClips}本（テーマ別の配信回もあわせて絞り込み）` : `公式クリップ ${document.querySelectorAll('[data-clip]').length}本を掲載`;
+	});
+</script>
+
+<style>
+	.notice{padding:1rem 1.125rem;border-left:4px solid #e5a53b;background:#fff8e8;border-radius:.25rem}
+	.search-label{display:block;font-weight:700;margin-block:.75rem .35rem}
+	.search{box-sizing:border-box;width:min(100%,34rem);min-height:46px;padding:.55rem .75rem;border:1px solid #9aa6b2;border-radius:.5rem;font:inherit}
+	#clip-count,.source-note,.fineprint{font-size:.9rem;color:#4d5965}
+	.clip-grid,.series-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.85rem;margin-block:1rem}
+	.clip-card,.episode-card{padding:1rem;border:1px solid var(--border-color,#d5dce6);border-radius:.75rem}
+	.clip-card h3,.episode-card h3{margin:.2rem 0 .55rem;font-size:1.05rem}
+	.eyebrow{margin:0;color:#596572;font-size:.83rem;font-weight:700}
+	.tags{font-size:.88rem;color:#596572}
+	.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-block-start:.85rem}
+	.actions a,.primary{display:inline-block;padding:.55rem .75rem;border:1px solid #536372;border-radius:.45rem;font-weight:700;text-decoration:none}
+	.actions .primary,.primary{background:#173b5e;color:white;border-color:#173b5e}
+	[hidden]{display:none!important}
+</style>
