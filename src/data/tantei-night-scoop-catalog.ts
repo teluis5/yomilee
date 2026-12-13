@@ -62,8 +62,51 @@ export const youtubeClips = [
 
 export const youtubeClipsUnmatched = [
 	{
+		title: '幼少期の孤独を救ってくれたおっちゃんを探して！唯一の手がかりは「本物の刀を持っていた」！？',
+		videoId: 'Tk4ytJbgK2o',
+		published: '2026/12/12',
+		keywords: 'おっちゃん 刀 孤独 人探し',
+	},
+	{
+		title: '絶対に抜けないワインのコルク！？',
+		videoId: 'ZO-8TIEI8PA',
+		published: '2026/12/12',
+		keywords: 'ワイン コルク',
+	},
+	{
+		title: '末期がんの娘から大阪に住む母へ...伝書鳩で手紙を届けたい。',
+		videoId: '2AqKqzEdpH4',
+		published: '2026/11/28',
+		keywords: '家族 母 娘 伝書鳩 手紙',
+	},
+	{
+		title: '亡き後に判明した新事実...漫画家だった母は生前どんな作品を描いていたのか？',
+		videoId: '5C1Gkdj7zrs',
+		published: '2026/11/21',
+		keywords: '母 漫画家 作品 家族',
+	},
+	{
+		title: '〖検証〗ハエを飛ばせ続けると疲れて落ちる？',
+		videoId: '03iZQumJwQA',
+		published: '2026/11/21',
+		keywords: '検証 ハエ 実験',
+	},
+	{
+		title: '亡き愛犬になってほしい。',
+		videoId: 'hE9rm-7DK4w',
+		published: '2026/11/14',
+		keywords: '愛犬 ペット 家族',
+	},
+	{
+		title: '105歳パワフルおばあちゃん。波瀾万丈の人生クイズ！',
+		videoId: 'CK5cLueCjMQ',
+		published: '2026/11/14',
+		keywords: '105歳 おばあちゃん クイズ 人生',
+	},
+	{
 		title: 'お父さんから部屋を奪いたい姉妹...勝手に家を改造してみた。',
 		videoId: 'diAiuUdHxno',
+		published: '2026/08/15',
 		keywords: '父 姉妹 子ども部屋 家族 改造',
 	},
 ] as const;

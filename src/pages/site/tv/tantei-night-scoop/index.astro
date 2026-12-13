@@ -12,6 +12,7 @@ const matchedClips = youtubeClips.flatMap((clip) => {
 <Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
 	<p>公式YouTubeで依頼の名場面を見て、続きや番組全体も見たくなった方へ。動画のタイトルから放送回を探し、対応を確認できた回はU-NEXTの各話ページへ進めます。</p>
 	<p class="notice"><strong>YouTube動画は依頼ごとの番組クリップです。</strong>放送回全編ではありません。番組全体を見たい場合は、U-NEXTの該当回またはTVer・ABEMAの最新回をご確認ください。公式動画は予告なく公開終了となる場合があります。</p>
+	<p>ここでは公式チャンネルで確認できた動画を10本掲載しています。チャンネルの全投稿を網羅した一覧ではありません。さらに探す場合は<a href="https://www.youtube.com/@Knight_in_night/search?query=%E6%8E%A2%E5%81%B5%E3%83%8A%E3%82%A4%E3%83%88%E3%82%B9%E3%82%AF%E3%83%BC%E3%83%97" target="_blank" rel="noopener noreferrer">公式チャンネル内の「探偵ナイトスクープ」検索結果</a>もご利用ください。</p>
 
 	<section aria-labelledby="youtube-heading">
 		<h2 id="youtube-heading">YouTubeから放送回を探す</h2>
@@ -35,7 +36,7 @@ const matchedClips = youtubeClips.flatMap((clip) => {
 		<div class="clip-grid">
 			{youtubeClipsUnmatched.map((clip) => (
 				<article class="clip-card" data-clip data-search={`${clip.title} ${clip.keywords}`}>
-					<p class="eyebrow">公式YouTube・放送回の照合未確認</p>
+					<p class="eyebrow">公式YouTube{clip.published && `・${clip.published}公開`}・放送回の照合未確認</p>
 					<h3>{clip.title}</h3>
 					<p>公式チャンネルの依頼クリップです。対応する放送回とU-NEXTの個別ページは現在確認できていません。</p>
 					<div class="actions"><a href={`https://www.youtube.com/watch?v=${clip.videoId}`} target="_blank" rel="noopener noreferrer">YouTubeで見る</a><a class="primary" href={catalog.currentSource} target="_blank" rel="noopener noreferrer">U-NEXTの作品一覧で探す</a></div>
