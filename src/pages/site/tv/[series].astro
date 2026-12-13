@@ -21,7 +21,7 @@ const formatDate = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long', timeZon
 
 	<section aria-labelledby="episodes-heading">
 		<h2 id="episodes-heading">{guide.name}の見る順番と配信リンク</h2>
-		<p>各リンクは、企画を含むU-NEXTの放送回に直接つながります。ほかの企画が同じ放送回に入っている場合もあります。</p>
+		<p>U-NEXTで配信を確認できた回には、該当の放送回への直リンクを載せています。</p>
 		{guide.slug === 'electric-chair-game' && (
 			<p>2025年11月26日の劇団ひとり対津田篤宏は、<a href={seriesPath('meitantei-tsuda') + '#episode-4-part-1'}>名探偵津田 第4話</a>にもつながる回です。</p>
 		)}
@@ -30,12 +30,14 @@ const formatDate = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long', timeZon
 				<h3>{group.title}</h3>
 				<ol class="episodes" role="list">
 					{group.episodes.map((episode) => (
-						<li class="episode" id={episode.unext.split('/')[1].toLowerCase()}>
+						<li class="episode" id={episode.unext?.split('/')[1].toLowerCase() ?? `episode-${episode.date}`}>
 							<div>
 								<strong>{episode.name}</strong>
-								<p class="broadcast"><time datetime={episode.date}>{formatDate.format(new Date(episode.date))}</time>放送 · {episode.number}</p>
+								<p class="broadcast"><time datetime={episode.date}>{formatDate.format(new Date(episode.date))}</time>放送{episode.number && ` · ${episode.number}`}</p>
 							</div>
-							<a class="watch" href={`https://video.unext.jp/episode/${episode.unext}`} aria-label={`U-NEXTで${guide.name} ${episode.name}を見る`}>U-NEXTで見る</a>
+							{episode.unext ? (
+								<a class="watch" href={`https://video.unext.jp/episode/${episode.unext}`} aria-label={`U-NEXTで${guide.name} ${episode.name}を見る`}>U-NEXTで見る</a>
+							) : <span class="unconfirmed">U-NEXTの配信未確認</span>}
 						</li>
 					))}
 				</ol>
@@ -70,6 +72,7 @@ const formatDate = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long', timeZon
 	.episode > div { flex: 1 1 13rem; }
 	.episode strong { background: none; }
 	.episode .broadcast { margin: 0.125rem 0 0; font-size: 0.875rem; }
+	.unconfirmed { font-size: 0.875rem; }
 	.watch {
 		display: inline-flex;
 		align-items: center;

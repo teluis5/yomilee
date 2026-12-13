@@ -3,11 +3,11 @@ import Layout from '../../../layouts/BlogPost.astro';
 import { checkedDate, seriesIndex, seriesPath, unextFeature } from '../../../data/suidow-series';
 
 const title = '水曜日のダウンタウンのシリーズ別配信ガイド';
-const description = '水曜日のダウンタウンの人気シリーズを企画別に探せる配信ガイド。名探偵津田、電気イスゲーム、モンスターハウス、モンスターアイドル、モンスターラブの見る順番とU-NEXTの各話リンクをまとめました。';
+const description = '水曜日のダウンタウンのシリーズ別配信ガイド。名探偵津田、国道ラーメンマラソン、マスクマン旅、電気イスゲームなどの見る順番、放送日、U-NEXTの各話リンクをまとめました。';
 ---
 
 <Layout title={title} description={description} pubDate={new Date(checkedDate)} inArticleAds={false}>
-	<p>『水曜日のダウンタウン』で見返したい企画を選んでください。各ガイドに見る順番、初回放送日、U-NEXTの該当回へのリンクを載せています。</p>
+	<p>『水曜日のダウンタウン』で見返したい企画を選んでください。見る順番と放送日、配信を確認できた回のU-NEXTリンクをまとめました。</p>
 
 	<section aria-labelledby="series-heading">
 		<h2 id="series-heading">シリーズから探す</h2>
@@ -25,7 +25,7 @@ const description = '水曜日のダウンタウンの人気シリーズを企�
 
 	<section aria-labelledby="streaming-heading">
 		<h2 id="streaming-heading">過去回はU-NEXTで配信</h2>
-		<p>掲載している過去回は、U-NEXTの月額プランの見放題で視聴できます。配信状況は<a href={unextFeature}>U-NEXTの『水曜日のダウンタウン』公式特集</a>で確認できます。</p>
+		<p>U-NEXTのリンクがある回は、月額プランの見放題で視聴できます。番組の配信状況は<a href={unextFeature}>U-NEXTの『水曜日のダウンタウン』公式特集</a>で確認できます。</p>
 	</section>
 </Layout>
 

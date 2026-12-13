@@ -1,8 +1,8 @@
 type Episode = {
 	name: string;
 	date: string;
-	number: string;
-	unext: string;
+	number?: string;
+	unext?: string;
 };
 
 type Series = {
@@ -24,6 +24,38 @@ const archivalRelease = {
 };
 
 export const guides: Series[] = [
+	{
+		slug: 'kokudo-ramen-marathon',
+		name: '国道ラーメンマラソン',
+		summary: '第1弾から第4弾までの放送日とコース。U-NEXTの第2〜4弾へのリンク付き。',
+		intro: '決められたコースを進み、ラーメン店の前を通ったら1杯食べる対決企画です。2022年の第1弾から放送順に並べました。第2弾はU-NEXTで「ひょうろく、キャラ作ってるんじゃないか説 ほか」（#391）に収録されています。',
+		source: { label: 'TBSの第1弾放送予告', url: 'https://www.youtube.com/watch?v=GUPgP6GeMVc' },
+		groups: [{
+			title: '第1弾から第4弾まで',
+			episodes: [
+				{ name: '第1弾　国道15号', date: '2022-10-12' },
+				{ name: '第2弾　国道20号', date: '2024-09-04', number: '#391', unext: 'SID0246771/ED00734749' },
+				{ name: '第3弾　環七', date: '2025-08-20', number: '#430', unext: 'SID0328066/ED00864720' },
+				{ name: '第4弾　環八', date: '2026-09-02', number: '#469', unext: 'SID0088697/ED00844331' },
+			],
+		}],
+	},
+	{
+		slug: 'maskman-trip',
+		name: '正体バレたら即脱落 マスクマン旅',
+		summary: 'マスクをかぶった芸能人が互いの正体を探る旅。第1〜4弾を掲載。',
+		intro: 'マスク姿の参加者が、声やしぐさを手がかりに互いの正体を当てる旅企画です。前回の伏線を次の回で回収することもあるので、第1弾から放送順に見ると追いやすくなります。',
+		source: { label: 'TBSのマスクマン旅 第4弾予告', url: 'https://www.youtube.com/watch?v=XBAAycMBHSE' },
+		groups: [{
+			title: '第1弾から第4弾まで',
+			episodes: [
+				{ name: '第1弾', date: '2023-09-13', number: '#347', unext: 'SID0159241/ED00596838' },
+				{ name: '第2弾', date: '2024-06-26', number: '#383', unext: 'SID0246771/ED00734741' },
+				{ name: '第3弾', date: '2025-06-25', number: '#423', unext: 'SID0328066/ED00864474' },
+				{ name: '第4弾', date: '2026-10-07', number: '#471', unext: 'SID0088697/ED00853762' },
+			],
+		}],
+	},
 	{
 		slug: 'electric-chair-game',
 		name: '電気イスゲーム',
@@ -111,6 +143,49 @@ export const guides: Series[] = [
 				{ name: '第4話', date: '2022-12-07', number: '#315', unext: 'SID0159240/ED00596804' },
 				{ name: '第5話', date: '2022-12-14', number: '#316', unext: 'SID0159240/ED00596805' },
 				{ name: '最終回', date: '2022-12-21', number: '#317', unext: 'SID0159240/ED00596806' },
+			],
+		}],
+	},
+	{
+		slug: 'kurochan-sugoroku',
+		name: '新春クロちゃんリアル人生すごろく',
+		summary: '止まったマスの出来事が現実に起こるドッキリ。前編・中編・後編の3回。',
+		intro: 'クロちゃんが日常生活で選んだ数字ですごろくを進め、止まったマスの出来事が実際に起こる長期ドッキリです。2025年1月に3週連続で放送されました。',
+		source: { label: 'TBSの新春クロちゃんリアル人生すごろく予告', url: 'https://www.youtube.com/watch?v=y6Q9btGVN10' },
+		groups: [{
+			title: '前編・中編・後編',
+			episodes: [
+				{ name: '前編', date: '2025-01-08', number: '#402', unext: 'SID0328066/ED00864453' },
+				{ name: '中編', date: '2025-01-15', number: '#403', unext: 'SID0328066/ED00864454' },
+				{ name: '後編', date: '2025-01-22', number: '#404', unext: 'SID0328066/ED00864455' },
+			],
+		}],
+	},
+	{
+		slug: 'hyoroku-kenken',
+		name: 'ひょうろくとケンケンの冬休み',
+		summary: 'ひょうろくとケンケンの共同生活を追う長期ドッキリ。前後編。',
+		intro: 'ひょうろくがケンケンを預かることになる長期ドッキリです。2025年2月19日の前編から、2月26日の完結編へ進みます。U-NEXTでの完結編の表記は「後編」です。',
+		source: { label: 'TBSの完結編予告', url: 'https://www.youtube.com/watch?v=N2K7Pqw6IcE' },
+		groups: [{
+			title: '前編・後編',
+			episodes: [
+				{ name: '前編', date: '2025-02-19', number: '#407', unext: 'SID0328066/ED00864458' },
+				{ name: '後編（完結編）', date: '2025-02-26', number: '#408', unext: 'SID0328066/ED00864459' },
+			],
+		}],
+	},
+	{
+		slug: 'mujinto-weight-gain',
+		name: '無人島で太ることも可能説',
+		summary: '無人島にある食材で体重を増やす対決。2025年7月の前後編。',
+		intro: '無人島にある食材だけで、24時間でどれだけ体重を増やせるか競う企画です。2025年7月9日の対決から、翌週の後編につながります。',
+		source: { label: 'TBSの無人島体重増加対決 後編予告', url: 'https://www.youtube.com/watch?v=HIR7_giuN60' },
+		groups: [{
+			title: '前編・後編',
+			episodes: [
+				{ name: '前編', date: '2025-07-09', number: '#424', unext: 'SID0328066/ED00864714' },
+				{ name: '後編', date: '2025-07-16', number: '#425', unext: 'SID0328066/ED00864715' },
 			],
 		}],
 	},
