@@ -3,8 +3,14 @@ import { allEpisodes, catalog, episodeByNumber, featuredEpisodes, formatDate, yo
 
 const title = '相席食堂の配信ガイド｜YouTubeクリップからフル尺を探す';
 const description = '相席食堂の公式YouTubeクリップから該当回を探し、U-NEXTのフル尺へ。配信中416話の各話直リンクと、出演者・テーマ別のシリーズ一覧を掲載。';
-const featured = featuredEpisodes.map((item) => ({ ...item, ...episodeByNumber.get(item.number)! }));
-const clips = youtubeClips.map((clip) => ({ ...clip, ...episodeByNumber.get(clip.episode)! }));
+const featured = featuredEpisodes.map((item) => {
+	const episode = episodeByNumber.get(item.number);
+	return episode ? { ...item, ...episode } : item;
+});
+const clips = youtubeClips.map((clip) => {
+	const episode = episodeByNumber.get(clip.episode);
+	return episode ? { ...clip, ...episode } : clip;
+});
 ---
 <Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
 	<p>公式YouTubeで見た名場面の続きを探している方へ。クリップのタイトルや出演者からこのページで該当回を見つけ、<strong>U-NEXTの各話ページからフル尺</strong>を視聴できます。</p>
