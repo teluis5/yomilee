@@ -1,0 +1,83 @@
+---
+import Layout from '../../../../layouts/BlogPost.astro';
+import { catalog, confirmedEpisodes, getEpisodeUrl, youtubeClips } from '../../../../data/tantei-night-scoop-catalog';
+
+const title = '探偵！ナイトスクープ配信ガイド｜YouTube・U-NEXT・TVer';
+const description = '探偵！ナイトスクープの公式YouTube動画から放送回を探し、U-NEXTの個別話へ。TVer・ABEMAの最新回と局長時代別の配信先もまとめました。';
+const matchedClips = youtubeClips.flatMap((clip) => {
+	const episode = confirmedEpisodes.find((item) => item.number === clip.episode);
+	return episode ? [{ ...clip, ...episode, url: getEpisodeUrl(episode.id) }] : [];
+});
+---
+<Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
+	<p>公式YouTubeで依頼の名場面を見て、続きや番組全体も見たくなった方へ。動画のタイトルから放送回を探し、対応を確認できた回はU-NEXTの各話ページへ進めます。</p>
+	<p class="notice"><strong>YouTube動画は依頼ごとの番組クリップです。</strong>放送回全編ではありません。番組全体を見たい場合は、U-NEXTの該当回またはTVer・ABEMAの最新回をご確認ください。公式動画は予告なく公開終了となる場合があります。</p>
+
+	<section aria-labelledby="youtube-heading">
+		<h2 id="youtube-heading">YouTubeから放送回を探す</h2>
+		<label for="clip-search">動画タイトル・依頼内容・出演者で検索</label>
+		<input id="clip-search" type="search" placeholder="例：娘、野球、尿意" autocomplete="off" />
+		<p id="clip-count" role="status" aria-live="polite">対応回を確認した公式動画 {matchedClips.length}本</p>
+		<div class="clip-grid">
+			{matchedClips.map((clip) => (
+				<article class="clip-card" data-clip data-search={`${clip.title} ${clip.keywords} 第${clip.episode}話 ${clip.tags.join(' ')}`}>
+					<p class="eyebrow">公式YouTube・第{clip.episode}話（{clip.date}放送）</p>
+					<h3>{clip.title}</h3>
+					<p>{clip.description}</p>
+					<div class="actions">
+						<a href={`https://www.youtube.com/watch?v=${clip.videoId}`} target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
+						<a class="primary" href={clip.url} target="_blank" rel="noopener noreferrer">U-NEXTで放送回を見る</a>
+					</div>
+				</article>
+			))}
+		</div>
+		<p>掲載した2本は、ABCテレビ公式チャンネル「ナイトinナイト」の動画です。動画タイトルや依頼内容で見つからない場合は、<a href={catalog.youtubeChannel} target="_blank" rel="noopener noreferrer">公式YouTubeチャンネル</a>から探してください。</p>
+	</section>
+
+	<section aria-labelledby="services-heading">
+		<h2 id="services-heading">フル尺・最新回の配信先</h2>
+		<ul>
+			<li><a href={catalog.currentSource} target="_blank" rel="noopener noreferrer">U-NEXT｜松本人志局長ver.</a>：現行の配信回一覧。個別回ページから視聴できます。</li>
+			<li><a href={catalog.previousSource} target="_blank" rel="noopener noreferrer">U-NEXT｜西田敏行局長ver.</a>：西田局長時代の配信作品。</li>
+			<li><a href={catalog.tver} target="_blank" rel="noopener noreferrer">TVer｜最新回の見逃し配信</a>：無料。配信中の回と終了日時はリンク先で確認してください。</li>
+			<li><a href={catalog.abema} target="_blank" rel="noopener noreferrer">ABEMA｜探偵！ナイトスクープ</a>：最新回などの配信状況を確認できます。</li>
+		</ul>
+		<p>放送直後の無料見逃しは最新回が中心です。YouTubeにある個別依頼の動画から過去回全体を見たい場合は、U-NEXTの作品ページで題名や放送日を照合してください。</p>
+	</section>
+
+	<section aria-labelledby="archive-heading">
+		<h2 id="archive-heading">U-NEXTの個別回リンク</h2>
+		<p>公式YouTubeとの対応とU-NEXTの個別ページを確認できた回を、<a href="/site/tv/tantei-night-scoop/episodes/">放送回一覧</a>にまとめています。配信回は追加・終了することがあるため、作品ページの最新表示もご確認ください。</p>
+	</section>
+
+	<p class="fineprint">配信状況は<time datetime={catalog.checkedOn}>{catalog.checkedOn.replaceAll('-', '/')}</time>時点で確認しました。放送・配信内容は変更される場合があります。番組情報は<a href={catalog.officialSite} target="_blank" rel="noopener noreferrer">ABCテレビ公式サイト</a>をご確認ください。</p>
+</Layout>
+
+<script>
+	const input = document.querySelector<HTMLInputElement>('#clip-search');
+	const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-clip]'));
+	const count = document.querySelector<HTMLElement>('#clip-count');
+	input?.addEventListener('input', () => {
+		const query = input.value.normalize('NFKC').trim().toLowerCase();
+		let visible = 0;
+		for (const card of cards) {
+			const match = !query || (card.dataset.search ?? '').normalize('NFKC').toLowerCase().includes(query);
+			card.hidden = !match;
+			if (match) visible++;
+		}
+		if (count) count.textContent = `一致する公式動画：${visible}本`;
+	});
+</script>
+
+<style>
+	.notice{padding:1rem 1.125rem;border-left:4px solid #e5a53b;background:#fff8e8;border-radius:.25rem}
+	#clip-search{box-sizing:border-box;width:min(100%,34rem);min-height:46px;padding:.55rem .75rem;border:1px solid #9aa6b2;border-radius:.5rem;font:inherit}
+	.clip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:.85rem;margin-block:1rem}
+	.clip-card{padding:1rem;border:1px solid var(--border-color,#d5dce6);border-radius:.75rem}
+	.clip-card h3{margin:.25rem 0 .55rem;font-size:1.05rem}
+	.eyebrow,.fineprint{font-size:.9rem;color:#4d5965}
+	.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-block-start:.85rem}
+	.actions a{display:inline-block;padding:.55rem .75rem;border:1px solid #536372;border-radius:.45rem;font-weight:700;text-decoration:none}
+	.actions .primary{background:#173b5e;color:white;border-color:#173b5e}
+	[hidden]{display:none!important}
+</style>
