@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026年12月13日 09:15",
-  "updatedAtIso": "2026-12-13T00:15:11.174Z",
+  "updatedAt": "2026年12月13日 09:30",
+  "updatedAtIso": "2026-12-13T00:30:10.903Z",
   "aircraft": {
     "model": "ボーイング 767-300ER",
     "reg": "JA609A",
     "nickname": "ANA ちいかわジェット",
-    "currentLocation": "東京(羽田)",
-    "currentLocationCode": "HND",
+    "currentLocation": "飛行中 (東京(羽田) ➔ 福岡)",
+    "currentLocationCode": "FUK",
     "currentSpot": null,
     "spotConfidenceNote": null,
     "groundSighting": null,
-    "isAirborne": false,
+    "isAirborne": true,
     "nightStay": "長崎(80%) / 名古屋(中部)(9%)",
     "nightStayCode": "NGS",
     "isNightStayConfirmed": false,
@@ -193,18 +193,18 @@
   },
   "firstFlightStats": {
     "previousNight": {
-      "total": 27,
+      "total": 28,
       "firstHits": 22,
-      "candidateHits": 26
+      "candidateHits": 27
     },
     "morning": {
-      "total": 26,
+      "total": 27,
       "firstHits": 18,
-      "candidateHits": 20
+      "candidateHits": 21
     }
   },
   "pairedFirstFlightStats": {
-    "total": 26,
+    "total": 27,
     "previousNightHits": 21,
     "morningHits": 18
   },
@@ -219,7 +219,7 @@
       "chiikawaBaselineHits": 2,
       "chiikawaModelHits": 2
     },
-    "savedComparisons": 52,
+    "savedComparisons": 54,
     "baselineHits": 39,
     "trialHits": 39
   },
@@ -3392,12 +3392,36 @@
       "statusLabel": "本日（リアルタイム＋夕方以降ベイズ予測）",
       "firstFlightCandidates": [
         {
+          "flightNo": "NH661",
+          "orig": "HND",
+          "dest": "NGS",
+          "route": "東京(羽田) ➔ 長崎",
+          "depTime": "08:30",
+          "arrTime": "10:30",
+          "depGate": "54",
+          "model": "76P",
+          "modelSource": null,
+          "modelObservedAt": null
+        },
+        {
           "flightNo": "NH245",
           "orig": "HND",
           "dest": "FUK",
           "route": "東京(羽田) ➔ 福岡",
           "depTime": "08:55",
           "arrTime": "10:55",
+          "depGate": "57",
+          "model": "76P",
+          "modelSource": null,
+          "modelObservedAt": null
+        },
+        {
+          "flightNo": "NH1079",
+          "orig": "HND",
+          "dest": "MMY",
+          "route": "東京(羽田) ➔ 宮古",
+          "depTime": "07:50",
+          "arrTime": "11:10",
           "depGate": "57",
           "model": "76P",
           "modelSource": null,
@@ -3578,9 +3602,13 @@
             }
           ],
           "trialApplicable": true
+        },
+        "actual": {
+          "flightNo": "NH245",
+          "route": "東京(羽田) ➔ 福岡"
         }
       },
-      "currentAirport": "東京(羽田)",
+      "currentAirport": "飛行中 (東京(羽田) ➔ 福岡)",
       "nightStay": "長崎(80%) / 名古屋(中部)(9%)",
       "isNightStayConfirmed": false,
       "pendingNightStayNote": "現在 NH245 (東京(羽田) ➔ 福岡) まで確定。ODPTリアルタイム76P枠とマルコフ遷移確率・実到着見込み時刻から、今夜の最終着陸地は 長崎 80% / 名古屋(中部) 9% / 東京(羽田) 6% / 札幌(新千歳) 5% と推定されます。",
@@ -3623,7 +3651,7 @@
               "dest": "FUK",
               "route": "東京(羽田) ➔ 福岡",
               "time": "08:55発 - 10:55着",
-              "tag": "本日確定枠",
+              "tag": "飛行中",
               "step": "① 第1便"
             },
             {
@@ -3679,7 +3707,7 @@
               "dest": "FUK",
               "route": "東京(羽田) ➔ 福岡",
               "time": "08:55発 - 10:55着",
-              "tag": "本日確定枠",
+              "tag": "飛行中",
               "step": "① 第1便"
             },
             {
@@ -3735,7 +3763,7 @@
               "dest": "FUK",
               "route": "東京(羽田) ➔ 福岡",
               "time": "08:55発 - 10:55着",
-              "tag": "本日確定枠",
+              "tag": "飛行中",
               "step": "① 第1便"
             },
             {
@@ -3812,7 +3840,14 @@
             "time": "07:50発 - 11:10着",
             "update": null
           },
-          "actual": null
+          "actual": {
+            "flightNo": "NH245",
+            "route": "東京(羽田) ➔ 福岡",
+            "time": "09:15離陸",
+            "status": "飛行中",
+            "isLanded": false,
+            "isLive": true
+          }
         },
         {
           "step": "#2",
@@ -3905,9 +3940,9 @@
           "time": "08:55発 - 10:55着",
           "depGate": "57",
           "arrGate": null,
-          "status": "出発予定 (08:59)",
+          "status": "到着予定 (10:48)",
           "isLanded": false,
-          "isLive": false,
+          "isLive": true,
           "isPredicted": false
         },
         {
