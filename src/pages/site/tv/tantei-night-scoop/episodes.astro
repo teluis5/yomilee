@@ -13,7 +13,7 @@ const description = '公式YouTubeで話題の依頼から対応する放送回�
 	<p id="result-count" role="status" aria-live="polite"></p>
 	<ol class="episode-list">
 		{confirmedEpisodes.map((episode) => {
-			const youtube = episode.number === 149 || episode.number === 150;
+			const youtube = [149, 150].includes(episode.number);
 			const searchable = `${episode.title} ${episode.date} 第${episode.number}話 ${episode.tags.join(' ')} ${episode.description}`;
 			return <li data-episode data-search={searchable.toLowerCase()}>
 				<div><p class="eyebrow">第{episode.number}話・{episode.date}放送</p><strong>{episode.title}</strong><p>{episode.description}</p><p class="tags">{episode.tags.join(' ・ ')}{youtube && ' ・ 公式YouTube動画あり'}</p></div>

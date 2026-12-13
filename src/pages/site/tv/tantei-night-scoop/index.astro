@@ -1,6 +1,6 @@
 ---
 import Layout from '../../../../layouts/BlogPost.astro';
-import { catalog, confirmedEpisodes, getEpisodeUrl, youtubeClips } from '../../../../data/tantei-night-scoop-catalog';
+import { catalog, confirmedEpisodes, getEpisodeUrl, youtubeClips, youtubeClipsUnmatched } from '../../../../data/tantei-night-scoop-catalog';
 
 const title = '探偵！ナイトスクープ配信ガイド｜YouTube・U-NEXT・TVer';
 const description = '探偵！ナイトスクープの公式YouTube動画から放送回を探し、U-NEXTの個別話へ。TVer・ABEMAの最新回と局長時代別の配信先もまとめました。';
@@ -17,7 +17,7 @@ const matchedClips = youtubeClips.flatMap((clip) => {
 		<h2 id="youtube-heading">YouTubeから放送回を探す</h2>
 		<label for="clip-search">動画タイトル・依頼内容・出演者で検索</label>
 		<input id="clip-search" type="search" placeholder="例：娘、野球、尿意" autocomplete="off" />
-		<p id="clip-count" role="status" aria-live="polite">対応回を確認した公式動画 {matchedClips.length}本</p>
+		<p id="clip-count" role="status" aria-live="polite">公式YouTube動画 {matchedClips.length + youtubeClipsUnmatched.length}本（うち個別回を確認済み {matchedClips.length}本）</p>
 		<div class="clip-grid">
 			{matchedClips.map((clip) => (
 				<article class="clip-card" data-clip data-search={`${clip.title} ${clip.keywords} 第${clip.episode}話 ${clip.tags.join(' ')}`}>
@@ -31,7 +31,18 @@ const matchedClips = youtubeClips.flatMap((clip) => {
 				</article>
 			))}
 		</div>
-		<p>掲載した2本は、ABCテレビ公式チャンネル「ナイトinナイト」の動画です。動画タイトルや依頼内容で見つからない場合は、<a href={catalog.youtubeChannel} target="_blank" rel="noopener noreferrer">公式YouTubeチャンネル</a>から探してください。</p>
+		<p>以下はABCテレビ公式チャンネル「ナイトinナイト」の動画ですが、対応する放送回の個別ページを確認できていません。放送回全体を探す場合は、<a href={catalog.currentSource} target="_blank" rel="noopener noreferrer">U-NEXTの作品一覧</a>で依頼内容や放送日を確認してください。</p>
+		<div class="clip-grid">
+			{youtubeClipsUnmatched.map((clip) => (
+				<article class="clip-card" data-clip data-search={`${clip.title} ${clip.keywords}`}>
+					<p class="eyebrow">公式YouTube・放送回の照合未確認</p>
+					<h3>{clip.title}</h3>
+					<p>公式チャンネルの依頼クリップです。対応する放送回とU-NEXTの個別ページは現在確認できていません。</p>
+					<div class="actions"><a href={`https://www.youtube.com/watch?v=${clip.videoId}`} target="_blank" rel="noopener noreferrer">YouTubeで見る</a><a class="primary" href={catalog.currentSource} target="_blank" rel="noopener noreferrer">U-NEXTの作品一覧で探す</a></div>
+				</article>
+			))}
+		</div>
+		<p>動画タイトルや依頼内容で見つからない場合は、<a href={catalog.youtubeChannel} target="_blank" rel="noopener noreferrer">公式YouTubeチャンネル</a>から探してください。</p>
 	</section>
 
 	<section aria-labelledby="services-heading">

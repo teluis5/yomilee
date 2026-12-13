@@ -60,4 +60,12 @@ export const youtubeClips = [
 	},
 ] as const;
 
+export const youtubeClipsUnmatched = [
+	{
+		title: 'お父さんから部屋を奪いたい姉妹...勝手に家を改造してみた。',
+		videoId: 'diAiuUdHxno',
+		keywords: '父 姉妹 子ども部屋 家族 改造',
+	},
+] as const;
+
 export const getEpisodeUrl = (id: string) => `https://video.unext.jp/episode/SID0052759/${id}`;
