@@ -1,6 +1,6 @@
 ---
 import Layout from '../../../layouts/BlogPost.astro';
-import { checkedDate, seriesIndex, seriesPath, tverSeriesUrl, unextFeature } from '../../../data/suidow-series';
+import { checkedDate, seriesIndex, seriesPath, unextFeature } from '../../../data/suidow-series';
 
 const title = '水曜日のダウンタウンのシリーズ別配信ガイド';
 const description = '水曜日のダウンタウンの人気シリーズを企画別に探せる配信ガイド。名探偵津田、電気イスゲーム、モンスターハウス、モンスターアイドル、モンスターラブの見る順番とU-NEXTの各話リンクをまとめました。';
@@ -24,12 +24,8 @@ const description = '水曜日のダウンタウンの人気シリーズを企�
 	</section>
 
 	<section aria-labelledby="streaming-heading">
-		<h2 id="streaming-heading">過去回と見逃し配信</h2>
-		<p>U-NEXTでは、掲載している過去回を月額プランの見放題で視聴できます。TVerでは最新回や一部の過去回が期間限定で無料配信されます。</p>
-		<ul>
-			<li><a href={tverSeriesUrl}>TVerで現在の無料配信を確認する</a></li>
-			<li><a href={unextFeature}>U-NEXTの『水曜日のダウンタウン』公式特集</a></li>
-		</ul>
+		<h2 id="streaming-heading">過去回はU-NEXTで配信</h2>
+		<p>掲載している過去回は、U-NEXTの月額プランの見放題で視聴できます。配信状況は<a href={unextFeature}>U-NEXTの『水曜日のダウンタウン』公式特集</a>で確認できます。</p>
 	</section>
 </Layout>
 

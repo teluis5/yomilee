@@ -1,6 +1,6 @@
 ---
 import Layout from '../../../layouts/BlogPost.astro';
-import { checkedDate, guides, seriesIndex, seriesPath, tverSeriesUrl, unextFeature } from '../../../data/suidow-series';
+import { checkedDate, guides, seriesIndex, seriesPath, unextFeature } from '../../../data/suidow-series';
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 
 export const getStaticPaths = (() => guides.map((guide) => ({
@@ -11,7 +11,7 @@ export const getStaticPaths = (() => guides.map((guide) => ({
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { guide } = Astro.props;
 const title = `${guide.name}の配信ガイド｜見る順番とU-NEXT各話リンク`;
-const description = `『水曜日のダウンタウン』の「${guide.name}」はどこで見られる？${guide.summary}放送順、U-NEXTの番組内の回番号と各話への直リンク、TVerの無料配信を確認する方法をまとめました。`;
+const description = `『水曜日のダウンタウン』の「${guide.name}」はどこで見られる？${guide.summary}見る順番、放送日、U-NEXTでの回番号と各話への直リンクをまとめました。`;
 const formatDate = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long', timeZone: 'Asia/Tokyo' });
 ---
 
@@ -41,11 +41,6 @@ const formatDate = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long', timeZon
 				</ol>
 			</div>
 		))}
-	</section>
-
-	<section aria-labelledby="tver-heading">
-		<h2 id="tver-heading">TVerの無料配信</h2>
-		<p><time datetime={checkedDate}>{formatDate.format(new Date(checkedDate))}</time>時点で、掲載回のTVer無料配信と終了日時は確認できていません。期間限定で再配信される場合があるので、<a href={tverSeriesUrl}>TVerの番組ページ</a>で最新情報を確認できます。</p>
 		<p class="sources">参照 <a href={unextFeature}>U-NEXT公式特集</a>・<a href={guide.source.url}>{guide.source.label}</a></p>
 	</section>
 

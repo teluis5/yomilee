@@ -16,7 +16,6 @@ type Series = {
 
 export const checkedDate = '2026-12-13';
 export const unextFeature = 'https://www.video.unext.jp/po2/suiyobinodowntown';
-export const tverSeriesUrl = 'https://tver.jp/series/srf5mcrw4o';
 export const seriesPath = (slug: string) => `/site/tv/${slug}/`;
 
 const archivalRelease = {
@@ -102,7 +101,7 @@ export const guides: Series[] = [
 		name: 'モンスターラブ',
 		summary: 'クロちゃんの恋人探しを追う2022年の企画。本編は全6回。',
 		intro: 'クロちゃんの恋人探しを追う企画です。第1話はU-NEXTで「クロちゃん3年ぶりの新連載企画スタート！」というタイトルで掲載されています。第2話から沖縄での共同生活が始まります。',
-		source: { label: 'TVerでの過去の再配信と放送日の記録', url: 'https://mantan-web.jp/article/20241219dog00m200036000c.html' },
+		source: { label: 'モンスターラブ各話の放送日の記録', url: 'https://mantan-web.jp/article/20241219dog00m200036000c.html' },
 		groups: [{
 			title: '本編 第1話から最終回まで',
 			episodes: [
@@ -120,7 +119,7 @@ export const guides: Series[] = [
 export const detective = {
 	slug: 'meitantei-tsuda',
 	name: '名探偵津田',
-	summary: '第1弾から第5話前編まで。特別編とTVerの配信期限も掲載。',
+	summary: '第1弾から第5話前編まで。長袖SPや倉田SPも放送順に掲載。',
 };
 
 export const seriesIndex = [detective, ...guides];
