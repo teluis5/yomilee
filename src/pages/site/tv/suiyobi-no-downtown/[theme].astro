@@ -56,7 +56,11 @@ const formatDate = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long', timeZon
 	))}
 
 	<nav aria-label="ほかのテーマ">
-		<p>{themes.filter((other) => other.slug !== theme.slug).map((other) => <a href={themePath(other.slug)}>{other.name}も見る</a>)}</p>
+		<ul class="other-themes" role="list">
+			{themes.filter((other) => other.slug !== theme.slug).map((other) => (
+				<li><a href={themePath(other.slug)}>{other.name}も見る</a></li>
+			))}
+		</ul>
 	</nav>
 	<p class="source-list">放送情報の出典 {theme.sources.map((source) => <a href={source.url}>{source.label}</a>)}</p>
 </Layout>
@@ -64,7 +68,8 @@ const formatDate = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long', timeZon
 <style>
 	.topic-nav ul, .episodes { list-style: none; padding: 0; }
 	.topic-nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-	.topic-nav li, .theme-episode { margin: 0; }
+	.other-themes { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; list-style: none; padding: 0; }
+	.topic-nav li, .other-themes li, .theme-episode { margin: 0; }
 	.topic-nav a, .watch {
 		display: inline-flex;
 		align-items: center;

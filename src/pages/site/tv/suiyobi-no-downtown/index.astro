@@ -4,7 +4,7 @@ import { checkedDate, seriesCategories, seriesIndex, seriesPath, unextFeature } 
 import { themes, themePath } from '../../../../data/suidow-themes';
 
 const title = '水曜日のダウンタウン 配信ハブ｜企画一覧・見る順番';
-const description = '水曜日のダウンタウンの企画をシリーズ別・テーマ別に探せる配信ハブ。名探偵津田や国道ラーメンマラソンの見る順番、大食い・グルメ企画や対決・ゲーム企画の放送日とU-NEXTリンクをまとめています。';
+const description = '水曜日のダウンタウンの企画をシリーズ別・テーマ別に探せる配信ハブ。名探偵津田や国道ラーメンマラソンの見る順番、大食い・対決・ドッキリ・説検証などの放送日とU-NEXTリンクをまとめています。';
 const groups = seriesCategories.map((category) => ({
 	...category,
 	series: seriesIndex.filter((guide) => guide.category === category.id),
@@ -13,7 +13,7 @@ const groups = seriesCategories.map((category) => ({
 
 <Layout title={title} description={description} pubDate={new Date(checkedDate)} inArticleAds={false}>
 	<p class="parent-link"><a href="/site/tv/">テレビ配信ガイド</a></p>
-	<p class="hub-intro">名探偵津田などのシリーズから、大食いやゲームなどのテーマから、見返したい回を探せます。各ガイドからU-NEXTの該当回へ進めます。</p>
+	<p class="hub-intro">名探偵津田などのシリーズや、大食い・対決・ドッキリ・説検証のテーマから、見返したい回を探せます。各ガイドからU-NEXTの該当回へ進めます。</p>
 
 	<nav class="category-jump" aria-label="企画のジャンル">
 		<ul role="list">
