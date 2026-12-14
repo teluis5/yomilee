@@ -10,6 +10,7 @@ const individuallyLinkedVideos = allOfficialVideos.filter((video) => youtubeClip
 <Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
 	<p>公式YouTubeで依頼の名場面を見て、続きや番組全体も見たくなった方へ。動画のタイトルから放送回を探し、対応を確認できた回はU-NEXTの各話ページへ進めます。</p>
 	<p class="notice"><strong>YouTube動画は依頼ごとの番組クリップです。</strong>放送回全編ではありません。番組全体を見たい場合は、U-NEXTの該当回またはTVer・ABEMAの最新回をご確認ください。公式動画は予告なく公開終了となる場合があります。</p>
+	<p>U-NEXTの作品名には「松本人志局長ver.」とありますが、松本さんの休演期間中は探偵や特命局長が局長を務めた回もあります。作品名だけで出演者や配信有無を判断せず、放送回の内容と照合できた動画だけ個別回へリンクしています。</p>
 	<p><time datetime={catalog.checkedOn}>{catalog.checkedOn.replaceAll('-', '/')}</time>時点で<a href={`https://www.youtube.com/@Knight_in_night/search?query=${encodeURIComponent('探偵ナイトスクープ')}`} target="_blank" rel="noopener noreferrer">ABCテレビ公式チャンネルの動画一覧・検索結果</a>を突き合わせ、重複と他番組のタイトルが付いた投稿を除いた<strong>{allOfficialVideos.length}本</strong>を一覧にしました。YouTubeの公開状態や検索結果は変わる場合があります。</p>
 
 	<section aria-labelledby="youtube-heading">
@@ -29,12 +30,12 @@ const individuallyLinkedVideos = allOfficialVideos.filter((video) => youtubeClip
 						<a href={`https://www.youtube.com/watch?v=${video.videoId}`} target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
 						{episode
 							? <a class="primary" href={getEpisodeUrl(episode.id)} target="_blank" rel="noopener noreferrer">U-NEXT・第{episode.number}話を見る</a>
-							: <a class="primary" href={catalog.currentSource} target="_blank" rel="noopener noreferrer">U-NEXT作品一覧で探す</a>}
+							: <span class="unavailable">一致するU-NEXTフル尺は確認できません</span>}
 					</div>
 				</article>;
 			})}
 		</div>
-		<p>U-NEXTの個別回リンクは、YouTube動画との対応を直接確認できた回だけに付けています。そのほかは<a href={catalog.currentSource} target="_blank" rel="noopener noreferrer">U-NEXTの作品一覧</a>で依頼内容や放送日からお探しください。</p>
+		<p>U-NEXTの個別回に直接リンクしているのは、動画と配信回の内容が一致したことを確認できたものだけです。「一致するU-NEXTフル尺は確認できません」と表示した動画は、対応する個別配信回を特定できていません。作品一覧へ一律に誘導しないようにしています。</p>
 	</section>
 
 	<section aria-labelledby="services-heading">
@@ -45,7 +46,7 @@ const individuallyLinkedVideos = allOfficialVideos.filter((video) => youtubeClip
 			<li><a href={catalog.tver} target="_blank" rel="noopener noreferrer">TVer｜最新回の見逃し配信</a>：無料。配信中の回と終了日時はリンク先で確認してください。</li>
 			<li><a href={catalog.abema} target="_blank" rel="noopener noreferrer">ABEMA｜探偵！ナイトスクープ</a>：最新回などの配信状況を確認できます。</li>
 		</ul>
-		<p>放送直後の無料見逃しは最新回が中心です。YouTubeにある個別依頼の動画から過去回全体を見たい場合は、U-NEXTの作品ページで題名や放送日を照合してください。</p>
+		<p>放送直後の無料見逃しは最新回が中心です。YouTubeの依頼動画に対応するU-NEXT配信回を確認できた場合は、上のカードからその個別話へ直接移動できます。</p>
 	</section>
 
 	<section aria-labelledby="archive-heading">
@@ -82,5 +83,6 @@ const individuallyLinkedVideos = allOfficialVideos.filter((video) => youtubeClip
 	.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-block-start:.85rem}
 	.actions a{display:inline-block;padding:.55rem .75rem;border:1px solid #536372;border-radius:.45rem;font-weight:700;text-decoration:none}
 	.actions .primary{background:#173b5e;color:white;border-color:#173b5e}
+	.unavailable{display:inline-block;padding:.55rem .75rem;border:1px solid #a7afb8;border-radius:.45rem;color:#4d5965;font-size:.92rem}
 	[hidden]{display:none!important}
 </style>

@@ -58,6 +58,12 @@ export const youtubeClips = [
 		episode: 150,
 		keywords: '野球 検証 糸井嘉男 尿意 2026年5月22日',
 	},
+	{
+		title: '骨折してもお酒をやめない88歳じいじVS本音が聞きたいひ孫たち「お酒と私たち、どっちが大事なの？」',
+		videoId: 'zvUK1iS4Vm0',
+		episode: 155,
+		keywords: '骨折 88歳 酒 お酒 ひ孫 2026年6月26日',
+	},
 ] as const;
 
 export const getEpisodeUrl = (id: string) => `https://video.unext.jp/episode/SID0052759/${id}`;
