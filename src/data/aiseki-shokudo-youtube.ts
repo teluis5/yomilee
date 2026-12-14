@@ -17,9 +17,9 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "Bbe8t1kfnIA",
     "title": "COWCOW多田 絶対にスベらない\"極み芸\"　#千鳥 #相席食堂 #ナイトinナイト #shorts",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 415,
+    "broadcastDate": "2026/10/27",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/261027.html"
   },
   {
     "videoId": "QqlnFpP-U50",
@@ -52,9 +52,9 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "yq3_sz9mnmo",
     "title": "ますだおかだの視線の合わない宣材写真　#千鳥 #相席食堂 #ナイトinナイト #shorts",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 411,
+    "broadcastDate": "2026/9/29",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260929.html"
   },
   {
     "videoId": "oAkRdMzhPEY",
@@ -66,44 +66,44 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "iIzoPR0ELfc",
     "title": "【相席食堂】キャラと素 2つの姿で対決！ダブリューインパクト アムロ・レイのキャラで大ブレイク！若井おさむの素　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 416,
+    "broadcastDate": "2026/11/3",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/261103.html"
   },
   {
     "videoId": "EyDbfAHDboI",
     "title": "【相席食堂】キャラと素 2つの姿で対決！ダブリューインパクト すち子でおなじみ！吉本新喜劇座長・すっちー　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 416,
+    "broadcastDate": "2026/11/3",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/261103.html"
   },
   {
     "videoId": "fr7nhNl5kNg",
     "title": "【相席食堂】キャラと素 2つの姿で対決！ダブリューインパクト エントリーNo.1 若井おさむのキャラ\"アムロ・レイ\"　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 416,
+    "broadcastDate": "2026/11/3",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/261103.html"
   },
   {
     "videoId": "ByU8jYkDqhc",
     "title": "コットンきょん 夢のような〇〇！？　#千鳥 #相席食堂 #ナイトinナイト #shorts",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 409,
+    "broadcastDate": "2026/9/15",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260915.html"
   },
   {
     "videoId": "WjSpznXSjLQ",
     "title": "【相席食堂】芸事を極め一目置かれる\"極み人\"が相席旅へ M-1＆THE MANZAIを制した二冠王 パンクブーブー佐藤哲夫　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 415,
+    "broadcastDate": "2026/10/27",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/261027.html"
   },
   {
     "videoId": "klwkzVLDgrI",
     "title": "【相席食堂】芸事を極め一目置かれる\"極み人\"が相席旅へ 数多の賞レースを制覇 COWCOW多田健二　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 415,
+    "broadcastDate": "2026/10/27",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/261027.html"
   },
   {
     "videoId": "s1DRJbAykH0",
@@ -115,9 +115,9 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "IT_1dfMKl6M",
     "title": "【相席食堂】奇天烈女性ピン芸人 牧野ステテコ 大自然でサウナを満喫\"神山スキーランド\"　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 414,
+    "broadcastDate": "2026/10/20",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/261020.html"
   },
   {
     "videoId": "Jt4f4aAjp_w",
@@ -129,58 +129,58 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "ZZy7NPcX_NQ",
     "title": "ヒールレスラー ラム会長 プロレス技炸裂！？　#千鳥 #相席食堂 #ナイトinナイト #shorts",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 406,
+    "broadcastDate": "2026/8/25",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260825.html"
   },
   {
     "videoId": "fssJGZimJDo",
     "title": "【相席食堂】五輪2大会連続メダリスト 日本卓球界の先駆者・福原愛 白熱の温泉卓球対決！\"TAKAYU 温泉パーラー\"　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 413,
+    "broadcastDate": "2026/10/13",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/261013.html"
   },
   {
     "videoId": "LXGZiUmVB4k",
     "title": "【相席食堂】パリ五輪・柔道女子57kg級金メダリスト 出口クリスタ 地元民が愛する銘菓・くじら餅\"永井久慈良餅店\"　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 413,
+    "broadcastDate": "2026/10/13",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/261013.html"
   },
   {
     "videoId": "nDd0zy82Ut4",
     "title": "【相席食堂】キングオブコントファイナリスト や団 ロングサイズ伊藤　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 412,
+    "broadcastDate": "2026/10/6",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/261006.html"
   },
   {
     "videoId": "gWArZHQ0IEg",
     "title": "【相席食堂】映画・ドラマ・ミュージカルで大活躍 城田優 採れたてしいたけを炭火で楽しむ\"仲しい茸園\"　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 412,
+    "broadcastDate": "2026/10/6",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/261006.html"
   },
   {
     "videoId": "XL9CiuCBh8o",
     "title": "人気俳優！？キバちゃん参戦！　#千鳥 #相席食堂 #ナイトinナイト #shorts",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 407,
+    "broadcastDate": "2026/9/1",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260901.html"
   },
   {
     "videoId": "a8zCIORcBb8",
     "title": "【相席食堂】大悟熱望の神企画 ゴゴスマ相席 ますだおかだ岡田圭右　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 411,
+    "broadcastDate": "2026/9/29",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260929.html"
   },
   {
     "videoId": "j6IKt7j1kw4",
     "title": "【相席食堂】大悟熱望の神企画 ゴゴスマ相席 1人目の旅人はMC石井亮次　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 411,
+    "broadcastDate": "2026/9/29",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260929.html"
   },
   {
     "videoId": "0EK1Cal8gPQ",
@@ -192,23 +192,23 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "Ss_Mke673lY",
     "title": "【相席食堂】ごくせん出演の名脇役 脇知弘   トガった旅人相席　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 410,
+    "broadcastDate": "2026/9/22",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260922.html"
   },
   {
     "videoId": "UywOLSk67No",
     "title": "【相席食堂】閃光の催眠術師 十文字幻斎　トガった旅人相席　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 410,
+    "broadcastDate": "2026/9/22",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260922.html"
   },
   {
     "videoId": "JAdA6p2Gl3g",
     "title": "【相席食堂】レインボー池田\"グループの世界観を一人で担う韓国アイドル\" コラーゲンたっぷり！すっぽんラーメン　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 409,
+    "broadcastDate": "2026/9/15",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260915.html"
   },
   {
     "videoId": "_H5ht5lqLTc",
@@ -220,16 +220,16 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "L11FUYJQTN8",
     "title": "syudou 浮気現場に遭遇！？　#千鳥 #相席食堂 #ナイトinナイト #shorts",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 401,
+    "broadcastDate": "2026/7/21",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260721.html"
   },
   {
     "videoId": "5NZ4gCXfC1s",
     "title": "【相席食堂】芸歴35年のカレー好き芸人 キャイーン天野ひろゆき 旧オリエンタルホテル伝統の欧風カレー \"Sion\"　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 408,
+    "broadcastDate": "2026/9/8",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260908.html"
   },
   {
     "videoId": "wPV6d4pTgG8",
@@ -241,16 +241,16 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "9hgjAepAvfI",
     "title": "【相席食堂】ダイヤの原石を発掘するロケの祭典 暗黒プロレス組織666のヒールレスラー ラム会長　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 407,
+    "broadcastDate": "2026/9/1",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260901.html"
   },
   {
     "videoId": "4pueApAy2Z8",
     "title": "【相席食堂】ダイヤの原石を発掘するロケの祭典 グルメ動画がSNSで話題 俳優・キバちゃん　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 407,
+    "broadcastDate": "2026/9/1",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260901.html"
   },
   {
     "videoId": "9cllcHyg7bc",
@@ -262,44 +262,44 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "GqrCZL2rHXc",
     "title": "【相席食堂】ダイヤの原石を発掘するロケの祭典 SUPER★DRAGON ジャン海渡　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 407,
+    "broadcastDate": "2026/9/1",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260901.html"
   },
   {
     "videoId": "8Zn_uL9Q4nE",
     "title": "【相席食堂】ダイヤの原石を発掘するロケの祭典 サッカー日本代表 トルシエ元監督の通訳 フランス人ダバディ　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 406,
+    "broadcastDate": "2026/8/25",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260825.html"
   },
   {
     "videoId": "k1WP_ndzFis",
     "title": "【相席食堂】ダイヤの原石を発掘するロケの祭典 元日経トレンディ編集長 北村森　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 407,
+    "broadcastDate": "2026/9/1",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260901.html"
   },
   {
     "videoId": "5DzIfnoK1rE",
     "title": "ヤンシー＆マリコンヌ 遅すぎる合いの手　#千鳥 #相席食堂 #ナイトinナイト #shorts",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 398,
+    "broadcastDate": "2026/6/30",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260630.html"
   },
   {
     "videoId": "cjwn3Khtdcg",
     "title": "【相席食堂】新風到来 次世代スターが登場 ノブ激推しのツッコミモンスター タコス　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 405,
+    "broadcastDate": "2026/8/18",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260818.html"
   },
   {
     "videoId": "yDG9haOkNuw",
     "title": "【相席食堂】新風到来 次世代スターが登場 スターダストの新星 超特急タカシ　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 405,
+    "broadcastDate": "2026/8/18",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260818.html"
   },
   {
     "videoId": "Pht0y6KZzso",
@@ -311,16 +311,16 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "aWOXJAVP7Lg",
     "title": "【相席食堂】THE SECONDS優勝おめでとう相席 高校の同級生コンビ・トットが地元に凱旋　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 403,
+    "broadcastDate": "2026/8/4",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260804.html"
   },
   {
     "videoId": "3R3c9yUxtTg",
     "title": "苦節34年 ブー＆ムー 相方の裏切り！？　#千鳥 #相席食堂 #ナイトinナイト #shorts",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 398,
+    "broadcastDate": "2026/6/30",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260630.html"
   },
   {
     "videoId": "teFe_bpRRwE",
@@ -332,9 +332,9 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "NUkxJdzDTa0",
     "title": "【相席食堂】視聴者層拡大！さわやか相席 三代目J SOUL BROTHERS 山下健二郎が参戦　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 402,
+    "broadcastDate": "2026/7/28",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260728.html"
   },
   {
     "videoId": "UYag_uKRnXA",
@@ -346,16 +346,16 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "cU9KNf1DALo",
     "title": "【相席食堂】ABCお笑いグランプリのナレーター ラッパー・アフロ だんじりグッズも取り扱うデカ盛りクレープ店 Rainbow　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 401,
+    "broadcastDate": "2026/7/21",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260721.html"
   },
   {
     "videoId": "IWoEJcRR6Yc",
     "title": "【相席食堂】「うっせぇわ」を手掛けたボカロP syudou 絶品グルメひしめく住吉公園の新名所 汐かけ横丁　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 401,
+    "broadcastDate": "2026/7/21",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260721.html"
   },
   {
     "videoId": "qZMm7TE_cMU",
@@ -367,30 +367,30 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "0UBknpfq1vg",
     "title": "【相席食堂】白髪の元NHKアナウンサー 登坂淳一 カスタム自在！本格中華の味 百味麻辣湯　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 400,
+    "broadcastDate": "2026/7/14",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260714.html"
   },
   {
     "videoId": "yw0YwNm7b18",
     "title": "【相席食堂】西川忠志の弾丸日帰り相席旅 inソウル 男性にも大人気のコスメブランド Laka　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 399,
+    "broadcastDate": "2026/7/7",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260707.html"
   },
   {
     "videoId": "lkHNbVP1BOk",
     "title": "きしたかの高野が遭遇した尾道の紅茶屋　#千鳥 #相席食堂 #ナイトinナイト #shorts",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 394,
+    "broadcastDate": "2026/5/26",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260526.html"
   },
   {
     "videoId": "-45_VU0tJJA",
     "title": "【相席食堂】苦節34年 プー＆ムー 瓦割り体験ができる 谷池健司製瓦所　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 398,
+    "broadcastDate": "2026/6/30",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260630.html"
   },
   {
     "videoId": "K5uqMwZVGRM",
@@ -451,9 +451,9 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "drw_6BTL12o",
     "title": "HIPHOP界のカリスマAK-69 マンション纏って参戦！？　#千鳥 #相席食堂 #ナイトinナイト #shorts",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 388,
+    "broadcastDate": "2026/4/14",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260414.html"
   },
   {
     "videoId": "F2rEMtMqw1Q",
@@ -465,9 +465,9 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "ISYMYIHzc5A",
     "title": "【相席食堂】芸能界で活躍する双子が躍動 仲良し双子相席 ザ・たっちが\"特撮の神様\"円谷英二の故郷へ　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 395,
+    "broadcastDate": "2026/6/2",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260602.html"
   },
   {
     "videoId": "Nrdh4i8W5TI",
@@ -479,30 +479,30 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "0UYEmY6yhg8",
     "title": "【相席食堂】キレる男・きしたかの高野の相席旅　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 394,
+    "broadcastDate": "2026/5/26",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260526.html"
   },
   {
     "videoId": "AjMJKSiL5O4",
     "title": "【相席食堂】青木マッチョの相席旅！視聴者層拡大！癒やしの猫相席 　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 394,
+    "broadcastDate": "2026/5/26",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260526.html"
   },
   {
     "videoId": "-1G4JUChSx4",
     "title": "【相席食堂】イクメンパパ相席 子育てを楽しむパパ JOY ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 393,
+    "broadcastDate": "2026/5/19",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260519.html"
   },
   {
     "videoId": "y3Dox9P0JOw",
     "title": "【相席食堂】イクメンパパ相席 子育てを楽しむパパ ユージ ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 393,
+    "broadcastDate": "2026/5/19",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260519.html"
   },
   {
     "videoId": "UbOtkmJD3Xk",
@@ -521,9 +521,9 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "Nb0fb-4oebk",
     "title": "【相席食堂】祝！R-1グランプリ2026王者 相席野球でお馴染みの今井らいぱち参戦 ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 392,
+    "broadcastDate": "2026/5/12",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260512.html"
   },
   {
     "videoId": "H8lMi_dc9c0",
@@ -563,16 +563,16 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "GYzN0IjUgv0",
     "title": "【相席食堂】芸歴31年 くわばたりえ カリスマ主婦の飾らない相席旅 ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 389,
+    "broadcastDate": "2026/4/21",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260421.html"
   },
   {
     "videoId": "AsVdeXHe32M",
     "title": "【相席食堂】ブラックマヨネーズ小杉初参戦 憧れの木村拓哉の足跡を追う旅へ ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 389,
+    "broadcastDate": "2026/4/21",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260421.html"
   },
   {
     "videoId": "95THqFdSZXg",
@@ -584,23 +584,23 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "wuifbiLu9MM",
     "title": "【相席食堂】AK-69 相席上等HIP HOP界のカリスマ ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 388,
+    "broadcastDate": "2026/4/14",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260414.html"
   },
   {
     "videoId": "QNELZ9PgxsM",
     "title": "【相席食堂】モンスターエンジン西森 120年続く伝統の技 爪ヤスリ製作所 ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 388,
+    "broadcastDate": "2026/4/14",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260414.html"
   },
   {
     "videoId": "n2EBDOAGaS0",
     "title": "【相席食堂】今話題の人相席！高橋成美   那珂湊おさかな市場へ　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 387,
+    "broadcastDate": "2026/4/7",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260407.html"
   },
   {
     "videoId": "CzbUocyvhAs",
@@ -1172,23 +1172,23 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "hAhCiFx8-hg",
     "title": "【相席食堂】未来のスターを発掘するロケの祭典 新進気鋭の下ネタロックバンド ひらさか一人っ子 ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 407,
+    "broadcastDate": "2026/9/1",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260901.html"
   },
   {
     "videoId": "vW19bssNrQc",
     "title": "【相席食堂】未来のスターを発掘するロケの祭典 日本UFO協会会長 ミスターキャロ ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 407,
+    "broadcastDate": "2026/9/1",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260901.html"
   },
   {
     "videoId": "3m3IDQreAj4",
     "title": "【相席食堂】未来のスターを発掘するロケの祭典 世界3位の髭マジシャン JONIO ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 407,
+    "broadcastDate": "2026/9/1",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260901.html"
   },
   {
     "videoId": "yQGMMSOMq2o",
@@ -1200,9 +1200,9 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "Z0hE99U8OyM",
     "title": "【相席食堂】蓮久寺３８代目住職・三木大雲の相席旅　青田買いSP ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 406,
+    "broadcastDate": "2026/8/25",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260825.html"
   },
   {
     "videoId": "qjCE7RwvMn4",
@@ -2159,9 +2159,9 @@ export const allOfficialYoutubeVideos = [
   {
     "videoId": "2ySqiUfEaO0",
     "title": "【相席食堂】ダイヤの原石を発掘するロケの祭典 ！　ナイトinナイト",
-    "episode": null,
-    "broadcastDate": null,
-    "programUrl": null
+    "episode": 407,
+    "broadcastDate": "2026/9/1",
+    "programUrl": "https://www.asahi.co.jp/aisekishokudou/backnumber/260901.html"
   },
   {
     "videoId": "rtOykpQulps",
