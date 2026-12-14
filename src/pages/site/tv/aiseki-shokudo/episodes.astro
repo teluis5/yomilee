@@ -6,7 +6,7 @@ const title = '相席食堂 U-NEXT全話一覧｜各話の直リンク';
 const description = `U-NEXTで配信中の相席食堂全${allEpisodes.length}話を話数順に一覧。公式YouTubeクリップから見つけた回やテーマ企画を検索して各話へ進めます。`;
 ---
 <Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
-	<p>U-NEXTの番組ページに掲載されている全{allEpisodes.length}話を、各話の直リンクでまとめました。公式YouTubeのクリップから来た方は、出演者名・企画名・話数で検索してください。企画情報を確認できた回は題名とタグも表示しています。</p>
+	<p>U-NEXTの番組ページに掲載されている全{allEpisodes.length}話を、各話の直リンクでまとめました。<a href={catalog.abcArchive} target="_blank" rel="noopener noreferrer">ABC公式の過去放送内容</a>で確認した企画名・出演者を収録した回は、話数検索に使えます。</p>
 	<p>掲載回数は<time datetime={catalog.checkedOn}>{formatDate(catalog.checkedOn)}</time>時点のものです。配信状況とエピソード名は<a href={catalog.source} target="_blank" rel="noopener noreferrer">U-NEXT番組ページ</a>で最新情報をご確認ください。</p>
 	<label for="episode-search">話数・企画名・出演者で検索</label>
 	<input id="episode-search" type="search" placeholder="例：第414話、猫相席、石塚英彦" autocomplete="off" />

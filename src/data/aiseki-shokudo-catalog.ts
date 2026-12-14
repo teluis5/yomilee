@@ -1,6 +1,8 @@
 export const catalog = {
 	checkedOn: '2026-12-14',
 	source: 'https://video.unext.jp/title/SID0050835',
+	abcArchive: 'https://www.asahi.co.jp/aisekishokudou/backnumber/',
+	youtubeSource: 'https://www.youtube.com/playlist?list=UUwNy0xYVR3mlfFTUBoZchrg',
 	collection: 'SID0050835',
 	count: 416,
 	// U-NEXT episode IDs captured from its seven public catalog pages on checkedOn.
@@ -36,31 +38,58 @@ export const youtubeClips = [
 		title: '時代と寝た男相席｜ホリ＆広燈',
 		videoId: 'auYG9y8KUkk',
 		episode: 310,
+		broadcastDate: '2024/9/3',
+		programUrl: 'https://www.asahi.co.jp/aisekishokudou/backnumber/240903.html',
 		keywords: '時代と寝た男 ホリ 広燈 ものまね',
 	},
 	{
 		title: '世界遺産登録を目指す街でパワフルな旅人が相席',
 		videoId: 'HEmT1uPtBPI',
 		episode: 391,
+		broadcastDate: '2026/5/5',
+		programUrl: 'https://www.asahi.co.jp/aisekishokudou/backnumber/260505.html',
 		keywords: '明日香村 島田珠代 藤井隆 世界遺産',
 	},
 	{
 		title: 'M!LK塩﨑太智の相席旅',
 		videoId: 'CzbUocyvhAs',
 		episode: 387,
+		broadcastDate: '2026/4/7',
+		programUrl: 'https://www.asahi.co.jp/aisekishokudou/backnumber/260407.html',
 		keywords: 'M!LK 塩﨑太智 京都 宇治',
 	},
 	{
 		title: '竹中知華の相席旅',
 		videoId: 'qZMm7TE_cMU',
 		episode: 400,
+		broadcastDate: '2026/7/14',
+		programUrl: 'https://www.asahi.co.jp/aisekishokudou/backnumber/260714.html',
 		keywords: '竹中知華 沖縄 読谷村',
 	},
 	{
 		title: 'ホンジャマカ石塚英彦「こってり＆さっぱりグルメ相席」',
 		videoId: 'Jt4f4aAjp_w',
 		episode: 414,
+		broadcastDate: '2026/10/20',
+		programUrl: 'https://www.asahi.co.jp/aisekishokudou/backnumber/261020.html',
 		keywords: 'ホンジャマカ 石塚英彦 牧野ステテコ グルメ',
+	},
+
+	{
+		title: '【相席食堂】ロケ頂上決戦！漫才協会-1グランプリ ギター漫談師 結城たかし',
+		videoId: 'JV20G5E8JDA',
+		episode: null,
+		broadcastDate: '2026/12/8',
+		programUrl: 'https://www.asahi.co.jp/aisekishokudou/backnumber/261208.html',
+		keywords: '漫才協会-1グランプリ 後半戦 結城たかし',
+	},
+	{
+		title: '【相席食堂】ロケ頂上決戦！漫才協会-1グランプリ コンビ歴61年の漫才師 おぼん・こぼん',
+		videoId: 'sT1ITAyOGRc',
+		episode: null,
+		broadcastDate: '2026/12/8',
+		programUrl: 'https://www.asahi.co.jp/aisekishokudou/backnumber/261208.html',
+		keywords: '漫才協会-1グランプリ 後半戦 おぼん こぼん',
 	},
 ] as const;
 
