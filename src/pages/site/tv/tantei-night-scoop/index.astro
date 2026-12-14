@@ -1,49 +1,40 @@
 ---
 import Layout from '../../../../layouts/BlogPost.astro';
-import { catalog, confirmedEpisodes, getEpisodeUrl, youtubeClips, youtubeClipsUnmatched } from '../../../../data/tantei-night-scoop-catalog';
+import { catalog, confirmedEpisodes, getEpisodeUrl, youtubeClips } from '../../../../data/tantei-night-scoop-catalog';
+import { allOfficialVideos } from '../../../../data/tantei-night-scoop-youtube';
 
 const title = '探偵！ナイトスクープ配信ガイド｜YouTube・U-NEXT・TVer';
 const description = '探偵！ナイトスクープの公式YouTube動画から放送回を探し、U-NEXTの個別話へ。TVer・ABEMAの最新回と局長時代別の配信先もまとめました。';
-const matchedClips = youtubeClips.flatMap((clip) => {
-	const episode = confirmedEpisodes.find((item) => item.number === clip.episode);
-	return episode ? [{ ...clip, ...episode, url: getEpisodeUrl(episode.id) }] : [];
-});
+const individuallyLinkedVideos = allOfficialVideos.filter((video) => youtubeClips.some((clip) => clip.videoId === video.videoId && confirmedEpisodes.some((episode) => episode.number === clip.episode)));
 ---
 <Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
 	<p>公式YouTubeで依頼の名場面を見て、続きや番組全体も見たくなった方へ。動画のタイトルから放送回を探し、対応を確認できた回はU-NEXTの各話ページへ進めます。</p>
 	<p class="notice"><strong>YouTube動画は依頼ごとの番組クリップです。</strong>放送回全編ではありません。番組全体を見たい場合は、U-NEXTの該当回またはTVer・ABEMAの最新回をご確認ください。公式動画は予告なく公開終了となる場合があります。</p>
-	<p>ここでは公式チャンネルで確認できた動画を10本掲載しています。チャンネルの全投稿を網羅した一覧ではありません。さらに探す場合は<a href="https://www.youtube.com/@Knight_in_night/search?query=%E6%8E%A2%E5%81%B5%E3%83%8A%E3%82%A4%E3%83%88%E3%82%B9%E3%82%AF%E3%83%BC%E3%83%97" target="_blank" rel="noopener noreferrer">公式チャンネル内の「探偵ナイトスクープ」検索結果</a>もご利用ください。</p>
+	<p><time datetime={catalog.checkedOn}>{catalog.checkedOn.replaceAll('-', '/')}</time>時点で<a href={`https://www.youtube.com/@Knight_in_night/search?query=${encodeURIComponent('探偵ナイトスクープ')}`} target="_blank" rel="noopener noreferrer">ABCテレビ公式チャンネルの検索結果</a>から、重複と他番組のタイトルが付いた投稿を除いた<strong>{allOfficialVideos.length}本</strong>を一覧にしました。YouTubeの公開状態や検索結果は変わる場合があります。</p>
 
 	<section aria-labelledby="youtube-heading">
 		<h2 id="youtube-heading">YouTubeから放送回を探す</h2>
-		<label for="clip-search">動画タイトル・依頼内容・出演者で検索</label>
+		<label for="clip-search">動画タイトル・依頼内容で検索</label>
 		<input id="clip-search" type="search" placeholder="例：娘、野球、尿意" autocomplete="off" />
-		<p id="clip-count" role="status" aria-live="polite">公式YouTube動画 {matchedClips.length + youtubeClipsUnmatched.length}本（うち個別回を確認済み {matchedClips.length}本）</p>
+		<p id="clip-count" role="status" aria-live="polite">公式YouTube動画 {allOfficialVideos.length}本（U-NEXT個別回への直リンクを確認済み {individuallyLinkedVideos.length}本）</p>
 		<div class="clip-grid">
-			{matchedClips.map((clip) => (
-				<article class="clip-card" data-clip data-search={`${clip.title} ${clip.keywords} 第${clip.episode}話 ${clip.tags.join(' ')}`}>
-					<p class="eyebrow">公式YouTube・第{clip.episode}話（{clip.date}放送）</p>
-					<h3>{clip.title}</h3>
-					<p>{clip.description}</p>
+			{allOfficialVideos.map((video) => {
+				const linkedClip = youtubeClips.find((clip) => clip.videoId === video.videoId);
+				const episode = linkedClip && confirmedEpisodes.find((item) => item.number === linkedClip.episode);
+				const duration = video.durationSeconds ? `${Math.floor(video.durationSeconds / 60)}分${String(video.durationSeconds % 60).padStart(2, '0')}秒` : '時間未取得';
+				return <article class="clip-card" data-clip data-search={video.title.normalize('NFKC').toLowerCase()}>
+					<p class="eyebrow">公式YouTube・{duration}</p>
+					<h3>{video.title}</h3>
 					<div class="actions">
-						<a href={`https://www.youtube.com/watch?v=${clip.videoId}`} target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-						<a class="primary" href={clip.url} target="_blank" rel="noopener noreferrer">U-NEXTで放送回を見る</a>
+						<a href={`https://www.youtube.com/watch?v=${video.videoId}`} target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
+						{episode
+							? <a class="primary" href={getEpisodeUrl(episode.id)} target="_blank" rel="noopener noreferrer">U-NEXT・第{episode.number}話を見る</a>
+							: <a class="primary" href={catalog.currentSource} target="_blank" rel="noopener noreferrer">U-NEXT作品一覧で探す</a>}
 					</div>
-				</article>
-			))}
+				</article>;
+			})}
 		</div>
-		<p>以下はABCテレビ公式チャンネル「ナイトinナイト」の動画ですが、対応する放送回の個別ページを確認できていません。放送回全体を探す場合は、<a href={catalog.currentSource} target="_blank" rel="noopener noreferrer">U-NEXTの作品一覧</a>で依頼内容や放送日を確認してください。</p>
-		<div class="clip-grid">
-			{youtubeClipsUnmatched.map((clip) => (
-				<article class="clip-card" data-clip data-search={`${clip.title} ${clip.keywords}`}>
-					<p class="eyebrow">公式YouTube{clip.published && `・${clip.published}公開`}・放送回の照合未確認</p>
-					<h3>{clip.title}</h3>
-					<p>公式チャンネルの依頼クリップです。対応する放送回とU-NEXTの個別ページは現在確認できていません。</p>
-					<div class="actions"><a href={`https://www.youtube.com/watch?v=${clip.videoId}`} target="_blank" rel="noopener noreferrer">YouTubeで見る</a><a class="primary" href={catalog.currentSource} target="_blank" rel="noopener noreferrer">U-NEXTの作品一覧で探す</a></div>
-				</article>
-			))}
-		</div>
-		<p>動画タイトルや依頼内容で見つからない場合は、<a href={catalog.youtubeChannel} target="_blank" rel="noopener noreferrer">公式YouTubeチャンネル</a>から探してください。</p>
+		<p>U-NEXTの個別回リンクは、YouTube動画との対応を直接確認できた回だけに付けています。そのほかは<a href={catalog.currentSource} target="_blank" rel="noopener noreferrer">U-NEXTの作品一覧</a>で依頼内容や放送日からお探しください。</p>
 	</section>
 
 	<section aria-labelledby="services-heading">
@@ -77,7 +68,7 @@ const matchedClips = youtubeClips.flatMap((clip) => {
 			card.hidden = !match;
 			if (match) visible++;
 		}
-		if (count) count.textContent = `一致する公式動画：${visible}本`;
+		if (count) count.textContent = `一致する公式動画：${visible}本 / ${cards.length}本`;
 	});
 </script>
 
