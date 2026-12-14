@@ -1,4 +1,4 @@
-// Public videos found in the official channel search for 探偵ナイトスクープ.
+// Public videos found in the official channel search and video list for 探偵ナイトスクープ.
 // Deduplicated by YouTube video ID; other Night in Night program-labelled results are excluded.
 export const allOfficialVideos = [
   {
@@ -1790,5 +1790,50 @@ export const allOfficialVideos = [
     "videoId": "Lupepxwkl2k",
     "title": "カナダ在住27歳 ケツ毛の激痛に悩む男",
     "durationSeconds": 285
+  },
+  {
+    "videoId": "VLJscycWQoQ",
+    "title": "【探偵！ナイトスクープ】運動した後は肛門が高温になる？",
+    "durationSeconds": 501
+  },
+  {
+    "videoId": "kYVuX6o171A",
+    "title": "【探偵！ナイトスクープ】人類の限界に挑戦！1秒で言い切れない数字は？　ナイトinナイト",
+    "durationSeconds": 674
+  },
+  {
+    "videoId": "J4lUVrUxcgU",
+    "title": "【探偵！ナイトスクープ】30年以上前の大親友「まめ君」顔を蹴ったことを謝りたい　ナイトinナイト",
+    "durationSeconds": 492
+  },
+  {
+    "videoId": "oPLbEPq1WoA",
+    "title": "【探偵！ナイトスクープ】結婚したら捨てると約束したのに…20年間洗っていない夫の枕　ナイトinナイト",
+    "durationSeconds": 446
+  },
+  {
+    "videoId": "429ieila0Kk",
+    "title": "【せいや伝授】クラス全員を大爆笑させたい…お笑いのイロハをせいや探偵が小学4年生に徹底指導！",
+    "durationSeconds": 525
+  },
+  {
+    "videoId": "DnW-vEdtRbY",
+    "title": "淀川の生き物を狩猟し絶品メシに！驚愕の高級食材を使った林先生の『淀川フルコース』に寛平探偵も感嘆！！",
+    "durationSeconds": 430
+  },
+  {
+    "videoId": "tRWa0jvF5Dk",
+    "title": "【ナイトスクープ】アイアンクローで痛みを感じたい男　ナイトinナイト",
+    "durationSeconds": 416
+  },
+  {
+    "videoId": "_NakEU5ANm4",
+    "title": "【ナイトスクープ】爆笑！小ネタ集  スリムクラブ真栄田　ナイトinナイト",
+    "durationSeconds": 577
+  },
+  {
+    "videoId": "CW3UzRr4P8M",
+    "title": "【ナイトスクープ】97歳のぼるじいさんの夢 ゾウに乗りたい＆メイドカフェ　ナイトinナイト",
+    "durationSeconds": 427
   }
 ] as const;

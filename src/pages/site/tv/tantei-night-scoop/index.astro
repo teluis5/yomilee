@@ -10,7 +10,7 @@ const individuallyLinkedVideos = allOfficialVideos.filter((video) => youtubeClip
 <Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
 	<p>公式YouTubeで依頼の名場面を見て、続きや番組全体も見たくなった方へ。動画のタイトルから放送回を探し、対応を確認できた回はU-NEXTの各話ページへ進めます。</p>
 	<p class="notice"><strong>YouTube動画は依頼ごとの番組クリップです。</strong>放送回全編ではありません。番組全体を見たい場合は、U-NEXTの該当回またはTVer・ABEMAの最新回をご確認ください。公式動画は予告なく公開終了となる場合があります。</p>
-	<p><time datetime={catalog.checkedOn}>{catalog.checkedOn.replaceAll('-', '/')}</time>時点で<a href={`https://www.youtube.com/@Knight_in_night/search?query=${encodeURIComponent('探偵ナイトスクープ')}`} target="_blank" rel="noopener noreferrer">ABCテレビ公式チャンネルの検索結果</a>から、重複と他番組のタイトルが付いた投稿を除いた<strong>{allOfficialVideos.length}本</strong>を一覧にしました。YouTubeの公開状態や検索結果は変わる場合があります。</p>
+	<p><time datetime={catalog.checkedOn}>{catalog.checkedOn.replaceAll('-', '/')}</time>時点で<a href={`https://www.youtube.com/@Knight_in_night/search?query=${encodeURIComponent('探偵ナイトスクープ')}`} target="_blank" rel="noopener noreferrer">ABCテレビ公式チャンネルの動画一覧・検索結果</a>を突き合わせ、重複と他番組のタイトルが付いた投稿を除いた<strong>{allOfficialVideos.length}本</strong>を一覧にしました。YouTubeの公開状態や検索結果は変わる場合があります。</p>
 
 	<section aria-labelledby="youtube-heading">
 		<h2 id="youtube-heading">YouTubeから放送回を探す</h2>
