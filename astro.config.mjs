@@ -11,6 +11,7 @@ export default defineConfig({
 	trailingSlash: 'always',
 	redirects: {
 		'/blog/chiikawa-jet-smartphone-photo/': 'https://teluis.com/blog/chiikawa-jet-smartphone-photo/',
+		'/blog/ana-chiikawa-jet-schedule-guide/': 'https://teluis.com/blog/ana-chiikawa-jet-schedule-guide/',
 	},
 	build: {
 		inlineStylesheets: 'always',
