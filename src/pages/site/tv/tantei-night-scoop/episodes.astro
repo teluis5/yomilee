@@ -6,7 +6,7 @@ const title = '探偵！ナイトスクープ U-NEXT個別回一覧';
 const description = '公式YouTubeで話題の依頼から対応する放送回を探せるよう、U-NEXTの個別エピソード直リンクを整理。放送日・依頼テーマから検索できます。';
 ---
 <Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
-	<p>放送日や依頼テーマから、U-NEXTの個別エピソードページへ移動できます。公式YouTubeの動画との対応を確認した回には「YouTube動画あり」と表示しています。</p>
+	<p><a href={catalog.abcArchive} target="_blank" rel="noopener noreferrer">ABCテレビ公式の過去放送内容</a>で依頼タイトルと放送日を確認し、U-NEXTの話数一覧と照合した個別回を掲載しています。公式YouTube動画との対応を確認した回には「YouTube動画あり」と表示しています。</p>
 	<p>この一覧はU-NEXT側の全配信回ではなく、個別リンクの内容を確認できた回を収録しています。全配信中の回は<a href={catalog.currentSource} target="_blank" rel="noopener noreferrer">U-NEXTの松本人志局長ver.作品ページ</a>で確認してください。</p>
 	<label for="episode-search">放送日・依頼テーマ・話数で検索</label>
 	<input id="episode-search" type="search" placeholder="例：2026/5/15、野球、家族" autocomplete="off" />
