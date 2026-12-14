@@ -1,33 +1,34 @@
 ---
 import Layout from '../../../../layouts/BlogPost.astro';
-import { allEpisodes, catalog, episodeByNumber, featuredEpisodes, formatDate, youtubeClips } from '../../../../data/aiseki-shokudo-catalog';
+import { allEpisodes, catalog, episodeByNumber, featuredEpisodes, formatDate } from '../../../../data/aiseki-shokudo-catalog';
+import { allOfficialYoutubeVideos } from '../../../../data/aiseki-shokudo-youtube';
 
 const title = '相席食堂の配信ガイド｜YouTubeクリップからフル尺を探す';
-const description = '相席食堂の公式YouTubeクリップから該当回を探し、U-NEXTのフル尺へ。配信中416話の各話直リンクと、出演者・テーマ別のシリーズ一覧を掲載。';
+const description = '相席食堂の公式YouTube動画483本を確認。対応する放送回とU-NEXTの個別話を照合し、フル尺の直リンクを案内。';
 const featured = featuredEpisodes.map((item) => {
 	const episode = episodeByNumber.get(item.number);
 	return episode ? { ...item, ...episode } : item;
 });
-const clips = youtubeClips.map((clip) => {
+const clips = allOfficialYoutubeVideos.map((clip) => {
 	const episode = clip.episode === null ? undefined : episodeByNumber.get(clip.episode);
 	return { ...clip, episodeUrl: episode?.url };
 });
 ---
 <Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
-	<p>公式YouTubeで見た名場面の続きを探している方へ。ABCテレビ公式の過去放送内容で企画・出演者・放送日を照合し、配信回が確認できたクリップは<strong>U-NEXTの各話ページからフル尺</strong>へ案内します。</p>
-	<p class="notice"><strong>YouTubeは短い名場面クリップです。</strong>番組のフル尺ではありません。一致回を確認できたクリップは、下のリンクから該当する配信回へ進めます。クリップは公開終了になる場合があります。</p>
+	<p>公式YouTubeで見た相席食堂の動画から、番組のフル尺を探している方へ。ABCテレビ公式の過去放送内容で企画・出演者・放送日を調べ、対応する配信回を確認できた動画は<strong>U-NEXTの各話ページ</strong>へ案内します。</p>
+	<p class="notice"><strong>YouTube動画は番組のフル尺とは限りません。</strong>短いクリップや企画の一部だけの動画もあります。一致回を確認できた動画は、下のリンクから該当する配信回へ進めます。公開中の483本を調査対象として収録しています。動画が公開終了になる場合があります。</p>
 
 	<section aria-labelledby="clip-heading">
-		<h2 id="clip-heading">YouTubeクリップからフル尺を探す</h2>
-		<label class="search-label" for="clip-search">クリップ名・出演者・テーマで検索</label>
+		<h2 id="clip-heading">公式YouTube全483本からフル尺を探す</h2>
+		<label class="search-label" for="clip-search">動画名・出演者・テーマ・放送日で検索</label>
 		<input id="clip-search" class="search" type="search" placeholder="例：石塚英彦、明日香村、M!LK" autocomplete="off" />
-		<p id="clip-count" role="status" aria-live="polite">公式クリップ {clips.length}本を掲載</p>
+		<p id="clip-count" role="status" aria-live="polite">公式YouTubeの相席食堂動画 {clips.length}本を掲載</p>
 		<div class="clip-grid">
 			{clips.map((clip) => (
-				<article class="clip-card" data-clip data-search={`${clip.title} ${clip.keywords} ${clip.broadcastDate} ${clip.episode ?? ''}` }>
-					<p class="eyebrow">公式YouTubeの名場面クリップ</p>
+				<article class="clip-card" data-clip data-search={`${clip.title} ${clip.broadcastDate ?? ''} ${clip.episode ?? ''}` }>
+					<p class="eyebrow">公式YouTube動画</p>
 					<h3>{clip.title}</h3>
-					<p><a href={clip.programUrl} target="_blank" rel="noopener noreferrer">ABC公式放送内容：{clip.broadcastDate}</a>{clip.episode ? ` ・ 該当回：第${clip.episode}話` : ''}</p>
+					{clip.programUrl ? <p><a href={clip.programUrl} target="_blank" rel="noopener noreferrer">ABC公式放送内容：{clip.broadcastDate}</a>{clip.episode ? ` ・ 該当回：第${clip.episode}話` : ''}</p> : <p>ABC公式過去放送内容との一致は未確認</p>}
 					<div class="actions">
 						<a href={`https://www.youtube.com/watch?v=${clip.videoId}`} target="_blank" rel="noopener noreferrer">YouTubeクリップを見る</a>
 						{clip.episodeUrl ? <a class="primary" href={clip.episodeUrl} target="_blank" rel="noopener noreferrer">第{clip.episode}話・U-NEXTでフル尺を見る</a> : <span class="unavailable">一致するU-NEXTフル尺は確認できません</span>}
@@ -35,7 +36,7 @@ const clips = youtubeClips.map((clip) => {
 				</article>
 			))}
 		</div>
-		<p class="source-note"><a href={catalog.abcArchive} target="_blank" rel="noopener noreferrer">ABC公式の過去放送内容一覧</a>でクリップの内容・放送日を照合し、確認できた回だけU-NEXTの個別話へリンクしています。掲載動画はABCテレビ公式の<a href={catalog.youtubeSource} target="_blank" rel="noopener noreferrer">ナイトinナイト公式YouTube動画一覧</a>から選定しています。対応する個別回を確認できない動画は、作品一覧へ誘導せずその旨を表示します。</p>
+		<p class="source-note"><a href={catalog.abcArchive} target="_blank" rel="noopener noreferrer">ABC公式の過去放送内容一覧</a>で動画の内容・放送日を照合し、確認できた回だけU-NEXTの個別話へリンクしています。調査対象はABCテレビ公式の<a href={catalog.youtubeSource} target="_blank" rel="noopener noreferrer">ナイトinナイト公式YouTubeチャンネルの公開中アップロード</a>から、タイトルに「相席食堂」を含む483本です。作品一覧を一致先の代わりにせず、対応する個別回を確認できない動画にはその旨を表示します。</p>
 	</section>
 
 	<section aria-labelledby="series-heading">
@@ -74,7 +75,7 @@ const clips = youtubeClips.map((clip) => {
 			card.hidden = !match;
 			if (card.hasAttribute('data-clip') && match) visibleClips++;
 		}
-		if (count) count.textContent = query ? `一致する公式クリップ：${visibleClips}本（テーマ別の配信回もあわせて絞り込み）` : `公式クリップ ${document.querySelectorAll('[data-clip]').length}本を掲載`;
+		if (count) count.textContent = query ? `一致する公式YouTube動画：${visibleClips}本` : `公式YouTube動画 ${document.querySelectorAll('[data-clip]').length}本を掲載`;
 	});
 </script>
 
