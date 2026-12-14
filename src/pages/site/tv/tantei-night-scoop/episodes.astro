@@ -1,6 +1,6 @@
 ---
 import Layout from '../../../../layouts/BlogPost.astro';
-import { catalog, confirmedEpisodes, getEpisodeUrl } from '../../../../data/tantei-night-scoop-catalog';
+import { catalog, confirmedEpisodes, getEpisodeUrl, youtubeClips } from '../../../../data/tantei-night-scoop-catalog';
 
 const title = '探偵！ナイトスクープ U-NEXT個別回一覧';
 const description = '公式YouTubeで話題の依頼から対応する放送回を探せるよう、U-NEXTの個別エピソード直リンクを整理。放送日・依頼テーマから検索できます。';
@@ -13,7 +13,7 @@ const description = '公式YouTubeで話題の依頼から対応する放送回�
 	<p id="result-count" role="status" aria-live="polite"></p>
 	<ol class="episode-list">
 		{confirmedEpisodes.map((episode) => {
-			const youtube = [149, 150].includes(episode.number);
+			const youtube = youtubeClips.some((clip) => clip.episode === episode.number);
 			const searchable = `${episode.title} ${episode.date} 第${episode.number}話 ${episode.tags.join(' ')} ${episode.description}`;
 			return <li data-episode data-search={searchable.toLowerCase()}>
 				<div><p class="eyebrow">第{episode.number}話・{episode.date}放送</p><strong>{episode.title}</strong><p>{episode.description}</p><p class="tags">{episode.tags.join(' ・ ')}{youtube && ' ・ 公式YouTube動画あり'}</p></div>

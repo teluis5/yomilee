@@ -43,6 +43,14 @@ export const confirmedEpisodes = [
 		description: '長年連れ添った愛車との別れに密着。',
 		tags: ['感動', '家族'],
 	},
+	{
+		number: 173,
+		date: '2026/11/13',
+		title: '亡き母は漫画家だった！？',
+		id: 'ED00808089',
+		description: '亡き母が生前に描いた漫画を探す依頼。',
+		tags: ['家族', '漫画', '感動'],
+	},
 ] as const;
 
 export const youtubeClips = [
@@ -63,6 +71,12 @@ export const youtubeClips = [
 		videoId: 'zvUK1iS4Vm0',
 		episode: 155,
 		keywords: '骨折 88歳 酒 お酒 ひ孫 2026年6月26日',
+	},
+	{
+		title: '亡き後に判明した新事実...漫画家だった母は生前どんな作品を描いていたのか？',
+		videoId: '5C1Gkdj7zrs',
+		episode: 173,
+		keywords: '亡き母 漫画家 漫画 すなせせしる 2026年11月13日',
 	},
 ] as const;
 
