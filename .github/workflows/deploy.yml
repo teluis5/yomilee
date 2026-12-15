@@ -95,7 +95,7 @@ jobs:
                 if (!/(?:rakutenUrl|rawUrl|searchUrl|baseUrl)\s*[:=]/.test(line)) {
                   for (const m of line.matchAll(/https?:\/\/[a-zA-Z0-9.-]*rakuten\.co\.jp[^\s"\x27)\]>}]+/g)) {
                     const u = m[0];
-                    if (/hb\.afl\.rakuten\.co\.jp|static\.affiliate\.rakuten\.co\.jp|img\.travel\.rakuten\.co\.jp|thumbnail\.image\.rakuten\.co\.jp|image\.rakuten\.co\.jp/.test(u)) continue;
+                    if (/hb\.afl\.rakuten\.co\.jp|static\.affiliate\.rakuten\.co\.jp|xml\.affiliate\.rakuten\.co\.jp\/widget\/js\/rakuten_widget\.js|img\.travel\.rakuten\.co\.jp|thumbnail\.image\.rakuten\.co\.jp|image\.rakuten\.co\.jp/.test(u)) continue;
                     if (!line.includes("encodeURIComponent")) {
                       console.error(`${f}:${idx + 1}: 非アフィリエイト楽天リンク -> ${u}`);
                       errs++;
