@@ -5,7 +5,7 @@
 interface Option { label: string; amazonAsin?: string; rakutenUrl?: string; }
 interface Props { title: string; imageUrl?: string; imageAlt?: string; description?: string; options: Option[]; optionLabel?: string; }
 const { title, imageUrl, imageAlt = title, description, options, optionLabel = '種類から選ぶ' } = Astro.props;
-const rakutenId = '5a39a069.732141c2.5a39a06a.f9ab64de';
+const rakutenId = import.meta.env.RAKUTEN_AFFILIATE_ID;
 const amazonLink = (asin: string) => {
   const encodedAsin = encodeURIComponent(asin);
   return `https://www.amazon.co.jp/dp/${encodedAsin}?tag=teluis-22`;

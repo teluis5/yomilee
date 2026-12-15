@@ -2,10 +2,10 @@
  * 旅行アフィリエイトリンク生成ユーティリティ（楽天トラベル / Yahoo!トラベル / じゃらんnet / レンタカー3社）
  */
 
-export const RAKUTEN_AFFILIATE_ID = '5a39a069.732141c2.5a39a06a.f9ab64de';
-export const RAKUTEN_RENTACAR_AFFILIATE_ID = '59996df7.62348333.59996df9.f8832ab8';
+export const RAKUTEN_AFFILIATE_ID = import.meta.env.RAKUTEN_AFFILIATE_ID;
+export const RAKUTEN_RENTACAR_AFFILIATE_ID = import.meta.env.RAKUTEN_AFFILIATE_ID;
 export const RAKUTEN_RENTACAR_AFFILIATE_URL =
-  'https://hb.afl.rakuten.co.jp/hgc/59996df7.62348333.59996df9.f8832ab8/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcars%2F&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9';
+  `https://hb.afl.rakuten.co.jp/hgc/${import.meta.env.RAKUTEN_AFFILIATE_ID}/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcars%2F&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9`;
 export const VALUECOMMERCE_SID = '3787762';
 export const VC_PID_YAHOO = '892747331';
 export const VC_PID_JALAN = '892747339';

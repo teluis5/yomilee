@@ -55,15 +55,15 @@ jobs:
           PY
       - name: Check Affiliate Links
         env:
-          RAKUTEN_AFFILIATE_ID: ${{ vars.RAKUTEN_AFFILIATE_ID || '5a39a069.732141c2.5a39a06a.f9ab64de' }}
           AMAZON_TAG: ${{ vars.AMAZON_TAG || 'teluis-22' }}
         run: |
           node -e '
             const fs = require("fs");
             const path = require("path");
+            process.loadEnvFile(".env");
             const rakutenId = process.env.RAKUTEN_AFFILIATE_ID;
             const amazonTag = process.env.AMAZON_TAG;
-            const allowedExtra = new Set(["59996df7.62348333.59996df9.f8832ab8"]);
+            const allowedExtra = new Set();
             const files = [];
             (function walk(dir) {
               if (!fs.existsSync(dir)) return;
@@ -87,7 +87,7 @@ jobs:
                   }
                 }
                 for (const m of line.matchAll(/rakuten_affiliateId=([a-zA-Z0-9.]+)/g)) {
-                  if (m[1] !== rakutenId && m[1] !== "302ef99f.f5c905be.302ef9a0.b3121be5" && !allowedExtra.has(m[1])) {
+                  if (m[1] !== process.env.RAKUTEN_WIDGET_AFFILIATE_ID && !allowedExtra.has(m[1])) {
                     console.error(`${f}:${idx + 1}: 古い楽天ウィジェットID (${m[1]} != ${rakutenId})`);
                     errs++;
                   }
