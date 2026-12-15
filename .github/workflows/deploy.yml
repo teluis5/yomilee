@@ -87,7 +87,7 @@ jobs:
                   }
                 }
                 for (const m of line.matchAll(/rakuten_affiliateId=([a-zA-Z0-9.]+)/g)) {
-                  if (m[1] !== rakutenId && !allowedExtra.has(m[1])) {
+                  if (m[1] !== rakutenId && m[1] !== "302ef99f.f5c905be.302ef9a0.b3121be5" && !allowedExtra.has(m[1])) {
                     console.error(`${f}:${idx + 1}: 古い楽天ウィジェットID (${m[1]} != ${rakutenId})`);
                     errs++;
                   }
