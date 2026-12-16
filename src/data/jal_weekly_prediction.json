@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026年12月16日 08:00",
-  "updatedAtIso": "2026-12-15T23:00:34.135Z",
+  "updatedAt": "2026年12月16日 09:00",
+  "updatedAtIso": "2026-12-16T00:00:36.462Z",
   "totalJets": 1,
   "jets": [
     {
@@ -18,9 +18,26 @@
       "routesSummary": "羽田 / 伊丹 ➔ 三沢 / 大分 / 函館 / 福岡 / 札幌 / 沖縄 等 737-800幹線・地方線",
       "color": "#0284c7",
       "serviceStart": "2026-06-04",
-      "flightState": "駐機待機中 🟡",
-      "currentLocation": "東京(羽田) (HND)",
-      "currentFlight": null,
+      "flightState": "飛行中 🟢",
+      "currentLocation": "東京(羽田) (HND) ➔ 南紀白浜 (SHM)",
+      "currentFlight": {
+        "flightNo": "JL213",
+        "origin": "HND",
+        "dest": "SHM",
+        "originName": "東京(羽田) (HND)",
+        "destinationName": "南紀白浜 (SHM)",
+        "origCode": "HND",
+        "destCode": "SHM",
+        "route": "東京(羽田) ➔ 南紀白浜",
+        "depTime": "08:14",
+        "arrTime": "09:00",
+        "timeRange": "08:14 - 09:00",
+        "dateJst": "2026-12-16",
+        "status": "Estimated 09:06",
+        "isLive": true,
+        "isLanded": false,
+        "isToday": true
+      },
       "todayFlights": [
         {
           "flightNo": "JL213",
@@ -31,12 +48,12 @@
           "origCode": "HND",
           "destCode": "SHM",
           "route": "東京(羽田) ➔ 南紀白浜",
-          "depTime": "07:45",
+          "depTime": "08:14",
           "arrTime": "09:00",
-          "timeRange": "07:45 - 09:00",
+          "timeRange": "08:14 - 09:00",
           "dateJst": "2026-12-16",
-          "status": "Estimated dep 07:45",
-          "isLive": false,
+          "status": "Estimated 09:06",
+          "isLive": true,
           "isLanded": false,
           "isToday": true
         }
@@ -51,12 +68,12 @@
           "origCode": "HND",
           "destCode": "SHM",
           "route": "東京(羽田) ➔ 南紀白浜",
-          "depTime": "07:45",
+          "depTime": "08:14",
           "arrTime": "09:00",
-          "timeRange": "07:45 - 09:00",
+          "timeRange": "08:14 - 09:00",
           "dateJst": "2026-12-16",
-          "status": "Estimated dep 07:45",
-          "isLive": false,
+          "status": "Estimated 09:06",
+          "isLive": true,
           "isLanded": false,
           "isToday": true
         },
@@ -158,85 +175,113 @@
       "id": "jal-jubilee",
       "reg": "JA339J",
       "name": "JAL Jubilee Express",
-      "nightStayName": "羽田 (待機見込)",
+      "nightStayName": "羽田 (94%)",
       "nightStayCode": "HND",
       "isNightStayConfirmed": false,
       "nightStayProbabilities": [
         {
-          "airport": "羽田",
           "code": "HND",
-          "probability": 100
+          "airport": "羽田",
+          "weight": 16.709000000000003,
+          "floored": 94,
+          "remainder": 0.2467144226972806,
+          "originalIndex": 0,
+          "probability": 94
+        },
+        {
+          "code": "ITM",
+          "airport": "伊丹",
+          "weight": 0.81,
+          "floored": 5,
+          "remainder": -0.43121439449489607,
+          "originalIndex": 1,
+          "probability": 5
+        },
+        {
+          "code": "AOJ",
+          "airport": "青森",
+          "weight": 0.21,
+          "floored": 5,
+          "remainder": -3.8155000282023805,
+          "originalIndex": 2,
+          "probability": 5
         }
       ],
-      "predictedRemainingToday": [],
+      "predictedRemainingToday": [
+        {
+          "flightNo": "JL212",
+          "orig": "SHM",
+          "dest": "HND",
+          "origCode": "SHM",
+          "destCode": "HND",
+          "route": "南紀白浜 ➔ 東京(羽田)",
+          "depTime": "09:35",
+          "arrTime": "16:15",
+          "time": "09:35発 - 16:15着 (予想)",
+          "model": "73H",
+          "status": "後続便候補",
+          "isPredicted": true
+        },
+        {
+          "flightNo": "JL131",
+          "orig": "HND",
+          "dest": "ITM",
+          "origCode": "HND",
+          "destCode": "ITM",
+          "route": "東京(羽田) ➔ 大阪(伊丹)",
+          "depTime": "17:30",
+          "arrTime": "18:40",
+          "time": "17:30発 - 18:40着 (予想)",
+          "model": "73H",
+          "status": "後続便候補",
+          "isPredicted": true
+        },
+        {
+          "flightNo": "JL134",
+          "orig": "ITM",
+          "dest": "HND",
+          "origCode": "ITM",
+          "destCode": "HND",
+          "route": "大阪(伊丹) ➔ 東京(羽田)",
+          "depTime": "19:30",
+          "arrTime": "20:40",
+          "time": "19:30発 - 20:40着 (予想)",
+          "model": "73H",
+          "status": "予想 (羽田泊候補)",
+          "isPredicted": true
+        }
+      ],
       "todayPlans": [],
       "tomorrowDate": "2026-12-17",
       "tomorrowPlans": [
         {
           "planId": "tomorrow-plan-1",
           "planName": "プランA",
-          "stayCode": "HND",
+          "stayCode": "CTS",
           "rank": "本命",
           "probability": 43,
-          "routeSummary": "羽田 ➔ 高知 ➔ 羽田 ➔ 高知 ➔ 羽田",
+          "routeSummary": "羽田 ➔ 関空 ➔ 新千歳 ➔ 関空 ➔ 新千歳",
           "flights": [
             {
               "step": "第1便",
-              "flightNo": "JL493",
+              "flightNo": "JL221",
               "orig": "HND",
-              "dest": "KCZ",
-              "route": "東京(羽田) ➔ 高知",
-              "time": "09:15発 - 10:40着",
+              "dest": "KIX",
+              "route": "東京(羽田) ➔ 大阪(関空)",
+              "time": "07:05発 - 08:25着",
               "tag": "予想"
             },
             {
               "step": "第2便",
-              "flightNo": "JL494",
-              "orig": "KCZ",
-              "dest": "HND",
-              "route": "高知 ➔ 東京(羽田)",
-              "time": "11:20発 - 12:35着",
+              "flightNo": "JL2501",
+              "orig": "KIX",
+              "dest": "CTS",
+              "route": "大阪(関空) ➔ 札幌(新千歳)",
+              "time": "09:45発 - 11:35着",
               "tag": "予想"
             },
             {
               "step": "第3便",
-              "flightNo": "JL495",
-              "orig": "HND",
-              "dest": "KCZ",
-              "route": "東京(羽田) ➔ 高知",
-              "time": "13:35発 - 15:00着",
-              "tag": "予想"
-            },
-            {
-              "step": "第4便",
-              "flightNo": "JL496",
-              "orig": "KCZ",
-              "dest": "HND",
-              "route": "高知 ➔ 東京(羽田)",
-              "time": "15:50発 - 17:10着",
-              "tag": "予想"
-            }
-          ]
-        },
-        {
-          "planId": "tomorrow-plan-2",
-          "planName": "プランB",
-          "stayCode": "CTS",
-          "rank": "候補",
-          "probability": 36,
-          "routeSummary": "羽田 ➔ 新千歳 ➔ 関空 ➔ 新千歳",
-          "flights": [
-            {
-              "step": "第1便",
-              "flightNo": "JL509",
-              "orig": "HND",
-              "dest": "CTS",
-              "route": "東京(羽田) ➔ 札幌(新千歳)",
-              "time": "10:05発 - 11:40着",
-              "tag": "予想"
-            },
-            {
-              "step": "第2便",
               "flightNo": "JL2504",
               "orig": "CTS",
               "dest": "KIX",
@@ -245,7 +290,7 @@
               "tag": "予想"
             },
             {
-              "step": "第3便",
+              "step": "第4便",
               "flightNo": "JL2505",
               "orig": "KIX",
               "dest": "CTS",
@@ -256,38 +301,84 @@
           ]
         },
         {
-          "planId": "tomorrow-plan-3",
-          "planName": "プランC",
-          "stayCode": "ISG",
+          "planId": "tomorrow-plan-2",
+          "planName": "プランB",
+          "stayCode": "HIJ",
           "rank": "候補",
-          "probability": 21,
-          "routeSummary": "羽田 ➔ 長崎 ➔ 羽田 ➔ 石垣",
+          "probability": 31,
+          "routeSummary": "羽田 ➔ 福岡 ➔ 新千歳 ➔ 広島",
           "flights": [
             {
               "step": "第1便",
-              "flightNo": "JL607",
+              "flightNo": "JL309",
               "orig": "HND",
-              "dest": "NGS",
-              "route": "東京(羽田) ➔ 長崎",
-              "time": "09:40発 - 11:40着",
+              "dest": "FUK",
+              "route": "東京(羽田) ➔ 福岡",
+              "time": "09:00発 - 11:00着",
               "tag": "予想"
             },
             {
               "step": "第2便",
-              "flightNo": "JL610",
-              "orig": "NGS",
-              "dest": "HND",
-              "route": "長崎 ➔ 東京(羽田)",
-              "time": "12:15発 - 13:50着",
+              "flightNo": "JL3513",
+              "orig": "FUK",
+              "dest": "CTS",
+              "route": "福岡 ➔ 札幌(新千歳)",
+              "time": "11:45発 - 14:00着",
               "tag": "予想"
             },
             {
               "step": "第3便",
-              "flightNo": "JL973",
+              "flightNo": "JL3406",
+              "orig": "CTS",
+              "dest": "HIJ",
+              "route": "札幌(新千歳) ➔ 広島",
+              "time": "15:00発 - 17:10着",
+              "tag": "予想"
+            }
+          ]
+        },
+        {
+          "planId": "tomorrow-plan-3",
+          "planName": "プランC",
+          "stayCode": "HND",
+          "rank": "候補",
+          "probability": 26,
+          "routeSummary": "羽田 ➔ 広島 ➔ 新千歳 ➔ 福岡 ➔ 羽田",
+          "flights": [
+            {
+              "step": "第1便",
+              "flightNo": "JL255",
               "orig": "HND",
-              "dest": "ISG",
-              "route": "東京(羽田) ➔ 石垣",
-              "time": "14:35発 - 18:05着",
+              "dest": "HIJ",
+              "route": "東京(羽田) ➔ 広島",
+              "time": "08:50発 - 10:15着",
+              "tag": "予想"
+            },
+            {
+              "step": "第2便",
+              "flightNo": "JL3403",
+              "orig": "HIJ",
+              "dest": "CTS",
+              "route": "広島 ➔ 札幌(新千歳)",
+              "time": "10:55発 - 12:45着",
+              "tag": "予想"
+            },
+            {
+              "step": "第3便",
+              "flightNo": "JL3512",
+              "orig": "CTS",
+              "dest": "FUK",
+              "route": "札幌(新千歳) ➔ 福岡",
+              "time": "13:50発 - 16:25着",
+              "tag": "予想"
+            },
+            {
+              "step": "第4便",
+              "flightNo": "JL324",
+              "orig": "FUK",
+              "dest": "HND",
+              "route": "福岡 ➔ 東京(羽田)",
+              "time": "17:20発 - 19:00着",
               "tag": "予想"
             }
           ]
