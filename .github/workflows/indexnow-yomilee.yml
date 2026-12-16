@@ -1,0 +1,74 @@
+name: Notify IndexNow about updated Yomilee articles
+
+on:
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  notify:
+    if: github.repository == 'teluis5/yomilee' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify IndexNow of changed articles
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CURRENT_SHA: ${{ github.event.workflow_run.head_sha }}
+          CURRENT_RUN: ${{ github.event.workflow_run.run_number }}
+          INDEXNOW_KEY: c46ebe7729344603acac92b59f2318cd
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+
+          repo = 'teluis5/yomilee'
+          host = 'yomileeblog.com'
+          key = os.environ['INDEXNOW_KEY']
+          headers = {'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'User-Agent': 'yomilee-indexnow'}
+          def github(path):
+              req = urllib.request.Request('https://api.github.com/repos/' + repo + path, headers=headers)
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return json.load(r)
+          runs = github('/actions/workflows/deploy.yml/runs?branch=main&status=success&per_page=100')['workflow_runs']
+          previous = next((r for r in runs if r['run_number'] < int(os.environ['CURRENT_RUN'])), None)
+          if previous is None:
+              raise RuntimeError('No prior successful deploy found; compare manually')
+          sha = os.environ['CURRENT_SHA']
+          base = previous['head_sha']
+          if base == sha:
+              print('Same commit already deployed; no changes to submit')
+              raise SystemExit(0)
+          files = []
+          for page in range(1, 31):
+              result = github(f'/compare/{base}...{sha}?per_page=100&page={page}')
+              if result['status'] not in ('ahead', 'identical'):
+                  raise RuntimeError('Previous successful deployment is not an ancestor of current deployment')
+              batch = result.get('files', [])
+              files.extend(batch)
+              if len(batch) < 100:
+                  break
+          else:
+              raise RuntimeError('Too many changed files to compare reliably')
+          sitemap = urllib.request.urlopen('https://' + host + '/sitemap-0.xml?deploy=' + sha, timeout=30).read()
+          published = {x.text for x in ET.fromstring(sitemap).iter() if x.tag.endswith('loc')}
+          urls = set()
+          for f in files:
+              for name in (f['filename'], f.get('previous_filename', '')):
+                  match = re.fullmatch(r'src/content/blog/(.+?)/(?:index)\.(?:md|mdx)', name)
+                  if not match:
+                      continue
+                  url = 'https://' + host + '/blog/' + urllib.parse.quote(match.group(1), safe='/') + '/'
+                  if url in published or f['status'] in ('removed', 'renamed'):
+                      urls.add(url)
+          if not urls:
+              print('No published article changes found')
+              raise SystemExit(0)
+          payload = json.dumps({'host': host, 'key': key, 'urlList': sorted(urls)}).encode()
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', data=payload, headers={'Content-Type': 'application/json; charset=utf-8'}, method='POST')
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print('IndexNow HTTP', r.status, 'URLs:', len(urls))
+          PY
