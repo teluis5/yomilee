@@ -7,7 +7,7 @@ import { execSync, execFileSync } from 'node:child_process';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const YOMILEE_ROOT = path.resolve(__dirname, '..');
-const WORKSPACE_ROOT = path.resolve(YOMILEE_ROOT, '../..');
+const WORKSPACE_ROOT = process.env.YOMILEE_SHARED_WORKSPACE_ROOT || path.resolve(YOMILEE_ROOT, '../..');
 
 // 引数解析
 const args = process.argv.slice(2);
@@ -345,6 +345,26 @@ async function fetchGoogleNewsCollabs() {
   return items;
 }
 
+// 福袋の記事だけを選ぶための専用フィード。
+async function fetchFukubukuroNews() {
+  const query = encodeURIComponent('福袋 予約 販売');
+  const url = `https://news.google.com/rss/search?q=${query}&hl=ja&gl=JP&ceid=JP:ja`;
+  const response = await fetch(url, { headers: FETCH_HEADERS, signal: AbortSignal.timeout(15000) });
+  if (!response.ok) throw new Error(`福袋フィード取得失敗: HTTP ${response.status}`);
+  const xml = await response.text();
+  const items = [];
+  for (const match of xml.matchAll(/<item\b[\s\S]*?<\/item>/g)) {
+    const content = match[0];
+    const title = decodeXml(content.match(/<title>(.*?)<\/title>/)?.[1] || '');
+    const link = decodeXml(content.match(/<link>(.*?)<\/link>/)?.[1] || '');
+    const pubDate = decodeXml(content.match(/<pubDate>(.*?)<\/pubDate>/)?.[1] || '');
+    const published = Date.parse(pubDate);
+    if (!title.includes('福袋') || !link || !Number.isFinite(published) || Date.now() - published > 14 * 86400000) continue;
+    items.push({ sourceType: 'fukubukuro_news', sourceName: 'Google News 福袋', title, link, pubDate, genreHint: 'product', score: 100 });
+  }
+  return items;
+}
+
 // -------------------------------------------------------------
 // カテゴリ自動判定ロジック（ヨミトク 5大カテゴリ体系）
 // -------------------------------------------------------------
@@ -486,7 +506,7 @@ URL: ${targetUrl}
 ${webContent ? webContent.slice(0, 2000) : (topic.description || topic.news?.map(n => n.title).join(' / ') || '一次情報なし')}
 概要・抜粋: ${topic.description || ''}`;
 
-  const systemInstruction = `あなたはスポーツ・注目の新商品・ガジェット・暮らしの話題を発信する人気情報メディア「ヨミトク（YomiToku）」の専任エディター「yomilee」です。
+  let systemInstruction = `あなたはスポーツ・注目の新商品・ガジェット・暮らしの話題を発信する人気情報メディア「ヨミトク（YomiToku）」の専任エディター「yomilee」です。
 読者に寄り添う親しみやすく等身大の語り口で、提示された【1つの話題（スポーツ、最新AI・テクノロジー、注目の新商品、暮らしのトレンド、時事など）】を深く・わかりやすく・読者目線で掘り下げた単独ブログ記事（1話題1記事）を執筆してください。
 
 【ヨミトクの黄金法則（高PV・高CTR・検索上位を獲得する絶対ルール）】
@@ -542,12 +562,15 @@ ${webContent ? webContent.slice(0, 2000) : (topic.description || topic.news?.map
   - <br />、<hr />などは必ず自己閉じタグにすること。
   - 出力はMarkdown本文のみ（Frontmatter含む、\`\`\`mdx のコードブロックで囲まないこと）。`;
 
-  const userPrompt = `日付: ${dateInfo.formattedJa}（${dateInfo.dateStr}）
+  if (genreArg === 'fukubukuro') {
+    systemInstruction = `あなたはヨミトクの編集者です。確認できた福袋の情報を読者に正確に伝えるMDX記事を作成してください。
+提示された資料の範囲だけを事実として使い、価格・販売日時・内容・店舗・抽選条件が不明なら「未確認」と明記してください。実体験や人気、在庫、倍率を捏造しないでください。推測で補わず、根拠として情報源のリンクを記事中に載せてください。
+タイトルに「福袋」を含め、冒頭に確認済み情報と確認日時、本文に購入方法と注意点を記載し、Markdown表を1つ付けてください。Frontmatterには title、description、pubDate: "${dateInfo.dateStr}"、categories: ${JSON.stringify(categories)}、heroImage: "./hero.jpg" を含めてください。HTMLのvoidタグは自己終了し、出力はfrontmatterを含むMDX本文だけにしてください。`;
+  }
 
-【取り上げる話題】
-${topicData}
-
-上記の話題を「ヨミトクの黄金法則」に従って徹底的に料理し、読者が「読んで得した！」「このブログの意見が一番腑に落ちた！」と唸るハイクオリティなヨミトク記事を1本執筆してください！`;
+  const userPrompt = genreArg === 'fukubukuro'
+    ? `確認日: ${dateInfo.formattedJa}（${dateInfo.dateStr}）\n\n${topicData}\n\n資料に基づく福袋記事を作成してください。`
+    : `日付: ${dateInfo.formattedJa}（${dateInfo.dateStr}）\n\n【取り上げる話題】\n${topicData}\n\n上記の話題を「ヨミトクの黄金法則」に従って徹底的に料理し、読者が「読んで得した！」「このブログの意見が一番腑に落ちた！」と唸るハイクオリティなヨミトク記事を1本執筆してください！`;
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${GEMINI_API_KEY}`;
 
@@ -593,6 +616,8 @@ ${topicData}
       `$1\n\n${missingImports.join('\n')}\n\n`
     );
   }
+
+  if (genreArg === 'fukubukuro' && !/^title:.*福袋/m.test(generatedText)) throw new Error('福袋記事のタイトルを確認できないため公開を中止します。');
 
   // 品質バリデーション検査（低品質・AIポエム・表欠落の検知）
   validateArticleQuality(generatedText);
@@ -754,8 +779,11 @@ async function main() {
 
   // ジャンルに応じた情報収集
   // GU・ユニクロ等の注目コラボ情報を常に収集してプールに投入
-  const collabNews = await fetchGoogleNewsCollabs();
-  candidatePool.push(...collabNews);
+  if (genreArg === 'fukubukuro') {
+    candidatePool.push(...await fetchFukubukuroNews());
+  } else {
+    candidatePool.push(...await fetchGoogleNewsCollabs());
+  }
 
   if (genreArg === 'all' || genreArg === 'news') {
     const yahooTop = await fetchYahooNews('top-picks');
@@ -786,6 +814,7 @@ async function main() {
   // 重複排除とスコアリング
   const uniqueCandidates = [];
   for (const item of candidatePool) {
+    if (genreArg === 'fukubukuro' && !item.title.includes('福袋')) continue;
     if (!uniqueCandidates.some(c => c.title === item.title || (c.link && c.link === item.link))) {
       uniqueCandidates.push(item);
     }
