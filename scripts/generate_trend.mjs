@@ -636,6 +636,13 @@ ${webContent ? webContent.slice(0, 2000) : (topic.description || topic.news?.map
 async function prepareHeroImage(targetDir, imageUrl) {
   const heroPath = path.join(targetDir, 'hero.jpg');
 
+  if (genreArg === 'fukubukuro') {
+    const genericImage = path.join(WORKSPACE_ROOT, '..', '13_Assets', 'eyecatch', 'general', 'lucky_bag_gift_pop.jpg');
+    if (!fs.existsSync(genericImage)) throw new Error('福袋用の共通画像がないため記事生成を中止します。');
+    fs.copyFileSync(genericImage, heroPath);
+    return;
+  }
+
   if (imageUrl) {
     try {
       console.log(`🖼️ サムネイル画像をダウンロード中: ${imageUrl}`);
