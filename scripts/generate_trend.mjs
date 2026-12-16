@@ -345,10 +345,10 @@ async function fetchGoogleNewsCollabs() {
   return items;
 }
 
-// 福袋の記事だけを選ぶための専用フィード。
+// 福袋の記事だけを選び、ニュース一覧ではなく元記事のURLを使う。
 async function fetchFukubukuroNews() {
   const query = encodeURIComponent('福袋 予約 販売');
-  const url = `https://news.google.com/rss/search?q=${query}&hl=ja&gl=JP&ceid=JP:ja`;
+  const url = `https://www.bing.com/news/search?q=${query}&format=rss&setlang=ja-jp`;
   const response = await fetch(url, { headers: FETCH_HEADERS, signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw new Error(`福袋フィード取得失敗: HTTP ${response.status}`);
   const xml = await response.text();
@@ -356,11 +356,17 @@ async function fetchFukubukuroNews() {
   for (const match of xml.matchAll(/<item\b[\s\S]*?<\/item>/g)) {
     const content = match[0];
     const title = decodeXml(content.match(/<title>(.*?)<\/title>/)?.[1] || '');
-    const link = decodeXml(content.match(/<link>(.*?)<\/link>/)?.[1] || '');
+    const rssLink = decodeXml(content.match(/<link>(.*?)<\/link>/)?.[1] || '');
     const pubDate = decodeXml(content.match(/<pubDate>(.*?)<\/pubDate>/)?.[1] || '');
     const published = Date.parse(pubDate);
-    if (!title.includes('福袋') || !link || !Number.isFinite(published) || Date.now() - published > 14 * 86400000) continue;
-    items.push({ sourceType: 'fukubukuro_news', sourceName: 'Google News 福袋', title, link, pubDate, genreHint: 'product', score: 100 });
+    if (!title.includes('福袋') || !rssLink || !Number.isFinite(published) || Date.now() - published > 14 * 86400000) continue;
+    let link;
+    try {
+      const feedLink = new URL(rssLink);
+      link = feedLink.hostname.endsWith('bing.com') && feedLink.pathname.includes('/apiclick') ? feedLink.searchParams.get('url') : rssLink;
+      if (!link || !['http:', 'https:'].includes(new URL(link).protocol)) continue;
+    } catch { continue; }
+    items.push({ sourceType: 'fukubukuro_news', sourceName: 'Bing News 福袋', title, link, pubDate, genreHint: 'product', score: 100 });
   }
   return items;
 }
@@ -498,6 +504,7 @@ async function generateSingleArticleWithGemini(topic, dateInfo, categories) {
   }
 
   if (!webContent) throw new Error('情報源の本文を取得できないため記事生成を中止します。');
+  if (genreArg === 'fukubukuro' && (!webContent.includes('福袋') || webContent.length < 100)) throw new Error('福袋の元記事を確認できないため記事生成を中止します。');
 
   const topicData = `タイトル: ${topic.title}
 情報源: ${topic.sourceName || '話題のトピック'}
