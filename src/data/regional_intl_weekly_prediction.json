@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026年12月18日 22:00",
-  "updatedAtIso": "2026-12-18T13:00:33.352Z",
+  "updatedAt": "2026年12月18日 23:00",
+  "updatedAtIso": "2026-12-18T14:00:40.189Z",
   "regionalJets": [
     {
       "id": "rokon-ado",
@@ -1235,9 +1235,26 @@
         "KMI",
         "OKA"
       ],
-      "flightState": "着陸済・駐機中 🟡",
-      "currentLocation": "長崎 (NGS)",
-      "currentFlight": null,
+      "flightState": "飛行中 🟢",
+      "currentLocation": "長崎 (NGS) ➔ 東京(羽田) (HND)",
+      "currentFlight": {
+        "flightNo": "6J38",
+        "origin": "NGS",
+        "dest": "HND",
+        "origCode": "NGS",
+        "destCode": "HND",
+        "originName": "長崎 (NGS)",
+        "destinationName": "東京(羽田) (HND)",
+        "route": "長崎 ➔ 東京(羽田)",
+        "depTime": "21:10",
+        "arrTime": "22:45",
+        "timeRange": "21:10 - 22:45",
+        "dateJst": "2026-12-18",
+        "status": "Delayed 23:13",
+        "isLive": true,
+        "isLanded": false,
+        "isToday": true
+      },
       "todayFlights": [
         {
           "flightNo": "6J71",
@@ -1342,8 +1359,8 @@
           "arrTime": "22:45",
           "timeRange": "21:10 - 22:45",
           "dateJst": "2026-12-18",
-          "status": "Estimated dep 21:52",
-          "isLive": false,
+          "status": "Delayed 23:13",
+          "isLive": true,
           "isLanded": false,
           "isToday": true
         }
@@ -1362,8 +1379,8 @@
           "arrTime": "22:45",
           "timeRange": "21:10 - 22:45",
           "dateJst": "2026-12-18",
-          "status": "Estimated dep 21:52",
-          "isLive": false,
+          "status": "Delayed 23:13",
+          "isLive": true,
           "isLanded": false,
           "isToday": true
         },
@@ -1458,13 +1475,17 @@
           "isToday": true
         }
       ],
-      "nightStayName": "羽田 (予定)",
+      "nightStayName": "羽田 (確定)",
       "nightStayCode": "HND",
-      "isNightStayConfirmed": false,
+      "isNightStayConfirmed": true,
       "nightStayProbabilities": [
         {
-          "airport": "羽田",
           "code": "HND",
+          "airport": "羽田",
+          "weight": 1,
+          "floored": 100,
+          "remainder": 0,
+          "originalIndex": 0,
           "probability": 100
         }
       ],
@@ -1475,8 +1496,54 @@
           "planName": "プランA",
           "stayCode": "HND",
           "rank": "本命",
+          "probability": 37,
+          "routeSummary": "羽田 ➔ 大分 ➔ 羽田 ➔ 長崎 ➔ 羽田",
+          "flights": [
+            {
+              "step": "第1便",
+              "flightNo": "6J91",
+              "orig": "HND",
+              "dest": "OIT",
+              "route": "東京(羽田) ➔ 大分",
+              "time": "06:20発 - 08:05着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第2便",
+              "flightNo": "6J92",
+              "orig": "OIT",
+              "dest": "HND",
+              "route": "大分 ➔ 東京(羽田)",
+              "time": "08:35発 - 10:05着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第3便",
+              "flightNo": "6J35",
+              "orig": "HND",
+              "dest": "NGS",
+              "route": "東京(羽田) ➔ 長崎",
+              "time": "13:00発 - 15:10着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第4便",
+              "flightNo": "6J36",
+              "orig": "NGS",
+              "dest": "HND",
+              "route": "長崎 ➔ 東京(羽田)",
+              "time": "16:15発 - 18:00着",
+              "tag": "FR24履歴予想"
+            }
+          ]
+        },
+        {
+          "planId": "tomorrow-plan-2",
+          "planName": "プランB",
+          "stayCode": "KMJ",
+          "rank": "候補",
           "probability": 34,
-          "routeSummary": "羽田 ➔ 大分 ➔ 羽田 ➔ 熊本 ➔ 羽田",
+          "routeSummary": "羽田 ➔ 大分 ➔ 羽田 ➔ 熊本",
           "flights": [
             {
               "step": "第1便",
@@ -1504,61 +1571,6 @@
               "route": "東京(羽田) ➔ 熊本",
               "time": "16:35発 - 18:30着",
               "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第4便",
-              "flightNo": "6J20",
-              "orig": "KMJ",
-              "dest": "HND",
-              "route": "熊本 ➔ 東京(羽田)",
-              "time": "19:05発 - 20:35着",
-              "tag": "FR24履歴予想"
-            }
-          ]
-        },
-        {
-          "planId": "tomorrow-plan-2",
-          "planName": "プランB",
-          "stayCode": "ISG",
-          "rank": "候補",
-          "probability": 34,
-          "routeSummary": "羽田 ➔ 熊本 ➔ 羽田 ➔ 那覇 ➔ 石垣",
-          "flights": [
-            {
-              "step": "第1便",
-              "flightNo": "6J11",
-              "orig": "HND",
-              "dest": "KMJ",
-              "route": "東京(羽田) ➔ 熊本",
-              "time": "07:15発 - 09:15着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第2便",
-              "flightNo": "6J14",
-              "orig": "KMJ",
-              "dest": "HND",
-              "route": "熊本 ➔ 東京(羽田)",
-              "time": "09:50発 - 11:20着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第3便",
-              "flightNo": "6J23",
-              "orig": "HND",
-              "dest": "OKA",
-              "route": "東京(羽田) ➔ 沖縄(那覇)",
-              "time": "13:40発 - 16:40着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第4便",
-              "flightNo": "6J49",
-              "orig": "OKA",
-              "dest": "ISG",
-              "route": "沖縄(那覇) ➔ 石垣",
-              "time": "17:15発 - 18:15着",
-              "tag": "FR24履歴予想"
             }
           ]
         },
@@ -1567,7 +1579,7 @@
           "planName": "プランC",
           "stayCode": "KMJ",
           "rank": "候補",
-          "probability": 32,
+          "probability": 29,
           "routeSummary": "羽田 ➔ 長崎 ➔ 羽田 ➔ 熊本",
           "flights": [
             {
@@ -1727,7 +1739,7 @@
         "arrTime": "01:45",
         "timeRange": "18:00 - 01:45",
         "dateJst": "2026-12-18",
-        "status": "Estimated 00:22",
+        "status": "Estimated 00:18",
         "isLive": true,
         "isLanded": false,
         "isToday": true
@@ -1745,7 +1757,7 @@
         "arrTime": "01:45",
         "timeRange": "18:00 - 01:45",
         "dateJst": "2026-12-18",
-        "status": "Estimated 00:22",
+        "status": "Estimated 00:18",
         "isLive": true,
         "isLanded": false,
         "isToday": true
@@ -1767,7 +1779,7 @@
           "arrTime": "01:45",
           "timeRange": "18:00 - 01:45",
           "dateJst": "2026-12-18",
-          "status": "Estimated 00:22",
+          "status": "Estimated 00:18",
           "isLive": true,
           "isLanded": false,
           "isToday": true
