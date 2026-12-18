@@ -50,7 +50,7 @@ const formatDate = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long', timeZon
 							<p class="broadcast"><time datetime={episode.date}>{formatDate.format(new Date(episode.date))}</time>放送</p>
 							<p>{episode.summary}</p>
 						</div>
-						<a class="watch" href={`https://video.unext.jp/episode/${episode.unext}`} aria-label={`${group.title} ${episode.name}をU-NEXTで見る`}>U-NEXTで見る</a>
+						<a class="watch" href={`https://video.unext.jp/episode/${episode.unext}`} aria-label={`${group.title} ${episode.name}をU-NEXTで見る`} target="_blank" rel="noopener noreferrer">U-NEXTで見る</a>
 					</li>
 				))}
 			</ul>
@@ -64,7 +64,7 @@ const formatDate = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long', timeZon
 			))}
 		</ul>
 	</nav>
-	<p class="source-list">放送情報の出典 {theme.sources.map((source) => <a href={source.url}>{source.label}</a>)}</p>
+	<p class="source-list">放送情報の出典 {theme.sources.map((source) => <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>)}</p>
 </Layout>
 
 <style>

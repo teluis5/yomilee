@@ -10,7 +10,7 @@ const description = 'クレイジージャーニーのU-NEXT全配信回を放�
 		<li><a href={catalogPath}>放送年別・全{catalog.episodes.length}回の一覧</a><p>放送日、出演者、企画名から検索できます。</p></li>
 		<li><a href={catalogSeriesPath}>出演者・テーマ別の一覧</a><p>丸山ゴンザレス、佐藤健寿、危険地帯、探検、生き物などから探せます。</p></li>
 	</ul>
-	<p>配信情報は<time datetime={catalog.checkedOn}>{formatCatalogDate(catalog.checkedOn)}</time>に確認しました。<a href={catalog.source}>U-NEXTの作品ページ</a> · <a href="https://www.tbs.co.jp/crazyjourney/">TBS番組サイト</a></p>
+	<p>配信情報は<time datetime={catalog.checkedOn}>{formatCatalogDate(catalog.checkedOn)}</time>に確認しました。<a href={catalog.source} target="_blank" rel="noopener noreferrer">U-NEXTの作品ページ</a> · <a href="https://www.tbs.co.jp/crazyjourney/" target="_blank" rel="noopener noreferrer">TBS番組サイト</a></p>
 </Layout>
 <style>
 .guide-links{list-style:none;padding:0}.guide-links li{margin:0;padding:1rem 0;border-bottom:1px solid var(--border-color,#d5dce6)}.guide-links li>a{font-size:1.1rem;font-weight:700}.guide-links p{margin:.35rem 0 0}

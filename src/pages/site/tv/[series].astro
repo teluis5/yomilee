@@ -38,14 +38,14 @@ const formatDate = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long', timeZon
 								<p class="broadcast"><time datetime={episode.date}>{formatDate.format(new Date(episode.date))}</time>放送{episode.number && ` · ${episode.number}`}</p>
 							</div>
 							{episode.unext ? (
-								<a class="watch" href={`https://video.unext.jp/episode/${episode.unext}`} aria-label={`U-NEXTで${guide.name} ${episode.name}を見る`}>U-NEXTで見る</a>
+								<a class="watch" href={`https://video.unext.jp/episode/${episode.unext}`} aria-label={`U-NEXTで${guide.name} ${episode.name}を見る`} target="_blank" rel="noopener noreferrer">U-NEXTで見る</a>
 							) : <span class="unconfirmed">U-NEXTの配信未確認</span>}
 						</li>
 					))}
 				</ol>
 			</div>
 		))}
-		<p class="sources">参照 <a href={unextFeature}>U-NEXT公式特集</a>・<a href={guide.source.url}>{guide.source.label}</a></p>
+		<p class="sources">参照 <a href={unextFeature} target="_blank" rel="noopener noreferrer">U-NEXT公式特集</a>・<a href={guide.source.url} target="_blank" rel="noopener noreferrer">{guide.source.label}</a></p>
 	</section>
 
 	<nav aria-label="水曜日のダウンタウンのほかのシリーズ">

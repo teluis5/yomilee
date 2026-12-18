@@ -40,8 +40,8 @@ const unextUrl = (id: string) => `https://video.unext.jp/episode/${id}`;
 
 		<section class="latest" aria-labelledby="latest-title">
 			<h2 id="latest-title">U-NEXTで第5話前編を視聴</h2>
-			<p>続きは12月16日（水）21時からの<a href="https://www.tbs.co.jp/tv/20261216_C9A2.html">2時間スペシャル</a>で放送予定です。</p>
-			<a class="watch-link primary" href={unextUrl(latest.unext)}>U-NEXTで第5話前編を見る</a>
+			<p>続きは12月16日（水）21時からの<a href="https://www.tbs.co.jp/tv/20261216_C9A2.html" target="_blank" rel="noopener noreferrer">2時間スペシャル</a>で放送予定です。</p>
+			<a class="watch-link primary" href={unextUrl(latest.unext)} target="_blank" rel="noopener noreferrer">U-NEXTで第5話前編を見る</a>
 		</section>
 
 		<section aria-labelledby="watch-order">
@@ -55,7 +55,7 @@ const unextUrl = (id: string) => `https://video.unext.jp/episode/${id}`;
 							<p class="episode-meta"><time datetime={episode.date}>{formatDate(episode.date)}</time> 放送{episode.number && <> · {episode.number}</>}</p>
 							{episode.note && <p class="episode-note">{episode.note}</p>}
 						</div>
-						<a class="watch-link" href={unextUrl(episode.unext)} aria-label={`U-NEXTで${episode.name}を見る`}>U-NEXTで見る</a>
+						<a class="watch-link" href={unextUrl(episode.unext)} aria-label={`U-NEXTで${episode.name}を見る`} target="_blank" rel="noopener noreferrer">U-NEXTで見る</a>
 					</li>
 				))}
 			</ol>
@@ -65,7 +65,7 @@ const unextUrl = (id: string) => `https://video.unext.jp/episode/${id}`;
 			<h2 id="availability">感謝祭の導入はいつまで見られる？</h2>
 			<p>U-NEXTでの感謝祭の導入は、配信情報では<time datetime="2026-12-18T23:59:00+09:00">2026年12月18日（金）23:59</time>までです。</p>
 			<p class="sources">配信情報の確認日 <time datetime={checked}>{formatDate(checked)}</time>。配信期間は変更される場合があります。</p>
-			<p class="sources">参照 <a href="https://www.video.unext.jp/po2/suiyobinodowntown">U-NEXT公式特集</a>・<a href="https://www.tbs.co.jp/tv/20261209_C8B0.html">TBSの第5話放送情報</a>・<a href="https://x.com/wed_downtown/status/2130663629909540933">番組公式Xの告知</a>・<a href="https://vod.app-liv.jp/archive/163311/">感謝祭の配信情報</a></p>
+			<p class="sources">参照 <a href="https://www.video.unext.jp/po2/suiyobinodowntown" target="_blank" rel="noopener noreferrer">U-NEXT公式特集</a>・<a href="https://www.tbs.co.jp/tv/20261209_C8B0.html" target="_blank" rel="noopener noreferrer">TBSの第5話放送情報</a>・<a href="https://x.com/wed_downtown/status/2130663629909540933" target="_blank" rel="noopener noreferrer">番組公式Xの告知</a>・<a href="https://vod.app-liv.jp/archive/163311/" target="_blank" rel="noopener noreferrer">感謝祭の配信情報</a></p>
 		</section>
 	</div>
 </Layout>
