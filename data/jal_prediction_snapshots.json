@@ -2493,18 +2493,73 @@
     ]
   },
   "jal-jubilee:2026-12-19": {
-    "updatedAtIso": "2026-12-18T10:00:29.383Z",
+    "updatedAtIso": "2026-12-18T11:00:21.251Z",
     "plans": [
       {
         "planId": "tomorrow-plan-1",
         "planName": "プランA",
         "stayCode": "CTS",
         "rank": "本命",
-        "probability": 52,
-        "routeSummary": "関空 ➔ 新千歳 ➔ 関空 ➔ 新千歳",
+        "probability": 42,
+        "routeSummary": "羽田 ➔ 福岡 ➔ 新千歳 ➔ 名古屋(中部 ➔ 新千歳",
         "flights": [
           {
             "step": "第1便",
+            "flightNo": "JL309",
+            "orig": "HND",
+            "dest": "FUK",
+            "route": "東京(羽田) ➔ 福岡",
+            "time": "09:00発 - 11:00着",
+            "tag": "予想"
+          },
+          {
+            "step": "第2便",
+            "flightNo": "JL3513",
+            "orig": "FUK",
+            "dest": "CTS",
+            "route": "福岡 ➔ 札幌(新千歳)",
+            "time": "11:45発 - 14:00着",
+            "tag": "予想"
+          },
+          {
+            "step": "第3便",
+            "flightNo": "JL3114",
+            "orig": "CTS",
+            "dest": "NGO",
+            "route": "札幌(新千歳) ➔ 名古屋(中部)",
+            "time": "14:40発 - 16:30着",
+            "tag": "予想"
+          },
+          {
+            "step": "第4便",
+            "flightNo": "JL3117",
+            "orig": "NGO",
+            "dest": "CTS",
+            "route": "名古屋(中部) ➔ 札幌(新千歳)",
+            "time": "17:15発 - 18:55着",
+            "tag": "予想"
+          }
+        ]
+      },
+      {
+        "planId": "tomorrow-plan-2",
+        "planName": "プランB",
+        "stayCode": "CTS",
+        "rank": "候補",
+        "probability": 36,
+        "routeSummary": "羽田 ➔ 関空 ➔ 新千歳 ➔ 関空 ➔ 新千歳",
+        "flights": [
+          {
+            "step": "第1便",
+            "flightNo": "JL221",
+            "orig": "HND",
+            "dest": "KIX",
+            "route": "東京(羽田) ➔ 大阪(関空)",
+            "time": "07:05発 - 08:25着",
+            "tag": "予想"
+          },
+          {
+            "step": "第2便",
             "flightNo": "JL2501",
             "orig": "KIX",
             "dest": "CTS",
@@ -2513,7 +2568,7 @@
             "tag": "予想"
           },
           {
-            "step": "第2便",
+            "step": "第3便",
             "flightNo": "JL2504",
             "orig": "CTS",
             "dest": "KIX",
@@ -2522,58 +2577,12 @@
             "tag": "予想"
           },
           {
-            "step": "第3便",
+            "step": "第4便",
             "flightNo": "JL2505",
             "orig": "KIX",
             "dest": "CTS",
             "route": "大阪(関空) ➔ 札幌(新千歳)",
             "time": "15:30発 - 17:20着",
-            "tag": "予想"
-          }
-        ]
-      },
-      {
-        "planId": "tomorrow-plan-2",
-        "planName": "プランB",
-        "stayCode": "HIJ",
-        "rank": "候補",
-        "probability": 32,
-        "routeSummary": "名古屋(中部 ➔ 成田 ➔ 名古屋(中部 ➔ 新千歳 ➔ 広島",
-        "flights": [
-          {
-            "step": "第1便",
-            "flightNo": "JL3082",
-            "orig": "NGO",
-            "dest": "NRT",
-            "route": "名古屋(中部) ➔ 東京(成田)",
-            "time": "08:20発 - 09:30着",
-            "tag": "予想"
-          },
-          {
-            "step": "第2便",
-            "flightNo": "JL3083",
-            "orig": "NRT",
-            "dest": "NGO",
-            "route": "東京(成田) ➔ 名古屋(中部)",
-            "time": "10:30発 - 11:40着",
-            "tag": "予想"
-          },
-          {
-            "step": "第3便",
-            "flightNo": "JL3107",
-            "orig": "NGO",
-            "dest": "CTS",
-            "route": "名古屋(中部) ➔ 札幌(新千歳)",
-            "time": "12:35発 - 14:15着",
-            "tag": "予想"
-          },
-          {
-            "step": "第4便",
-            "flightNo": "JL3406",
-            "orig": "CTS",
-            "dest": "HIJ",
-            "route": "札幌(新千歳) ➔ 広島",
-            "time": "15:00発 - 17:10着",
             "tag": "予想"
           }
         ]
@@ -2581,36 +2590,45 @@
       {
         "planId": "tomorrow-plan-3",
         "planName": "プランC",
-        "stayCode": "CTS",
+        "stayCode": "HND",
         "rank": "候補",
-        "probability": 16,
-        "routeSummary": "名古屋(中部 ➔ 新千歳 ➔ 関空 ➔ 新千歳",
+        "probability": 22,
+        "routeSummary": "羽田 ➔ 広島 ➔ 新千歳 ➔ 福岡 ➔ 羽田",
         "flights": [
           {
             "step": "第1便",
-            "flightNo": "JL3101",
-            "orig": "NGO",
-            "dest": "CTS",
-            "route": "名古屋(中部) ➔ 札幌(新千歳)",
-            "time": "07:55発 - 09:35着",
+            "flightNo": "JL255",
+            "orig": "HND",
+            "dest": "HIJ",
+            "route": "東京(羽田) ➔ 広島",
+            "time": "08:50発 - 10:15着",
             "tag": "予想"
           },
           {
             "step": "第2便",
-            "flightNo": "JL2504",
-            "orig": "CTS",
-            "dest": "KIX",
-            "route": "札幌(新千歳) ➔ 大阪(関空)",
-            "time": "12:20発 - 14:45着",
+            "flightNo": "JL3403",
+            "orig": "HIJ",
+            "dest": "CTS",
+            "route": "広島 ➔ 札幌(新千歳)",
+            "time": "10:55発 - 12:45着",
             "tag": "予想"
           },
           {
             "step": "第3便",
-            "flightNo": "JL2505",
-            "orig": "KIX",
-            "dest": "CTS",
-            "route": "大阪(関空) ➔ 札幌(新千歳)",
-            "time": "15:30発 - 17:20着",
+            "flightNo": "JL3512",
+            "orig": "CTS",
+            "dest": "FUK",
+            "route": "札幌(新千歳) ➔ 福岡",
+            "time": "13:50発 - 16:25着",
+            "tag": "予想"
+          },
+          {
+            "step": "第4便",
+            "flightNo": "JL324",
+            "orig": "FUK",
+            "dest": "HND",
+            "route": "福岡 ➔ 東京(羽田)",
+            "time": "17:20発 - 19:00着",
             "tag": "予想"
           }
         ]
