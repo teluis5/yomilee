@@ -3,11 +3,12 @@ import Layout from '../../../../layouts/BlogPost.astro';
 import UnextMobileLinks from '../../../../components/UnextMobileLinks.astro';
 import CatalogEpisode from '../../../../components/SuidowCatalogEpisode.astro';
 import CatalogSearch from '../../../../components/SuidowCatalogSearch.astro';
-import { catalog, catalogPath, episodesById } from '../../../../data/suidow-catalog';
+import { catalog, catalogPath, episodesById, formatCatalogDate, seriesAnchor } from '../../../../data/suidow-catalog';
 import { seriesPath, suidowHubPath } from '../../../../data/suidow-series';
+import { themes } from '../../../../data/suidow-themes';
 
 const title = '水曜日のダウンタウンのシリーズ一覧｜見る順番・U-NEXT';
-const description = '名探偵津田、タッグ相撲、1週間予告ドッキリなど、水曜日のダウンタウンのシリーズ企画を放送順に探せる配信データベース。';
+const description = '名探偵津田、タッグ相撲、1週間予告ドッキリなど、水曜日のダウンタウンのシリーズやテーマ別の企画を放送順に探せる配信データベース。';
 const categories = [...new Set(catalog.series.map((series) => series.category))].map((category) => ({
 	name: category,
 	series: catalog.series.filter((series) => series.category === category),
@@ -17,10 +18,10 @@ const categories = [...new Set(catalog.series.map((series) => series.category))]
 <Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
 	<UnextMobileLinks />
 	<p class="back-links"><a href={suidowHubPath}>水ダウ配信ハブ</a><a href={catalogPath}>放送年別の配信回一覧</a></p>
-	<p>U-NEXTで2回以上確認できた{catalog.series.length}企画をまとめました。企画名を開くと、該当する配信回が放送の古い順に並びます。1回の放送に複数の企画が入っている場合は、それぞれの企画に掲載しています。</p>
+	<p>U-NEXTで2回以上確認できた{catalog.series.length}企画をまとめました。テーマ別の企画や単発回も同じ一覧で探せます。企画名を開くと、該当する配信回が放送の古い順に並びます。1回の放送に複数の企画が入っている場合は、それぞれの企画に掲載しています。</p>
 
 	<div data-catalog>
-		<CatalogSearch label="シリーズ名で検索" placeholder="例：予告ドッキリ、タッグ相撲" unit="シリーズ" />
+		<CatalogSearch label="シリーズ名・企画名で検索" placeholder="例：予告ドッキリ、タッグ相撲" unit="件" />
 		{categories.map((category, index) => (
 			<section aria-labelledby={`category-${index}`} data-catalog-section>
 				<h2 id={`category-${index}`}>{category.name}</h2>
@@ -36,6 +37,39 @@ const categories = [...new Set(catalog.series.map((series) => series.category))]
 						</ol>
 					</details>
 				))}
+			</section>
+		))}
+		{themes.map((theme) => (
+			<section id={`theme-${theme.slug}`} aria-labelledby={`theme-${theme.slug}-heading`} data-catalog-section>
+				<h2 id={`theme-${theme.slug}-heading`}>{theme.name}</h2>
+				<p>{theme.intro}</p>
+				<ul class="related-series" aria-label="関連シリーズ" role="list">
+					{theme.series.map((slug) => {
+						const related = catalog.series.find((item) => item.slug === slug);
+						return related && <li><a href={seriesAnchor(slug)}>{related.title}</a></li>;
+					})}
+				</ul>
+				{theme.groups.map((group) => (
+					<details id={`theme-${theme.slug}-${group.id}`} data-catalog-item
+						data-search-text={[theme.name, group.title, ...group.episodes.map((episode) => episode.name)].join(' ')}>
+						<summary><span>{group.title}</span><span class="episode-count">{group.episodes.length}件</span></summary>
+						<ol class="episode-list" role="list">
+							{group.episodes.map((episode) => (
+								<li class="theme-episode">
+									<div>
+										<p class="episode-date"><time datetime={episode.date}>{formatCatalogDate(episode.date)}</time></p>
+										<p class="theme-episode-title">{episode.name}</p>
+										<p>{episode.summary}</p>
+									</div>
+									<a class="theme-watch" href={`https://video.unext.jp/episode/${episode.unext}`} target="_blank" rel="noopener noreferrer">U-NEXTで見る</a>
+								</li>
+							))}
+						</ol>
+					</details>
+				))}
+				<ul class="theme-sources" aria-label="放送情報の出典">
+					{theme.sources.map((source) => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}
+				</ul>
 			</section>
 		))}
 	</div>
@@ -57,4 +91,12 @@ const categories = [...new Set(catalog.series.map((series) => series.category))]
 	.episode-count { margin-inline-start: 0.6em; white-space: nowrap; font-weight: 400; font-size: 0.85rem; }
 	.guide-link { margin-block: 0.4rem; font-size: 0.875rem; }
 	.episode-list { list-style: none; padding: 0; margin-block: 0 0.5rem; }
+	section[id] { scroll-margin-block-start: 5rem; }
+	.related-series { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; list-style: none; padding: 0; }
+	.theme-episode { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem 1rem; padding-block: 0.75rem; border-bottom: 1px solid var(--border-color, #d5dce6); }
+	.theme-episode > div { flex: 1 1 17rem; min-width: 0; }
+	.theme-episode p { margin: 0; font-size: 0.9rem; }
+	.theme-episode .theme-episode-title { font-weight: 700; }
+	.theme-watch { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 0.65rem; border: 1px solid currentColor; border-radius: 0.45rem; font-size: 0.875rem; font-weight: 650; }
+	.theme-sources { font-size: 0.875rem; }
 </style>

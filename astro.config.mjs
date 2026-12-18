@@ -11,6 +11,10 @@ export default defineConfig({
 	site: 'https://yomileeblog.com',
 	trailingSlash: 'always',
 	redirects: {
+		'/site/tv/suiyobi-no-downtown/food/': '/site/tv/suiyobi-no-downtown/series/#theme-food',
+		'/site/tv/suiyobi-no-downtown/games/': '/site/tv/suiyobi-no-downtown/series/#theme-games',
+		'/site/tv/suiyobi-no-downtown/pranks/': '/site/tv/suiyobi-no-downtown/series/#theme-pranks',
+		'/site/tv/suiyobi-no-downtown/experiments/': '/site/tv/suiyobi-no-downtown/series/#theme-experiments',
 		'/blog/chiikawa-jet-smartphone-photo/': 'https://teluis.com/blog/chiikawa-jet-smartphone-photo/',
 		'/blog/ana-chiikawa-jet-schedule-guide/': 'https://teluis.com/blog/ana-chiikawa-jet-schedule-guide/',
 	},

@@ -1,5 +1,3 @@
-import { suidowHubPath } from './suidow-series';
-
 type ThemeEpisode = {
 	name: string;
 	date: string;
@@ -20,8 +18,6 @@ type Theme = {
 	}[];
 	sources: { label: string; url: string }[];
 };
-
-export const themePath = (slug: string) => `${suidowHubPath}${slug}/`;
 
 export const themes: Theme[] = [
 	{

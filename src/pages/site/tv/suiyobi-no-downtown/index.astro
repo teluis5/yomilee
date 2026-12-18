@@ -1,7 +1,7 @@
 ---
 import Layout from '../../../../layouts/BlogPost.astro';
 import { checkedDate, seriesCategories, seriesIndex, seriesPath, unextFeature } from '../../../../data/suidow-series';
-import { themes, themePath } from '../../../../data/suidow-themes';
+import { themes } from '../../../../data/suidow-themes';
 import { catalog, catalogPath, catalogSeriesPath } from '../../../../data/suidow-catalog';
 
 const title = '水曜日のダウンタウン 配信ハブ｜企画一覧・見る順番';
@@ -26,17 +26,17 @@ const groups = seriesCategories.map((category) => ({
 
 	<nav class="category-jump" aria-label="企画のジャンル">
 		<ul role="list">
-			<li><a href="#themes">テーマ特集</a></li>
+			<li><a href="#themes">テーマから探す</a></li>
 			{groups.map((group) => <li><a href={`#${group.id}`}>{group.label}</a></li>)}
 		</ul>
 	</nav>
 
 	<section id="themes" class="series-group" aria-labelledby="themes-heading">
-		<h2 id="themes-heading">テーマ特集</h2>
+		<h2 id="themes-heading">テーマから探す</h2>
 		<ul class="series-directory" role="list">
 			{themes.map((theme) => (
 				<li>
-					<a class="series-card theme-card" href={themePath(theme.slug)}>
+					<a class="series-card theme-card" href={`${catalogSeriesPath}#theme-${theme.slug}`}>
 						<span class="series-name">{theme.name}</span>
 						<span class="series-summary">{theme.summary}</span>
 					</a>
