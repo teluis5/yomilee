@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../../layouts/BlogPost.astro';
+import UnextMobileLinks from '../../../../components/UnextMobileLinks.astro';
 import { suidowHubPath } from '../../../../data/suidow-series';
 
 const title = '名探偵津田の配信ガイド｜見る順番とU-NEXT各話リンク';
@@ -32,6 +33,7 @@ const unextUrl = (id: string) => `https://video.unext.jp/episode/${id}`;
 ---
 
 <Layout title={title} description={description} pubDate={new Date(checked)} inArticleAds={false}>
+	<UnextMobileLinks />
 	<div class="watch-guide">
 		<p><a class="program-hub-link" href={suidowHubPath}>水曜日のダウンタウン 配信ハブ</a></p>
 		<p>『水曜日のダウンタウン』の名探偵津田は、第1弾から放送順に見ると話を追いやすくなります。第5話から見るなら、先に<a href="#all-star">オールスター感謝祭の導入</a>を見ておくと、事件の発端がわかります。</p>

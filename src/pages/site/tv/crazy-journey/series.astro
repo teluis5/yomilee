@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../../layouts/BlogPost.astro';
+import UnextMobileLinks from '../../../../components/UnextMobileLinks.astro';
 import CatalogEpisode from '../../../../components/CrazyJourneyCatalogEpisode.astro';
 import CatalogSearch from '../../../../components/CrazyJourneyCatalogSearch.astro';
 import { catalog, catalogPath, episodesById } from '../../../../data/crazyjourney-catalog';
@@ -13,6 +14,7 @@ const description='丸山ゴンザレス、佐藤健寿など出演者別と、�
 const categories=[...new Set(catalog.series.map((series)=>series.category))].map((category)=>({name:category,series:catalog.series.filter((series)=>series.category===category)}));
 ---
 <Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
+	<UnextMobileLinks />
 	<p><a href="/site/tv/crazy-journey/">配信ガイド</a> · <a href={catalogPath}>全配信回一覧</a></p>
 	<p>U-NEXTで配信を確認できた83回を、出演者とテーマから探せます。1回に複数の出演者・テーマが含まれる場合は、それぞれの分類から開けます。</p>
 	<div data-catalog>

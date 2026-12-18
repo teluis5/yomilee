@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../../layouts/BlogPost.astro';
+import UnextMobileLinks from '../../../../components/UnextMobileLinks.astro';
 import CatalogEpisode from '../../../../components/CrazyJourneyCatalogEpisode.astro';
 import CatalogSearch from '../../../../components/CrazyJourneyCatalogSearch.astro';
 import { catalog, catalogSeriesPath, formatCatalogDate } from '../../../../data/crazyjourney-catalog';
@@ -14,6 +15,7 @@ for (const episode of catalog.episodes.toReversed()) {
 }
 ---
 <Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
+	<UnextMobileLinks />
 	<p><a href="/site/tv/crazy-journey/">クレイジージャーニー配信ガイド</a> · <a href={catalogSeriesPath}>出演者・テーマ別</a></p>
 	<p>U-NEXTの公式一覧で確認できた{catalog.episodes.length}件を、放送日の新しい順に掲載しています。出演者・テーマ名でも探せます。</p>
 	<nav aria-label="放送年から探す"><ul role="list" class="year-nav">{[...byYear.keys()].map((year)=><li><a href={`#year-${year}`}>{year}年</a></li>)}</ul></nav>

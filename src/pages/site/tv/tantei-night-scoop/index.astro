@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../../layouts/BlogPost.astro';
+import UnextMobileLinks from '../../../../components/UnextMobileLinks.astro';
 import { catalog, confirmedEpisodes, getEpisodeUrl, youtubeClips } from '../../../../data/tantei-night-scoop-catalog';
 import { allOfficialVideos } from '../../../../data/tantei-night-scoop-youtube';
 
@@ -8,6 +9,7 @@ const description = '探偵！ナイトスクープの公式YouTube動画から�
 const individuallyLinkedVideos = allOfficialVideos.filter((video) => youtubeClips.some((clip) => clip.videoId === video.videoId && confirmedEpisodes.some((episode) => episode.number === clip.episode)));
 ---
 <Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
+	<UnextMobileLinks />
 	<p>公式YouTubeで依頼の名場面を見て、続きや番組全体も見たくなった方へ。動画のタイトルから放送回を探し、対応を確認できた回はU-NEXTの各話ページへ進めます。</p>
 	<p class="notice"><strong>YouTube動画は依頼ごとの番組クリップです。</strong>放送回全編ではありません。番組全体を見たい場合は、U-NEXTの該当回またはTVer・ABEMAの最新回をご確認ください。公式動画は予告なく公開終了となる場合があります。</p>
 	<p>U-NEXTの作品名には「松本人志局長ver.」とありますが、松本さんの休演期間中は探偵や特命局長が局長を務めた回もあります。作品名だけで出演者や配信有無を判断せず、放送回の内容と照合できた動画だけ個別回へリンクしています。</p>

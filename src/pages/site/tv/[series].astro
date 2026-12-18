@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../layouts/BlogPost.astro';
+import UnextMobileLinks from '../../../components/UnextMobileLinks.astro';
 import { checkedDate, guides, seriesIndex, seriesPath, suidowHubPath, unextFeature } from '../../../data/suidow-series';
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 
@@ -16,6 +17,7 @@ const formatDate = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long', timeZon
 ---
 
 <Layout title={title} description={description} pubDate={new Date(checkedDate)} inArticleAds={false}>
+	<UnextMobileLinks />
 	<p><a class="program-hub-link" href={suidowHubPath}>水曜日のダウンタウン 配信ハブ</a></p>
 	<p>{guide.intro}</p>
 

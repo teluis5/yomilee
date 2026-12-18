@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../../layouts/BlogPost.astro';
+import UnextMobileLinks from '../../../../components/UnextMobileLinks.astro';
 import CatalogEpisode from '../../../../components/SuidowCatalogEpisode.astro';
 import CatalogSearch from '../../../../components/SuidowCatalogSearch.astro';
 import { catalog, catalogPath, episodesById } from '../../../../data/suidow-catalog';
@@ -14,6 +15,7 @@ const categories = [...new Set(catalog.series.map((series) => series.category))]
 ---
 
 <Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
+	<UnextMobileLinks />
 	<p class="back-links"><a href={suidowHubPath}>水ダウ配信ハブ</a><a href={catalogPath}>放送年別の配信回一覧</a></p>
 	<p>U-NEXTで2回以上確認できた{catalog.series.length}企画をまとめました。企画名を開くと、該当する配信回が放送の古い順に並びます。1回の放送に複数の企画が入っている場合は、それぞれの企画に掲載しています。</p>
 

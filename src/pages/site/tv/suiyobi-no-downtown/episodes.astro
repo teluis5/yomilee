@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../../layouts/BlogPost.astro';
+import UnextMobileLinks from '../../../../components/UnextMobileLinks.astro';
 import CatalogEpisode from '../../../../components/SuidowCatalogEpisode.astro';
 import CatalogSearch from '../../../../components/SuidowCatalogSearch.astro';
 import { catalog, catalogSeriesPath, formatCatalogDate } from '../../../../data/suidow-catalog';
@@ -17,6 +18,7 @@ for (const episode of catalog.episodes.toReversed()) {
 ---
 
 <Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
+	<UnextMobileLinks />
 	<p class="back-links"><a href={suidowHubPath}>水ダウ配信ハブ</a><a href={catalogSeriesPath}>シリーズ別に見る</a></p>
 	<p>U-NEXTの公式一覧で確認した{catalog.episodes.length}件を、放送日の新しい順に掲載しています。タイトル、配信ページの回番号、シリーズ名で探せます。</p>
 	<nav aria-label="放送年から探す">

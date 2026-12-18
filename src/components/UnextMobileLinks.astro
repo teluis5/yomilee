@@ -1,0 +1,39 @@
+<p class="unext-mobile-note" hidden>スマホ・タブレットでは「アプリで番組を開く」からU-NEXTの番組ページへ進めます。アプリ内で見たい回を選んでください。アプリで開かない場合はWebの番組ページが表示されます。</p>
+
+<script>
+	const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+		|| (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+	if (isMobileDevice) {
+		let added = 0;
+		for (const episodeLink of document.querySelectorAll<HTMLAnchorElement>('a[href^="https://video.unext.jp/episode/"]')) {
+			const url = new URL(episodeLink.href);
+			const match = /^\/episode\/(SID\d+)\/ED\d+\/?$/.exec(url.pathname);
+			if (!match) continue;
+
+			const appLink = document.createElement('a');
+			appLink.href = `https://video.unext.jp/title/${match[1]}`;
+			appLink.className = 'unext-mobile-app-link';
+			appLink.textContent = 'アプリで番組を開く';
+			appLink.setAttribute('aria-label', `U-NEXTアプリで番組を開く（${episodeLink.textContent?.trim() || '各話'}）`);
+			episodeLink.insertAdjacentElement('afterend', appLink);
+			added++;
+		}
+		if (added > 0) {
+			const note = document.querySelector<HTMLElement>('.unext-mobile-note');
+			if (note) note.hidden = false;
+		}
+	}
+</script>
+
+<style is:global>
+	.unext-mobile-note { font-size: 0.875rem; }
+	.unext-mobile-app-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-inline-start: 0.5rem;
+		font-size: 0.875rem;
+		font-weight: 650;
+	}
+</style>

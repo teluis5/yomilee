@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../../layouts/BlogPost.astro';
+import UnextMobileLinks from '../../../../components/UnextMobileLinks.astro';
 import { allEpisodes, catalog, episodeByNumber, featuredEpisodes, formatDate } from '../../../../data/aiseki-shokudo-catalog';
 import { allOfficialYoutubeVideos } from '../../../../data/aiseki-shokudo-youtube';
 
@@ -15,6 +16,7 @@ const clips = allOfficialYoutubeVideos.map((clip) => {
 });
 ---
 <Layout title={title} description={description} pubDate={new Date(catalog.checkedOn)} inArticleAds={false}>
+	<UnextMobileLinks />
 	<p>公式YouTubeで見た相席食堂の動画から、番組のフル尺を探している方へ。ABCテレビ公式の過去放送内容で企画・出演者・放送日を調べ、対応する配信回を確認できた動画は<strong>U-NEXTの各話ページ</strong>へ案内します。</p>
 	<p class="notice"><strong>YouTube動画は番組のフル尺とは限りません。</strong>短いクリップや企画の一部だけの動画もあります。一致回を確認できた動画は、下のリンクから該当する配信回へ進めます。公開中の483本を調査対象として収録しています。動画が公開終了になる場合があります。</p>
 
