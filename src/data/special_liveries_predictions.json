@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T06:00:34.637Z",
+  "updatedAt": "2026-12-19T07:00:39.915Z",
   "totalCount": 11,
   "rareDomesticAlertsCount": 0,
   "aircraft": [
@@ -19,7 +19,7 @@
       "note": "国内線主力。ちいかわ・ハチワレ・うさぎが描かれた特別塗装機。",
       "flightState": "確認中",
       "currentLocation": "札幌(新千歳)",
-      "nightStayName": "宮崎(72%) / 東京(羽田)(15%)",
+      "nightStayName": "宮崎(53%) / 東京(羽田)(26%)",
       "isNightStayConfirmed": false,
       "tomorrowDate": "2026-12-20",
       "tomorrowPlans": [
@@ -29,7 +29,7 @@
           "stayCode": "HND",
           "startAirportCode": "KMI",
           "rank": "本命 ◎",
-          "probability": 47,
+          "probability": 39,
           "title": "【前夜宮崎泊(NH602始発)】宮崎 ➔ 羽田 ➔ 宮崎 ➔ 羽田 ➔ 福岡 ➔ 羽田(泊)",
           "routeSummary": "宮崎 ➔ 羽田 ➔ 宮崎 ➔ 羽田 ➔ 福岡 ➔ 羽田(泊)",
           "airports": [
@@ -120,26 +120,124 @@
         },
         {
           "planId": "plan-b",
-          "planName": "プランB (宮崎泊始発)",
-          "stayCode": "HND",
-          "startAirportCode": "KMI",
+          "planName": "プランB (羽田泊始発)",
+          "stayCode": "NGO",
+          "startAirportCode": "HND",
           "rank": "有力 ◯",
-          "probability": 35,
-          "title": "【前夜宮崎泊(NH602始発)】宮崎 ➔ 羽田 ➔ 伊丹 ➔ 羽田 ➔ 福岡 ➔ 羽田(泊)",
-          "routeSummary": "宮崎 ➔ 羽田 ➔ 伊丹 ➔ 羽田 ➔ 福岡 ➔ 羽田(泊)",
+          "probability": 32,
+          "title": "【前夜羽田泊(NH661始発)】羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
+          "routeSummary": "羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
+          "airports": [
+            "東京(羽田)",
+            "長崎",
+            "大阪(伊丹)",
+            "札幌(新千歳)",
+            "名古屋(中部)"
+          ],
+          "description": "前夜東京(羽田)駐機シナリオから連動。朝一NH661(08:30発 - 10:30着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に中部泊となる予測スジ。 [フリート整合: 他機体7機スジ整合（76P確定枠カバー率100%）]",
+          "fleetConsistency": {
+            "fleetScore": 2.7,
+            "is100Percent": true,
+            "strictCoverageRate": 100,
+            "otherLinesCount": 7,
+            "summary": "他機体7機スジ整合（76P確定枠カバー率100%）"
+          },
+          "flights": [
+            {
+              "step": "① 朝一便",
+              "time": "08:30発 - 10:30着",
+              "depTime": "08:30",
+              "arrTime": "10:30",
+              "flightNo": "NH661",
+              "orig": "HND",
+              "dest": "NGS",
+              "route": "東京(羽田) ➔ 長崎",
+              "model": "76P",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "767機種予定"
+            },
+            {
+              "step": "② 午前便",
+              "time": "11:20発 - 12:55着",
+              "depTime": "11:20",
+              "arrTime": "12:55",
+              "flightNo": "NH664",
+              "orig": "NGS",
+              "dest": "HND",
+              "route": "長崎 ➔ 東京(羽田)",
+              "model": "76P",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "767機種予定"
+            },
+            {
+              "step": "③ 午後便",
+              "time": "14:00発 - 15:10着",
+              "depTime": "14:00",
+              "arrTime": "15:10",
+              "flightNo": "NH27",
+              "orig": "HND",
+              "dest": "ITM",
+              "route": "東京(羽田) ➔ 大阪(伊丹)",
+              "model": "76P",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "767機種予定"
+            },
+            {
+              "step": "④ 夕方便",
+              "time": "16:00発 - 17:50着",
+              "depTime": "16:00",
+              "arrTime": "17:50",
+              "flightNo": "NH777",
+              "orig": "ITM",
+              "dest": "CTS",
+              "route": "大阪(伊丹) ➔ 札幌(新千歳)",
+              "model": "76P",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "767機種予定"
+            },
+            {
+              "step": "⑤ 夜最終",
+              "time": "18:35発 - 20:25着",
+              "depTime": "18:35",
+              "arrTime": "20:25",
+              "flightNo": "NH712",
+              "orig": "CTS",
+              "dest": "NGO",
+              "route": "札幌(新千歳) ➔ 名古屋(中部)",
+              "model": "76P",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "🌙中部ナイトステイ(泊)"
+            }
+          ]
+        },
+        {
+          "planId": "plan-c",
+          "planName": "プランC (宮崎泊始発)",
+          "stayCode": "CTS",
+          "startAirportCode": "KMI",
+          "rank": "対抗 ▲",
+          "probability": 29,
+          "title": "【前夜宮崎泊(NH602始発)】宮崎 ➔ 羽田 ➔ 伊丹 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 新千歳(泊)",
+          "routeSummary": "宮崎 ➔ 羽田 ➔ 伊丹 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 新千歳(泊)",
           "airports": [
             "宮崎",
             "東京(羽田)",
             "大阪(伊丹)",
-            "福岡"
+            "福岡",
+            "札幌(新千歳)"
           ],
-          "description": "前夜宮崎駐機シナリオから連動。朝一NH602(08:15発 - 09:50着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に羽田泊となる予測スジ。 [フリート整合: 他機体7機スジ整合（76P確定枠カバー率91%）]",
+          "description": "前夜宮崎駐機シナリオから連動。朝一NH602(08:15発 - 09:50着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全6便を運航して夜に新千歳泊となる予測スジ。 [フリート整合: 他機体7機スジ整合（76P確定枠カバー率100%）]",
           "fleetConsistency": {
-            "fleetScore": 1.8857142857142857,
-            "is100Percent": false,
-            "strictCoverageRate": 91,
+            "fleetScore": 2.7,
+            "is100Percent": true,
+            "strictCoverageRate": 100,
             "otherLinesCount": 7,
-            "summary": "他機体7機スジ整合（76P確定枠カバー率91%）"
+            "summary": "他機体7機スジ整合（76P確定枠カバー率100%）"
           },
           "flights": [
             {
@@ -185,11 +283,11 @@
               "tag": "767機種予定"
             },
             {
-              "step": "④ 夕方便",
-              "time": "15:45発 - 17:45着",
-              "depTime": "15:45",
-              "arrTime": "17:45",
-              "flightNo": "NH261",
+              "step": "④ 午後便",
+              "time": "14:55発 - 16:50着",
+              "depTime": "14:55",
+              "arrTime": "16:50",
+              "flightNo": "NH259",
               "orig": "HND",
               "dest": "FUK",
               "route": "東京(羽田) ➔ 福岡",
@@ -199,99 +297,32 @@
               "tag": "767機種予定"
             },
             {
-              "step": "⑤ 夜最終",
-              "time": "18:30発 - 20:10着",
-              "depTime": "18:30",
-              "arrTime": "20:10",
-              "flightNo": "NH266",
+              "step": "⑤ 夕方便",
+              "time": "17:40発 - 19:20着",
+              "depTime": "17:40",
+              "arrTime": "19:20",
+              "flightNo": "NH264",
               "orig": "FUK",
               "dest": "HND",
               "route": "福岡 ➔ 東京(羽田)",
               "model": "76P",
               "is767Confirmed": true,
               "is767Strict": true,
-              "tag": "🌙羽田帰還(泊)"
-            }
-          ]
-        },
-        {
-          "planId": "plan-c",
-          "planName": "プランC (宮崎泊始発)",
-          "stayCode": "KMI",
-          "startAirportCode": "KMI",
-          "rank": "対抗 ▲",
-          "probability": 18,
-          "title": "【前夜宮崎泊(NH608始発)】宮崎 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 宮崎(泊)",
-          "routeSummary": "宮崎 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 宮崎(泊)",
-          "airports": [
-            "宮崎",
-            "東京(羽田)",
-            "札幌(新千歳)"
-          ],
-          "description": "前夜宮崎駐機シナリオから連動。朝一NH608(10:25発 - 11:55着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全4便を運航して夜に宮崎泊となる予測スジ。 [フリート整合: 他機体7機スジ整合（76P確定枠カバー率100%）]",
-          "fleetConsistency": {
-            "fleetScore": 2.7,
-            "is100Percent": true,
-            "strictCoverageRate": 100,
-            "otherLinesCount": 7,
-            "summary": "他機体7機スジ整合（76P確定枠カバー率100%）"
-          },
-          "flights": [
-            {
-              "step": "① 朝一便",
-              "time": "10:25発 - 11:55着",
-              "depTime": "10:25",
-              "arrTime": "11:55",
-              "flightNo": "NH608",
-              "orig": "KMI",
-              "dest": "HND",
-              "route": "宮崎 ➔ 東京(羽田)",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "🔒宮崎始発・羽田帰還"
+              "tag": "767機種予定"
             },
             {
-              "step": "② 午後便",
-              "time": "13:25発 - 15:00着",
-              "depTime": "13:25",
-              "arrTime": "15:00",
-              "flightNo": "NH1103",
+              "step": "⑥ 夜最終",
+              "time": "20:30発 - 22:05着",
+              "depTime": "20:30",
+              "arrTime": "22:05",
+              "flightNo": "NH81",
               "orig": "HND",
               "dest": "CTS",
               "route": "東京(羽田) ➔ 札幌(新千歳)",
               "model": "76P",
               "is767Confirmed": true,
               "is767Strict": true,
-              "tag": "767機種予定"
-            },
-            {
-              "step": "③ 夕方便",
-              "time": "15:45発 - 17:25着",
-              "depTime": "15:45",
-              "arrTime": "17:25",
-              "flightNo": "NH1104",
-              "orig": "CTS",
-              "dest": "HND",
-              "route": "札幌(新千歳) ➔ 東京(羽田)",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "767機種予定"
-            },
-            {
-              "step": "④ 夜最終",
-              "time": "18:55発 - 20:45着",
-              "depTime": "18:55",
-              "arrTime": "20:45",
-              "flightNo": "NH617",
-              "orig": "HND",
-              "dest": "KMI",
-              "route": "東京(羽田) ➔ 宮崎",
-              "model": "76P",
-              "is767Confirmed": true,
-              "is767Strict": true,
-              "tag": "🌙宮崎ナイトステイ(泊)"
+              "tag": "🌙新千歳ナイトステイ(泊)"
             }
           ]
         }
@@ -466,8 +497,8 @@
       "predictionMode": "full_daily",
       "note": "2026年12月12日就航（羽田〜能登初便・みずタイプ）。738枠で予想体制を構築。",
       "isPreService": false,
-      "flightState": "飛行中 🟢",
-      "currentLocation": "大阪(伊丹) (ITM) ➔ 東京(成田) (NRT)",
+      "flightState": "着陸済・駐機中 🟡",
+      "currentLocation": "東京(成田) (NRT)",
       "nightStayName": "羽田 (100%)",
       "isNightStayConfirmed": false,
       "tomorrowDate": "2026-12-20",
@@ -645,8 +676,8 @@
       "serviceStart": "2026-06-04",
       "predictionMode": "phase2_pending",
       "note": "東京ディズニーシー25周年特別塗装機（2027年4月頃まで）。",
-      "flightState": "着陸済・駐機中 🟡",
-      "currentLocation": "釧路 (KUH)",
+      "flightState": "飛行中 🟢",
+      "currentLocation": "釧路 (KUH) ➔ 東京(羽田) (HND)",
       "nightStayName": "羽田 (95%)",
       "isNightStayConfirmed": false,
       "tomorrowDate": "2026-12-20",
@@ -806,8 +837,8 @@
       "serviceStart": "2021-12-01",
       "predictionMode": "phase3_pending",
       "note": "AIRDOのB767特別塗装機（アローラロコン・ロコン）。",
-      "flightState": "着陸済・駐機中 🟡",
-      "currentLocation": "札幌(新千歳) (CTS)",
+      "flightState": "飛行中 🟢",
+      "currentLocation": "札幌(新千歳) (CTS) ➔ 東京(羽田) (HND)",
       "nightStayName": "羽田 (83%)",
       "isNightStayConfirmed": false,
       "tomorrowDate": "2026-12-20",
@@ -967,9 +998,9 @@
       "serviceStart": "2021-06-21",
       "predictionMode": "phase3_pending",
       "note": "そらとぶピカチュウプロジェクト1号機（沖縄中心に全国就航）。",
-      "flightState": "着陸済・駐機中 🟡",
-      "currentLocation": "東京(羽田) (HND)",
-      "nightStayName": "神戸 (67%)",
+      "flightState": "飛行中 🟢",
+      "currentLocation": "東京(羽田) (HND) ➔ 沖縄(那覇) (OKA)",
+      "nightStayName": "神戸 (50%)",
       "isNightStayConfirmed": false,
       "tomorrowDate": "2026-12-20",
       "tomorrowPlans": [
@@ -1120,8 +1151,8 @@
       "predictionMode": "phase3_pending",
       "note": "そらとぶピカチュウプロジェクト2号機（海テーマ・ホエルオー等）。",
       "flightState": "飛行中 🟢",
-      "currentLocation": "茨城 (IBR) ➔ 札幌(新千歳) (CTS)",
-      "nightStayName": "神戸 (56%)",
+      "currentLocation": "札幌(新千歳) (CTS) ➔ 名古屋(中部) (NGO)",
+      "nightStayName": "神戸 (69%)",
       "isNightStayConfirmed": false,
       "tomorrowDate": "2026-12-20",
       "tomorrowPlans": [
@@ -1437,7 +1468,7 @@
           "arrTime": "18:15",
           "timeRange": "10:25 - 18:15",
           "dateJst": "2026-12-19",
-          "status": "Estimated 16:09",
+          "status": "Estimated 16:07",
           "isLive": true,
           "isLanded": false,
           "isToday": true
@@ -1619,8 +1650,8 @@
       "serviceStart": "2023-08-31",
       "predictionMode": "intl_monitor",
       "note": "国際線長距離幹線。国内線へのレア投入を監視。",
-      "flightState": "飛行中 🟢",
-      "currentLocation": "NH110 東京(羽田) ➔ ニューヨーク",
+      "flightState": "確認中",
+      "currentLocation": "確認中",
       "nightStayName": "国際線ローテ",
       "isNightStayConfirmed": false,
       "tomorrowDate": null,
@@ -1628,88 +1659,8 @@
       "rareDomesticAlert": false,
       "todayRareDomesticFlights": [],
       "recentRareDomesticFlights": [],
-      "recentFlights": [
-        {
-          "flightNo": "NH110",
-          "origin": "HND",
-          "dest": "JFK",
-          "origCode": "HND",
-          "destCode": "JFK",
-          "originName": "東京(羽田) (HND)",
-          "destinationName": "ニューヨーク (JFK)",
-          "route": "東京(羽田) ➔ ニューヨーク",
-          "depTime": "11:35",
-          "arrTime": "00:30",
-          "timeRange": "11:35 - 00:30",
-          "dateJst": "2026-12-19",
-          "status": "Estimated 10:03",
-          "isLive": true,
-          "isLanded": false,
-          "isToday": true
-        },
-        {
-          "flightNo": "NH109",
-          "origin": "JFK",
-          "dest": "HND",
-          "origCode": "JFK",
-          "destCode": "HND",
-          "originName": "ニューヨーク (JFK)",
-          "destinationName": "東京(羽田) (HND)",
-          "route": "ニューヨーク ➔ 東京(羽田)",
-          "depTime": "03:05",
-          "arrTime": "17:40",
-          "timeRange": "03:05 - 17:40",
-          "dateJst": "2026-12-18",
-          "status": "Landed 17:33",
-          "isLive": false,
-          "isLanded": true,
-          "isToday": false
-        }
-      ],
-      "predictedNextFlights": [
-        {
-          "flightNo": "NH109",
-          "origin": "JFK",
-          "dest": "HND",
-          "origCode": "JFK",
-          "destCode": "HND",
-          "originName": "ニューヨーク (JFK)",
-          "destinationName": "東京(羽田) (HND)",
-          "route": "ニューヨーク ➔ 東京(羽田)",
-          "depTime": "03:05",
-          "arrTime": "17:40",
-          "timeRange": "03:05 - 17:40",
-          "dateJst": "2026-12-20",
-          "status": "Landed 17:33",
-          "isLive": false,
-          "isLanded": false,
-          "isToday": false,
-          "count": 2,
-          "isPredicted": true,
-          "predTag": "ローテ予想"
-        },
-        {
-          "flightNo": "NH160",
-          "origin": "HND",
-          "dest": "JFK",
-          "origCode": "HND",
-          "destCode": "JFK",
-          "originName": "東京(羽田) (HND)",
-          "destinationName": "ニューヨーク (JFK)",
-          "route": "東京(羽田) ➔ ニューヨーク",
-          "depTime": "22:55",
-          "arrTime": "11:55",
-          "timeRange": "22:55 - 11:55",
-          "dateJst": "2026-12-20",
-          "status": "Landed 21:38",
-          "isLive": false,
-          "isLanded": false,
-          "isToday": false,
-          "count": 1,
-          "isPredicted": true,
-          "predTag": "ローテ予想"
-        }
-      ]
+      "recentFlights": [],
+      "predictedNextFlights": []
     }
   ]
 }
