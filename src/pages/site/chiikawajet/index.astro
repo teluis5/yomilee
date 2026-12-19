@@ -254,6 +254,18 @@ const pageSchema = {
 			</a>
 		</nav>
 
+		<!-- 姉妹サイト「ちいそく」導線（上部コンパクトストリップ） -->
+		<div class="chiisoku-strip" aria-label="姉妹サイト ちいそくのご案内">
+			<div class="chiisoku-strip-copy">
+				<span class="chiisoku-badge">姉妹サイト</span>
+				<span class="chiisoku-strip-text">ちいかわのポップアップ・整理券・新商品速報は<strong>ちいそく</strong>で毎日更新中</span>
+			</div>
+			<div class="chiisoku-strip-links">
+				<a href="https://chiisoku.com/popup/" target="_blank" rel="noopener" class="chiisoku-pill">ポップアップ一覧 →</a>
+				<a href="https://chiisoku.com/" target="_blank" rel="noopener" class="chiisoku-pill chiisoku-pill-main">ちいそくを見る ↗</a>
+			</div>
+		</div>
+
 		<!-- 本日の運航予定 -->
 		{todayData && (
 			<section class="dash-section today-upcoming" id="sec-today">
@@ -664,8 +676,22 @@ const pageSchema = {
 			</div>
 		</section>
 
-		<!-- 下部相互リンク（ポケモンジェット） -->
+		<!-- 下部相互リンク（ちいそく・ポケモンジェット） -->
 		<div class="bottom-nav">
+			<div class="chiisoku-card-box">
+				<a href="https://chiisoku.com/" target="_blank" rel="noopener" class="bottom-nav-card chiisoku-card">
+					<div class="bn-icon">🎀</div>
+					<div class="bn-text">
+						<span class="bn-sub">姉妹サイト｜ちいかわ速報（ちいそく）</span>
+						<span class="bn-main">ちいかわポップアップストア・LINE整理券・新商品グッズ最新まとめ ➔</span>
+					</div>
+				</a>
+				<div class="chiisoku-sublinks">
+					<a href="https://chiisoku.com/popup/" target="_blank" rel="noopener">全国ポップアップ一覧</a>
+					<a href="https://chiisoku.com/calendar/" target="_blank" rel="noopener">発売・イベントカレンダー</a>
+					<a href="https://chiisoku.com/shops/" target="_blank" rel="noopener">常設店・カフェ案内</a>
+				</div>
+			</div>
 			<a href="/site/pokemonjet/" class="bottom-nav-card pokemon-card">
 				<div class="bn-icon">⚡</div>
 				<div class="bn-text">
@@ -816,9 +842,86 @@ const pageSchema = {
 		margin: 0;
 	}
 
+	/* 姉妹サイト「ちいそく」上部ストリップ */
+	.chiisoku-strip {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px 16px;
+		flex-wrap: wrap;
+		margin: 14px 0 18px;
+		padding: 12px 16px;
+		background: linear-gradient(135deg, #fff5f7 0%, #fffdf9 100%);
+		border: 1.5px solid #e5a4b4;
+		border-radius: 14px;
+		color: #881337;
+	}
+	.chiisoku-strip-copy {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		flex-wrap: wrap;
+		min-width: 0;
+		font-size: 0.9rem;
+		line-height: 1.5;
+	}
+	.chiisoku-badge {
+		display: inline-flex;
+		align-items: center;
+		padding: 2px 8px;
+		border-radius: 999px;
+		background: #be123c;
+		color: #ffffff;
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.04em;
+		white-space: nowrap;
+	}
+	.chiisoku-strip-text {
+		color: #500724;
+	}
+	.chiisoku-strip-text strong {
+		color: #881337;
+	}
+	.chiisoku-strip-links {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+	.chiisoku-pill {
+		display: inline-flex;
+		align-items: center;
+		padding: 7px 12px;
+		border-radius: 999px;
+		border: 1px solid #e5a4b4;
+		background: #ffffff;
+		color: #881337;
+		font-size: 0.8rem;
+		font-weight: 700;
+		text-decoration: none;
+		white-space: nowrap;
+		transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+	}
+	.chiisoku-pill:hover {
+		transform: translateY(-1px);
+		background: #fff1f2;
+		box-shadow: 0 4px 10px rgba(190, 18, 60, 0.12);
+	}
+	.chiisoku-pill-main {
+		border-color: #be123c;
+		background: #be123c;
+		color: #ffffff;
+	}
+	.chiisoku-pill-main:hover {
+		background: #9f1239;
+	}
+
 	/* 下部相互リンク */
 	.bottom-nav {
 		margin-top: 24px;
+		display: grid;
+		gap: 14px;
 	}
 	.bottom-nav-card {
 		display: flex;
@@ -835,6 +938,56 @@ const pageSchema = {
 	.bottom-nav-card:hover {
 		transform: translateY(-2px);
 		box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+	}
+	.chiisoku-card-box {
+		display: grid;
+		gap: 8px;
+	}
+	.chiisoku-card {
+		background: linear-gradient(135deg, #fff5f7 0%, #fffdf9 100%);
+		border: 2px solid #e5a4b4;
+		color: #881337;
+	}
+	.chiisoku-card:hover {
+		box-shadow: 0 8px 20px rgba(190, 18, 60, 0.16);
+	}
+	.chiisoku-card .bn-sub {
+		color: #be123c;
+	}
+	.chiisoku-sublinks {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		padding-left: 4px;
+	}
+	.chiisoku-sublinks a {
+		display: inline-flex;
+		align-items: center;
+		padding: 6px 12px;
+		border-radius: 999px;
+		background: #fffdf9;
+		border: 1px solid #e5a4b4;
+		color: #881337;
+		font-size: 0.78rem;
+		font-weight: 700;
+		text-decoration: none;
+		transition: background 0.16s ease;
+	}
+	.chiisoku-sublinks a:hover {
+		background: #fff1f2;
+	}
+	@media (max-width: 640px) {
+		.chiisoku-strip {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+		.chiisoku-strip-links {
+			width: 100%;
+		}
+		.chiisoku-pill {
+			flex: 1 1 auto;
+			justify-content: center;
+		}
 	}
 	.bn-icon {
 		font-size: 2rem;

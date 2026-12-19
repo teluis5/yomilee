@@ -191,6 +191,7 @@ ${historySection}
 - 本日（${todayMd}）の現在地は「**${aircraft.currentLocation || '確認中'}**」、今夜の駐機先は「**${nightStayStatus}**」です。
 - 運航状況は機材繰りに応じて日中・夜間に随時更新されます。最新の確定便は[ちいかわジェット週間運航ダッシュボード](/site/chiikawajet/)をご確認ください。
 - 搭乗のコツや座席・機内サービスについては[ANAちいかわジェットの乗り方・仕組みガイド](/blog/ana-chiikawa-jet-schedule-guide/)もあわせてご覧ください。
+- ちいかわのポップアップストア・LINE整理券・新商品グッズの最新情報は、姉妹サイト[ちいそく（ちいかわ速報）](https://chiisoku.com/)で毎日更新しています。
 </ConclusionBox>
 `;
 
