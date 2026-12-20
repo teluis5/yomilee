@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T10:00:32.673Z",
+  "updatedAt": "2026-12-20T11:00:33.279Z",
   "totalCount": 11,
   "rareDomesticAlertsCount": 0,
   "aircraft": [
@@ -29,7 +29,7 @@
           "stayCode": "NGO",
           "startAirportCode": "HND",
           "rank": "本命 ◎",
-          "probability": 45,
+          "probability": 46,
           "title": "【前夜羽田泊(NH661始発)】羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
           "routeSummary": "羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
           "airports": [
@@ -219,24 +219,24 @@
         {
           "planId": "plan-c",
           "planName": "プランC (羽田泊始発)",
-          "stayCode": "HND",
+          "stayCode": "KMI",
           "startAirportCode": "HND",
           "rank": "対抗 ▲",
-          "probability": 12,
-          "title": "【前夜羽田泊(NH603始発)】羽田 ➔ 宮崎 ➔ 羽田 ➔ 新千歳 ➔ 羽田(泊)",
-          "routeSummary": "羽田 ➔ 宮崎 ➔ 羽田 ➔ 新千歳 ➔ 羽田(泊)",
+          "probability": 11,
+          "title": "【前夜羽田泊(NH603始発)】羽田 ➔ 宮崎 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 宮崎(泊)",
+          "routeSummary": "羽田 ➔ 宮崎 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 宮崎(泊)",
           "airports": [
             "東京(羽田)",
             "宮崎",
             "札幌(新千歳)"
           ],
-          "description": "前夜東京(羽田)駐機シナリオから連動。朝一NH603(07:50発 - 09:40着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全4便を運航して夜に羽田泊となる予測スジ。 [フリート整合: 他機体7機スジ整合（76P確定枠カバー率97%）]",
+          "description": "前夜東京(羽田)駐機シナリオから連動。朝一NH603(07:50発 - 09:40着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に宮崎泊となる予測スジ。 [フリート整合: 他機体7機スジ整合（76P確定枠カバー率100%）]",
           "fleetConsistency": {
-            "fleetScore": 2.2333333333333334,
-            "is100Percent": false,
-            "strictCoverageRate": 97,
+            "fleetScore": 2.7,
+            "is100Percent": true,
+            "strictCoverageRate": 100,
             "otherLinesCount": 7,
-            "summary": "他機体7機スジ整合（76P確定枠カバー率97%）"
+            "summary": "他機体7機スジ整合（76P確定枠カバー率100%）"
           },
           "flights": [
             {
@@ -282,7 +282,7 @@
               "tag": "767機種予定"
             },
             {
-              "step": "④ 夜最終",
+              "step": "④ 夕方便",
               "time": "15:45発 - 17:25着",
               "depTime": "15:45",
               "arrTime": "17:25",
@@ -293,7 +293,21 @@
               "model": "76P",
               "is767Confirmed": true,
               "is767Strict": true,
-              "tag": "🌙羽田帰還(泊)"
+              "tag": "767機種予定"
+            },
+            {
+              "step": "⑤ 夜最終",
+              "time": "18:55発 - 20:45着",
+              "depTime": "18:55",
+              "arrTime": "20:45",
+              "flightNo": "NH617",
+              "orig": "HND",
+              "dest": "KMI",
+              "route": "東京(羽田) ➔ 宮崎",
+              "model": "76P",
+              "is767Confirmed": true,
+              "is767Strict": true,
+              "tag": "🌙宮崎ナイトステイ(泊)"
             }
           ]
         }
@@ -317,71 +331,16 @@
       "isPreService": false,
       "flightState": "着陸済・駐機中 🟡",
       "currentLocation": "東京(羽田) (HND)",
-      "nightStayName": "松山 (31%)",
+      "nightStayName": "高松 (57%)",
       "isNightStayConfirmed": false,
       "tomorrowDate": "2026-12-21",
       "tomorrowPlans": [
         {
           "planId": "tomorrow-plan-1",
           "planName": "プランA",
-          "stayCode": "HND",
-          "rank": "本命",
-          "probability": 35,
-          "routeSummary": "福岡 ➔ 羽田 ➔ 長崎 ➔ 羽田 ➔ 長崎 ➔ 羽田",
-          "flights": [
-            {
-              "step": "第1便",
-              "flightNo": "NH244",
-              "orig": "FUK",
-              "dest": "HND",
-              "route": "福岡 ➔ 東京(羽田)",
-              "time": "08:20発 - 10:00着",
-              "tag": "予想"
-            },
-            {
-              "step": "第2便",
-              "flightNo": "NH663",
-              "orig": "HND",
-              "dest": "NGS",
-              "route": "東京(羽田) ➔ 長崎",
-              "time": "10:55発 - 12:55着",
-              "tag": "予想"
-            },
-            {
-              "step": "第3便",
-              "flightNo": "NH666",
-              "orig": "NGS",
-              "dest": "HND",
-              "route": "長崎 ➔ 東京(羽田)",
-              "time": "13:45発 - 15:20着",
-              "tag": "予想"
-            },
-            {
-              "step": "第4便",
-              "flightNo": "NH667",
-              "orig": "HND",
-              "dest": "NGS",
-              "route": "東京(羽田) ➔ 長崎",
-              "time": "16:35発 - 18:35着",
-              "tag": "予想"
-            },
-            {
-              "step": "第5便",
-              "flightNo": "NH670",
-              "orig": "NGS",
-              "dest": "HND",
-              "route": "長崎 ➔ 東京(羽田)",
-              "time": "19:25発 - 21:00着",
-              "tag": "予想"
-            }
-          ]
-        },
-        {
-          "planId": "tomorrow-plan-2",
-          "planName": "プランB",
           "stayCode": "TAK",
-          "rank": "候補",
-          "probability": 34,
+          "rank": "本命",
+          "probability": 40,
           "routeSummary": "高松 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 高松",
           "flights": [
             {
@@ -441,42 +400,33 @@
           ]
         },
         {
-          "planId": "tomorrow-plan-3",
-          "planName": "プランC",
+          "planId": "tomorrow-plan-2",
+          "planName": "プランB",
           "stayCode": "TAK",
           "rank": "候補",
-          "probability": 31,
-          "routeSummary": "松山 ➔ 羽田 ➔ 函館 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 高松",
+          "probability": 32,
+          "routeSummary": "羽田 ➔ 広島 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 高松",
           "flights": [
             {
               "step": "第1便",
-              "flightNo": "NH582",
-              "orig": "MYJ",
-              "dest": "HND",
-              "route": "松山 ➔ 東京(羽田)",
-              "time": "07:20発 - 08:40着",
+              "flightNo": "NH671",
+              "orig": "HND",
+              "dest": "HIJ",
+              "route": "東京(羽田) ➔ 広島",
+              "time": "07:10発 - 08:35着",
               "tag": "予想"
             },
             {
               "step": "第2便",
-              "flightNo": "NH553",
-              "orig": "HND",
-              "dest": "HKD",
-              "route": "東京(羽田) ➔ 函館",
-              "time": "09:45発 - 11:05着",
+              "flightNo": "NH674",
+              "orig": "HIJ",
+              "dest": "HND",
+              "route": "広島 ➔ 東京(羽田)",
+              "time": "09:20発 - 10:40着",
               "tag": "予想"
             },
             {
               "step": "第3便",
-              "flightNo": "NH554",
-              "orig": "HKD",
-              "dest": "HND",
-              "route": "函館 ➔ 東京(羽田)",
-              "time": "11:55発 - 13:25着",
-              "tag": "予想"
-            },
-            {
-              "step": "第4便",
               "flightNo": "NH257",
               "orig": "HND",
               "dest": "FUK",
@@ -485,7 +435,7 @@
               "tag": "予想"
             },
             {
-              "step": "第5便",
+              "step": "第4便",
               "flightNo": "NH262",
               "orig": "FUK",
               "dest": "HND",
@@ -494,7 +444,62 @@
               "tag": "予想"
             },
             {
-              "step": "第6便",
+              "step": "第5便",
+              "flightNo": "NH539",
+              "orig": "HND",
+              "dest": "TAK",
+              "route": "東京(羽田) ➔ 高松",
+              "time": "20:05発 - 21:25着",
+              "tag": "予想"
+            }
+          ]
+        },
+        {
+          "planId": "tomorrow-plan-3",
+          "planName": "プランC",
+          "stayCode": "TAK",
+          "rank": "候補",
+          "probability": 28,
+          "routeSummary": "羽田 ➔ 函館 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 高松",
+          "flights": [
+            {
+              "step": "第1便",
+              "flightNo": "NH553",
+              "orig": "HND",
+              "dest": "HKD",
+              "route": "東京(羽田) ➔ 函館",
+              "time": "09:45発 - 11:05着",
+              "tag": "予想"
+            },
+            {
+              "step": "第2便",
+              "flightNo": "NH554",
+              "orig": "HKD",
+              "dest": "HND",
+              "route": "函館 ➔ 東京(羽田)",
+              "time": "11:55発 - 13:25着",
+              "tag": "予想"
+            },
+            {
+              "step": "第3便",
+              "flightNo": "NH257",
+              "orig": "HND",
+              "dest": "FUK",
+              "route": "東京(羽田) ➔ 福岡",
+              "time": "14:15発 - 16:10着",
+              "tag": "予想"
+            },
+            {
+              "step": "第4便",
+              "flightNo": "NH262",
+              "orig": "FUK",
+              "dest": "HND",
+              "route": "福岡 ➔ 東京(羽田)",
+              "time": "17:05発 - 18:45着",
+              "tag": "予想"
+            },
+            {
+              "step": "第5便",
               "flightNo": "NH539",
               "orig": "HND",
               "dest": "TAK",
@@ -522,8 +527,8 @@
       "predictionMode": "full_daily",
       "note": "2026年12月12日就航（羽田〜能登初便・みずタイプ）。738枠で予想体制を構築。",
       "isPreService": false,
-      "flightState": "飛行中 🟢",
-      "currentLocation": "福岡 (FUK) ➔ 東京(羽田) (HND)",
+      "flightState": "着陸済・駐機中 🟡",
+      "currentLocation": "東京(羽田) (HND)",
       "nightStayName": "羽田 (90%)",
       "isNightStayConfirmed": false,
       "tomorrowDate": "2026-12-21",
@@ -737,8 +742,8 @@
       "serviceStart": "2026-06-04",
       "predictionMode": "phase2_pending",
       "note": "東京ディズニーシー25周年特別塗装機（2027年4月頃まで）。",
-      "flightState": "飛行中 🟢",
-      "currentLocation": "東京(羽田) (HND) ➔ 岡山 (OKJ)",
+      "flightState": "着陸済・駐機中 🟡",
+      "currentLocation": "岡山 (OKJ)",
       "nightStayName": "羽田 (70%)",
       "isNightStayConfirmed": false,
       "tomorrowDate": "2026-12-21",
@@ -955,7 +960,7 @@
           "stayCode": "HND",
           "rank": "本命",
           "probability": 37,
-          "rawScore": 1.155018,
+          "rawScore": 1.16257,
           "routeSummary": "新千歳 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 函館 ➔ 羽田 ➔ 新千歳 ➔ 羽田",
           "flights": [
             {
@@ -1029,7 +1034,7 @@
           "stayCode": "HND",
           "rank": "候補",
           "probability": 32,
-          "rawScore": 0.959837,
+          "rawScore": 0.959749,
           "routeSummary": "羽田 ➔ 新千歳 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 新千歳 ➔ 羽田",
           "flights": [
             {
@@ -1094,7 +1099,7 @@
           "stayCode": "HND",
           "rank": "候補",
           "probability": 31,
-          "rawScore": 0.959693,
+          "rawScore": 0.959612,
           "routeSummary": "羽田 ➔ 旭川 ➔ 羽田 ➔ 旭川 ➔ 羽田 ➔ 旭川 ➔ 羽田",
           "flights": [
             {
@@ -1170,9 +1175,236 @@
       "serviceStart": "2021-06-21",
       "predictionMode": "phase3_pending",
       "note": "そらとぶピカチュウプロジェクト1号機（沖縄中心に全国就航）。",
-      "flightState": "着陸済・駐機中 🟡",
-      "currentLocation": "茨城 (IBR)",
-      "nightStayName": "神戸 (79%)",
+      "flightState": "飛行中 🟢",
+      "currentLocation": "茨城 (IBR) ➔ 神戸 (UKB)",
+      "nightStayName": "神戸 (63%)",
+      "isNightStayConfirmed": false,
+      "tomorrowDate": "2026-12-21",
+      "tomorrowPlans": [
+        {
+          "planId": "tomorrow-plan-1",
+          "planName": "プランA",
+          "stayCode": "OKA",
+          "rank": "本命",
+          "probability": 35,
+          "rawScore": 0.971115,
+          "routeSummary": "茨城 ➔ 神戸 ➔ 長崎 ➔ 神戸 ➔ 鹿児島 ➔ 中部 ➔ 那覇",
+          "flights": [
+            {
+              "step": "第1便",
+              "flightNo": "BC183",
+              "orig": "IBR",
+              "dest": "UKB",
+              "route": "茨城 ➔ 神戸",
+              "time": "08:05発 - 09:25着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第2便",
+              "flightNo": "BC141",
+              "orig": "UKB",
+              "dest": "NGS",
+              "route": "神戸 ➔ 長崎",
+              "time": "10:00発 - 11:15着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第3便",
+              "flightNo": "BC142",
+              "orig": "NGS",
+              "dest": "UKB",
+              "route": "長崎 ➔ 神戸",
+              "time": "11:55発 - 13:00着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第4便",
+              "flightNo": "BC135",
+              "orig": "UKB",
+              "dest": "KOJ",
+              "route": "神戸 ➔ 鹿児島",
+              "time": "13:50発 - 15:00着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第5便",
+              "flightNo": "BC636",
+              "orig": "KOJ",
+              "dest": "NGO",
+              "route": "鹿児島 ➔ 名古屋(中部)",
+              "time": "15:35発 - 16:50着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第6便",
+              "flightNo": "BC557",
+              "orig": "NGO",
+              "dest": "OKA",
+              "route": "名古屋(中部) ➔ 沖縄(那覇)",
+              "time": "17:25発 - 20:00着",
+              "tag": "FR24履歴予想"
+            }
+          ]
+        },
+        {
+          "planId": "tomorrow-plan-2",
+          "planName": "プランB",
+          "stayCode": "UKB",
+          "rank": "候補",
+          "probability": 33,
+          "rawScore": 0.902913,
+          "routeSummary": "神戸 ➔ 那覇 ➔ 中部 ➔ 新千歳 ➔ 神戸 ➔ 那覇 ➔ 神戸",
+          "flights": [
+            {
+              "step": "第1便",
+              "flightNo": "BC591",
+              "orig": "UKB",
+              "dest": "OKA",
+              "route": "神戸 ➔ 沖縄(那覇)",
+              "time": "07:05発 - 09:20着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第2便",
+              "flightNo": "BC552",
+              "orig": "OKA",
+              "dest": "NGO",
+              "route": "沖縄(那覇) ➔ 名古屋(中部)",
+              "time": "09:55発 - 11:50着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第3便",
+              "flightNo": "BC765",
+              "orig": "NGO",
+              "dest": "CTS",
+              "route": "名古屋(中部) ➔ 札幌(新千歳)",
+              "time": "12:35発 - 14:20着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第4便",
+              "flightNo": "BC174",
+              "orig": "CTS",
+              "dest": "UKB",
+              "route": "札幌(新千歳) ➔ 神戸",
+              "time": "14:55発 - 16:55着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第5便",
+              "flightNo": "BC595",
+              "orig": "UKB",
+              "dest": "OKA",
+              "route": "神戸 ➔ 沖縄(那覇)",
+              "time": "17:30発 - 19:45着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第6便",
+              "flightNo": "BC598",
+              "orig": "OKA",
+              "dest": "UKB",
+              "route": "沖縄(那覇) ➔ 神戸",
+              "time": "20:20発 - 22:10着",
+              "tag": "FR24履歴予想"
+            }
+          ]
+        },
+        {
+          "planId": "tomorrow-plan-3",
+          "planName": "プランC",
+          "stayCode": "UKB",
+          "rank": "候補",
+          "probability": 32,
+          "rawScore": 0.871621,
+          "routeSummary": "神戸 ➔ 鹿児島 ➔ 神戸 ➔ 下地島 ➔ 神戸 ➔ 羽田 ➔ 鹿児島 ➔ 神戸",
+          "flights": [
+            {
+              "step": "第1便",
+              "flightNo": "BC131",
+              "orig": "UKB",
+              "dest": "KOJ",
+              "route": "神戸 ➔ 鹿児島",
+              "time": "07:15発 - 08:25着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第2便",
+              "flightNo": "BC132",
+              "orig": "KOJ",
+              "dest": "UKB",
+              "route": "鹿児島 ➔ 神戸",
+              "time": "09:00発 - 10:05着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第3便",
+              "flightNo": "BC163",
+              "orig": "UKB",
+              "dest": "SHI",
+              "route": "神戸 ➔ 下地島",
+              "time": "10:40発 - 13:15着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第4便",
+              "flightNo": "BC164",
+              "orig": "SHI",
+              "dest": "UKB",
+              "route": "下地島 ➔ 神戸",
+              "time": "13:55発 - 15:55着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第5便",
+              "flightNo": "BC112",
+              "orig": "UKB",
+              "dest": "HND",
+              "route": "神戸 ➔ 東京(羽田)",
+              "time": "16:30発 - 17:40着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第6便",
+              "flightNo": "BC309",
+              "orig": "HND",
+              "dest": "KOJ",
+              "route": "東京(羽田) ➔ 鹿児島",
+              "time": "18:25発 - 20:25着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第7便",
+              "flightNo": "BC138",
+              "orig": "KOJ",
+              "dest": "UKB",
+              "route": "鹿児島 ➔ 神戸",
+              "time": "21:00発 - 22:05着",
+              "tag": "FR24履歴予想"
+            }
+          ]
+        }
+      ],
+      "rareDomesticAlert": false
+    },
+    {
+      "id": "pikachu-bc2",
+      "reg": "JA73NG",
+      "airline": "SKY",
+      "name": "ピカチュウジェット BC2",
+      "model": "B737-800",
+      "odptModelRegex": null,
+      "group": "C_REGIONAL_DOMESTIC",
+      "scope": "domestic",
+      "category": "ポケモン",
+      "color": "#CA8A04",
+      "serviceStart": "2022-05-30",
+      "predictionMode": "phase3_pending",
+      "note": "そらとぶピカチュウプロジェクト2号機（海テーマ・ホエルオー等）。",
+      "flightState": "飛行中 🟢",
+      "currentLocation": "神戸 (UKB) ➔ 沖縄(那覇) (OKA)",
+      "nightStayName": "神戸 (66%)",
       "isNightStayConfirmed": false,
       "tomorrowDate": "2026-12-21",
       "tomorrowPlans": [
@@ -1181,8 +1413,8 @@
           "planName": "プランA",
           "stayCode": "UKB",
           "rank": "本命",
-          "probability": 34,
-          "rawScore": 0.945811,
+          "probability": 35,
+          "rawScore": 0.940753,
           "routeSummary": "神戸 ➔ 那覇 ➔ 中部 ➔ 新千歳 ➔ 神戸 ➔ 那覇 ➔ 神戸",
           "flights": [
             {
@@ -1247,7 +1479,7 @@
           "stayCode": "UKB",
           "rank": "候補",
           "probability": 33,
-          "rawScore": 0.906998,
+          "rawScore": 0.87871,
           "routeSummary": "神戸 ➔ 鹿児島 ➔ 神戸 ➔ 下地島 ➔ 神戸 ➔ 羽田 ➔ 鹿児島 ➔ 神戸",
           "flights": [
             {
@@ -1318,172 +1550,10 @@
         {
           "planId": "tomorrow-plan-3",
           "planName": "プランC",
-          "stayCode": "OKA",
-          "rank": "候補",
-          "probability": 33,
-          "rawScore": 0.883636,
-          "routeSummary": "茨城 ➔ 神戸 ➔ 長崎 ➔ 神戸 ➔ 鹿児島 ➔ 中部 ➔ 那覇",
-          "flights": [
-            {
-              "step": "第1便",
-              "flightNo": "BC183",
-              "orig": "IBR",
-              "dest": "UKB",
-              "route": "茨城 ➔ 神戸",
-              "time": "08:05発 - 09:25着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第2便",
-              "flightNo": "BC141",
-              "orig": "UKB",
-              "dest": "NGS",
-              "route": "神戸 ➔ 長崎",
-              "time": "10:00発 - 11:15着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第3便",
-              "flightNo": "BC142",
-              "orig": "NGS",
-              "dest": "UKB",
-              "route": "長崎 ➔ 神戸",
-              "time": "11:55発 - 13:00着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第4便",
-              "flightNo": "BC135",
-              "orig": "UKB",
-              "dest": "KOJ",
-              "route": "神戸 ➔ 鹿児島",
-              "time": "13:50発 - 15:00着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第5便",
-              "flightNo": "BC636",
-              "orig": "KOJ",
-              "dest": "NGO",
-              "route": "鹿児島 ➔ 名古屋(中部)",
-              "time": "15:35発 - 16:50着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第6便",
-              "flightNo": "BC557",
-              "orig": "NGO",
-              "dest": "OKA",
-              "route": "名古屋(中部) ➔ 沖縄(那覇)",
-              "time": "17:25発 - 20:00着",
-              "tag": "FR24履歴予想"
-            }
-          ]
-        }
-      ],
-      "rareDomesticAlert": false
-    },
-    {
-      "id": "pikachu-bc2",
-      "reg": "JA73NG",
-      "airline": "SKY",
-      "name": "ピカチュウジェット BC2",
-      "model": "B737-800",
-      "odptModelRegex": null,
-      "group": "C_REGIONAL_DOMESTIC",
-      "scope": "domestic",
-      "category": "ポケモン",
-      "color": "#CA8A04",
-      "serviceStart": "2022-05-30",
-      "predictionMode": "phase3_pending",
-      "note": "そらとぶピカチュウプロジェクト2号機（海テーマ・ホエルオー等）。",
-      "flightState": "飛行中 🟢",
-      "currentLocation": "神戸 (UKB) ➔ 沖縄(那覇) (OKA)",
-      "nightStayName": "神戸 (66%)",
-      "isNightStayConfirmed": false,
-      "tomorrowDate": "2026-12-21",
-      "tomorrowPlans": [
-        {
-          "planId": "tomorrow-plan-1",
-          "planName": "プランA",
-          "stayCode": "UKB",
-          "rank": "本命",
-          "probability": 35,
-          "rawScore": 0.913523,
-          "routeSummary": "神戸 ➔ 鹿児島 ➔ 神戸 ➔ 下地島 ➔ 神戸 ➔ 羽田 ➔ 鹿児島 ➔ 神戸",
-          "flights": [
-            {
-              "step": "第1便",
-              "flightNo": "BC131",
-              "orig": "UKB",
-              "dest": "KOJ",
-              "route": "神戸 ➔ 鹿児島",
-              "time": "07:15発 - 08:25着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第2便",
-              "flightNo": "BC132",
-              "orig": "KOJ",
-              "dest": "UKB",
-              "route": "鹿児島 ➔ 神戸",
-              "time": "09:00発 - 10:05着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第3便",
-              "flightNo": "BC163",
-              "orig": "UKB",
-              "dest": "SHI",
-              "route": "神戸 ➔ 下地島",
-              "time": "10:40発 - 13:15着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第4便",
-              "flightNo": "BC164",
-              "orig": "SHI",
-              "dest": "UKB",
-              "route": "下地島 ➔ 神戸",
-              "time": "13:55発 - 15:55着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第5便",
-              "flightNo": "BC112",
-              "orig": "UKB",
-              "dest": "HND",
-              "route": "神戸 ➔ 東京(羽田)",
-              "time": "16:30発 - 17:40着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第6便",
-              "flightNo": "BC309",
-              "orig": "HND",
-              "dest": "KOJ",
-              "route": "東京(羽田) ➔ 鹿児島",
-              "time": "18:25発 - 20:25着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第7便",
-              "flightNo": "BC138",
-              "orig": "KOJ",
-              "dest": "UKB",
-              "route": "鹿児島 ➔ 神戸",
-              "time": "21:00発 - 22:05着",
-              "tag": "FR24履歴予想"
-            }
-          ]
-        },
-        {
-          "planId": "tomorrow-plan-2",
-          "planName": "プランB",
           "stayCode": "FUK",
           "rank": "候補",
-          "probability": 33,
-          "rawScore": 0.874329,
+          "probability": 32,
+          "rawScore": 0.835582,
           "routeSummary": "神戸 ➔ 羽田 ➔ 神戸 ➔ 羽田 ➔ 那覇 ➔ 羽田 ➔ 福岡",
           "flights": [
             {
@@ -1538,71 +1608,6 @@
               "dest": "FUK",
               "route": "東京(羽田) ➔ 福岡",
               "time": "20:00発 - 21:55着",
-              "tag": "FR24履歴予想"
-            }
-          ]
-        },
-        {
-          "planId": "tomorrow-plan-3",
-          "planName": "プランC",
-          "stayCode": "UKB",
-          "rank": "候補",
-          "probability": 32,
-          "rawScore": 0.818165,
-          "routeSummary": "神戸 ➔ 仙台 ➔ 神戸 ➔ 那覇 ➔ 茨城 ➔ 新千歳 ➔ 神戸",
-          "flights": [
-            {
-              "step": "第1便",
-              "flightNo": "BC152",
-              "orig": "UKB",
-              "dest": "SDJ",
-              "route": "神戸 ➔ 仙台",
-              "time": "08:10発 - 09:30着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第2便",
-              "flightNo": "BC153",
-              "orig": "SDJ",
-              "dest": "UKB",
-              "route": "仙台 ➔ 神戸",
-              "time": "10:05発 - 11:35着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第3便",
-              "flightNo": "BC593",
-              "orig": "UKB",
-              "dest": "OKA",
-              "route": "神戸 ➔ 沖縄(那覇)",
-              "time": "12:10発 - 14:30着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第4便",
-              "flightNo": "BC532",
-              "orig": "OKA",
-              "dest": "IBR",
-              "route": "沖縄(那覇) ➔ 茨城",
-              "time": "15:05発 - 17:25着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第5便",
-              "flightNo": "BC795",
-              "orig": "IBR",
-              "dest": "CTS",
-              "route": "茨城 ➔ 札幌(新千歳)",
-              "time": "18:05発 - 19:25着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第6便",
-              "flightNo": "BC178",
-              "orig": "CTS",
-              "dest": "UKB",
-              "route": "札幌(新千歳) ➔ 神戸",
-              "time": "20:20発 - 22:25着",
               "tag": "FR24履歴予想"
             }
           ]
