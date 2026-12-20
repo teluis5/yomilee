@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026年12月21日 08:30",
-  "updatedAtIso": "2026-12-20T23:30:11.498Z",
+  "updatedAt": "2026年12月21日 08:45",
+  "updatedAtIso": "2026-12-20T23:45:10.974Z",
   "aircraft": {
     "model": "ボーイング 767-300ER",
     "reg": "JA609A",
     "nickname": "ANA ちいかわジェット",
-    "currentLocation": "東京(羽田)",
-    "currentLocationCode": "HND",
+    "currentLocation": "飛行中 (東京(羽田) ➔ 宮崎)",
+    "currentLocationCode": "KMI",
     "currentSpot": null,
     "spotConfidenceNote": null,
     "groundSighting": null,
-    "isAirborne": false,
+    "isAirborne": true,
     "nightStay": "東京(羽田)(67%) / 名古屋(中部)(13%)",
     "nightStayCode": "HND",
     "isNightStayConfirmed": false,
@@ -193,18 +193,18 @@
   },
   "firstFlightStats": {
     "previousNight": {
-      "total": 35,
+      "total": 36,
       "firstHits": 27,
-      "candidateHits": 33
+      "candidateHits": 34
     },
     "morning": {
-      "total": 32,
+      "total": 33,
       "firstHits": 21,
-      "candidateHits": 26
+      "candidateHits": 27
     }
   },
   "pairedFirstFlightStats": {
-    "total": 32,
+    "total": 33,
     "previousNightHits": 24,
     "morningHits": 21
   },
@@ -219,7 +219,7 @@
       "chiikawaBaselineHits": 5,
       "chiikawaModelHits": 5
     },
-    "savedComparisons": 65,
+    "savedComparisons": 67,
     "baselineHits": 47,
     "trialHits": 47
   },
@@ -3860,18 +3860,6 @@
           "modelObservedAt": null
         },
         {
-          "flightNo": "NH603",
-          "orig": "HND",
-          "dest": "KMI",
-          "route": "東京(羽田) ➔ 宮崎",
-          "depTime": "07:50",
-          "arrTime": "09:40",
-          "depGate": "49",
-          "model": "76P",
-          "modelSource": null,
-          "modelObservedAt": null
-        },
-        {
           "flightNo": "NH661",
           "orig": "HND",
           "dest": "NGS",
@@ -3879,6 +3867,18 @@
           "depTime": "08:30",
           "arrTime": "10:30",
           "depGate": "48",
+          "model": "76P",
+          "modelSource": null,
+          "modelObservedAt": null
+        },
+        {
+          "flightNo": "NH603",
+          "orig": "HND",
+          "dest": "KMI",
+          "route": "東京(羽田) ➔ 宮崎",
+          "depTime": "07:50",
+          "arrTime": "09:40",
+          "depGate": "49",
           "model": "76P",
           "modelSource": null,
           "modelObservedAt": null
@@ -4058,9 +4058,13 @@
             }
           ],
           "trialApplicable": true
+        },
+        "actual": {
+          "flightNo": "NH603",
+          "route": "東京(羽田) ➔ 宮崎"
         }
       },
-      "currentAirport": "東京(羽田)",
+      "currentAirport": "飛行中 (東京(羽田) ➔ 宮崎)",
       "nightStay": "東京(羽田)(67%) / 名古屋(中部)(13%)",
       "isNightStayConfirmed": false,
       "pendingNightStayNote": "現在 NH603 (東京(羽田) ➔ 宮崎) まで確定。ODPTリアルタイム76P枠とマルコフ遷移確率・実到着見込み時刻から、今夜の最終着陸地は 東京(羽田) 67% / 名古屋(中部) 13% / 宮崎 11% / 長崎 9% と推定されます。",
@@ -4103,7 +4107,7 @@
               "dest": "KMI",
               "route": "東京(羽田) ➔ 宮崎",
               "time": "07:50発 - 09:40着",
-              "tag": "本日確定枠",
+              "tag": "飛行中",
               "step": "① 第1便"
             },
             {
@@ -4159,7 +4163,7 @@
               "dest": "KMI",
               "route": "東京(羽田) ➔ 宮崎",
               "time": "07:50発 - 09:40着",
-              "tag": "本日確定枠",
+              "tag": "飛行中",
               "step": "① 第1便"
             },
             {
@@ -4215,7 +4219,7 @@
               "dest": "KMI",
               "route": "東京(羽田) ➔ 宮崎",
               "time": "07:50発 - 09:40着",
-              "tag": "本日確定枠",
+              "tag": "飛行中",
               "step": "① 第1便"
             },
             {
@@ -4292,7 +4296,14 @@
             "time": "07:50発 - 09:40着",
             "update": null
           },
-          "actual": null
+          "actual": {
+            "flightNo": "NH603",
+            "route": "東京(羽田) ➔ 宮崎",
+            "time": "08:30離陸",
+            "status": "飛行中",
+            "isLanded": false,
+            "isLive": true
+          }
         },
         {
           "step": "#2",
@@ -4390,9 +4401,9 @@
           "time": "07:50発 - 09:40着",
           "depGate": "49",
           "arrGate": null,
-          "status": "出発予定 (07:57)",
+          "status": "遅延 (10:05予定)",
           "isLanded": false,
-          "isLive": false,
+          "isLive": true,
           "isPredicted": false
         },
         {
