@@ -14125,7 +14125,7 @@
       "stayCode": "NGO",
       "startAirportCode": "HND",
       "rank": "本命 ◎",
-      "probability": 46,
+      "probability": 47,
       "title": "【前夜羽田泊(NH661始発)】羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
       "routeSummary": "羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
       "airports": [
@@ -14222,7 +14222,7 @@
       "stayCode": "NGS",
       "startAirportCode": "HND",
       "rank": "有力 ◯",
-      "probability": 44,
+      "probability": 43,
       "title": "【前夜羽田泊(NH245始発)】羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
       "routeSummary": "羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
       "airports": [
@@ -14315,24 +14315,24 @@
     {
       "planId": "plan-c",
       "planName": "プランC (羽田泊始発)",
-      "stayCode": "HND",
+      "stayCode": "KMI",
       "startAirportCode": "HND",
       "rank": "対抗 ▲",
       "probability": 10,
-      "title": "【前夜羽田泊(NH603始発)】羽田 ➔ 宮崎 ➔ 羽田 ➔ 新千歳 ➔ 羽田(泊)",
-      "routeSummary": "羽田 ➔ 宮崎 ➔ 羽田 ➔ 新千歳 ➔ 羽田(泊)",
+      "title": "【前夜羽田泊(NH603始発)】羽田 ➔ 宮崎 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 宮崎(泊)",
+      "routeSummary": "羽田 ➔ 宮崎 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 宮崎(泊)",
       "airports": [
         "東京(羽田)",
         "宮崎",
         "札幌(新千歳)"
       ],
-      "description": "前夜東京(羽田)駐機シナリオから連動。朝一NH603(07:50発 - 09:40着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全4便を運航して夜に羽田泊となる予測スジ。 [フリート整合: 他機体7機スジ整合（76P確定枠カバー率97%）]",
+      "description": "前夜東京(羽田)駐機シナリオから連動。朝一NH603(07:50発 - 09:40着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に宮崎泊となる予測スジ。 [フリート整合: 他機体7機スジ整合（76P確定枠カバー率100%）]",
       "fleetConsistency": {
-        "fleetScore": 2.2333333333333334,
-        "is100Percent": false,
-        "strictCoverageRate": 97,
+        "fleetScore": 2.7,
+        "is100Percent": true,
+        "strictCoverageRate": 100,
         "otherLinesCount": 7,
-        "summary": "他機体7機スジ整合（76P確定枠カバー率97%）"
+        "summary": "他機体7機スジ整合（76P確定枠カバー率100%）"
       },
       "flights": [
         {
@@ -14378,7 +14378,7 @@
           "tag": "767機種予定"
         },
         {
-          "step": "④ 夜最終",
+          "step": "④ 夕方便",
           "time": "15:45発 - 17:25着",
           "depTime": "15:45",
           "arrTime": "17:25",
@@ -14389,7 +14389,21 @@
           "model": "76P",
           "is767Confirmed": true,
           "is767Strict": true,
-          "tag": "🌙羽田帰還(泊)"
+          "tag": "767機種予定"
+        },
+        {
+          "step": "⑤ 夜最終",
+          "time": "18:55発 - 20:45着",
+          "depTime": "18:55",
+          "arrTime": "20:45",
+          "flightNo": "NH617",
+          "orig": "HND",
+          "dest": "KMI",
+          "route": "東京(羽田) ➔ 宮崎",
+          "model": "76P",
+          "is767Confirmed": true,
+          "is767Strict": true,
+          "tag": "🌙宮崎ナイトステイ(泊)"
         }
       ]
     }
