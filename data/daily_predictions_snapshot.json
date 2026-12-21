@@ -14412,26 +14412,26 @@
     {
       "planId": "plan-a",
       "planName": "プランA (宮崎泊始発)",
-      "stayCode": "CTS",
+      "stayCode": "NGS",
       "startAirportCode": "KMI",
       "rank": "本命 ◎",
-      "probability": 68,
-      "title": "【前夜宮崎泊(NH602始発)】宮崎 ➔ 羽田 ➔ 伊丹 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 新千歳(泊)",
-      "routeSummary": "宮崎 ➔ 羽田 ➔ 伊丹 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 新千歳(泊)",
+      "probability": 66,
+      "title": "【前夜宮崎泊(NH602始発)】宮崎 ➔ 羽田 ➔ 伊丹 ➔ 羽田 ➔ 広島 ➔ 羽田 ➔ 長崎(泊)",
+      "routeSummary": "宮崎 ➔ 羽田 ➔ 伊丹 ➔ 羽田 ➔ 広島 ➔ 羽田 ➔ 長崎(泊)",
       "airports": [
         "宮崎",
         "東京(羽田)",
         "大阪(伊丹)",
-        "福岡",
-        "札幌(新千歳)"
+        "広島",
+        "長崎"
       ],
-      "description": "前夜宮崎駐機シナリオから連動。朝一NH602(08:15発 - 09:50着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全6便を運航して夜に新千歳泊となる予測スジ。 [フリート整合: 他機体8機スジ整合（76P確定枠カバー率100%）]",
+      "description": "前夜宮崎駐機シナリオから連動。朝一NH602(08:15発 - 09:50着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全6便を運航して夜に長崎泊となる予測スジ。 [フリート整合: 他機体11機スジ整合（76P確定枠カバー率93%）]",
       "fleetConsistency": {
-        "fleetScore": 2.7,
-        "is100Percent": true,
-        "strictCoverageRate": 100,
-        "otherLinesCount": 8,
-        "summary": "他機体8機スジ整合（76P確定枠カバー率100%）"
+        "fleetScore": 1.8975315934065937,
+        "is100Percent": false,
+        "strictCoverageRate": 93,
+        "otherLinesCount": 11,
+        "summary": "他機体11機スジ整合（76P確定枠カバー率93%）"
       },
       "flights": [
         {
@@ -14457,10 +14457,10 @@
           "orig": "HND",
           "dest": "ITM",
           "route": "東京(羽田) ➔ 大阪(伊丹)",
-          "model": "76P",
+          "model": "788/763/321",
           "is767Confirmed": true,
-          "is767Strict": true,
-          "tag": "767機種予定"
+          "is767Strict": false,
+          "tag": "763主力枠"
         },
         {
           "step": "③ 午後便",
@@ -14478,45 +14478,45 @@
         },
         {
           "step": "④ 午後便",
-          "time": "14:55発 - 16:50着",
-          "depTime": "14:55",
-          "arrTime": "16:50",
-          "flightNo": "NH259",
+          "time": "15:00発 - 16:30着",
+          "depTime": "15:00",
+          "arrTime": "16:30",
+          "flightNo": "NH681",
           "orig": "HND",
-          "dest": "FUK",
-          "route": "東京(羽田) ➔ 福岡",
-          "model": "76P",
+          "dest": "HIJ",
+          "route": "東京(羽田) ➔ 広島",
+          "model": "788/772/763",
           "is767Confirmed": true,
-          "is767Strict": true,
-          "tag": "767機種予定"
+          "is767Strict": false,
+          "tag": "763主力枠"
         },
         {
           "step": "⑤ 夕方便",
-          "time": "17:40発 - 19:20着",
-          "depTime": "17:40",
-          "arrTime": "19:20",
-          "flightNo": "NH264",
-          "orig": "FUK",
+          "time": "17:20発 - 18:45着",
+          "depTime": "17:20",
+          "arrTime": "18:45",
+          "flightNo": "NH682",
+          "orig": "HIJ",
           "dest": "HND",
-          "route": "福岡 ➔ 東京(羽田)",
-          "model": "76P",
+          "route": "広島 ➔ 東京(羽田)",
+          "model": "788/772/763",
           "is767Confirmed": true,
-          "is767Strict": true,
-          "tag": "767機種予定"
+          "is767Strict": false,
+          "tag": "763主力枠"
         },
         {
           "step": "⑥ 夜最終",
-          "time": "20:30発 - 22:05着",
-          "depTime": "20:30",
-          "arrTime": "22:05",
-          "flightNo": "NH81",
+          "time": "19:15発 - 21:15着",
+          "depTime": "19:15",
+          "arrTime": "21:15",
+          "flightNo": "NH669",
           "orig": "HND",
-          "dest": "CTS",
-          "route": "東京(羽田) ➔ 札幌(新千歳)",
-          "model": "76P",
+          "dest": "NGS",
+          "route": "東京(羽田) ➔ 長崎",
+          "model": "788/763",
           "is767Confirmed": true,
-          "is767Strict": true,
-          "tag": "🌙新千歳ナイトステイ(泊)"
+          "is767Strict": false,
+          "tag": "🌙長崎ナイトステイ(泊)"
         }
       ]
     },
@@ -14526,7 +14526,7 @@
       "stayCode": "HND",
       "startAirportCode": "NGS",
       "rank": "有力 ◯",
-      "probability": 20,
+      "probability": 19,
       "title": "【前夜長崎泊(NH662始発)】長崎 ➔ 羽田 ➔ 宮崎 ➔ 羽田 ➔ 福岡 ➔ 羽田(泊)",
       "routeSummary": "長崎 ➔ 羽田 ➔ 宮崎 ➔ 羽田 ➔ 福岡 ➔ 羽田(泊)",
       "airports": [
@@ -14535,13 +14535,13 @@
         "宮崎",
         "福岡"
       ],
-      "description": "前夜長崎駐機シナリオから連動。朝一NH662(08:25発 - 10:00着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に羽田泊となる予測スジ。 [フリート整合: 他機体7機スジ整合（76P確定枠カバー率100%）]",
+      "description": "前夜長崎駐機シナリオから連動。朝一NH662(08:25発 - 10:00着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に羽田泊となる予測スジ。 [フリート整合: 他機体11機スジ整合（76P確定枠カバー率100%）]",
       "fleetConsistency": {
-        "fleetScore": 2.7,
+        "fleetScore": 2.688845625,
         "is100Percent": true,
         "strictCoverageRate": 100,
-        "otherLinesCount": 7,
-        "summary": "他機体7機スジ整合（76P確定枠カバー率100%）"
+        "otherLinesCount": 11,
+        "summary": "他機体11機スジ整合（76P確定枠カバー率100%）"
       },
       "flights": [
         {
@@ -14567,10 +14567,10 @@
           "orig": "HND",
           "dest": "KMI",
           "route": "東京(羽田) ➔ 宮崎",
-          "model": "76P",
+          "model": "763/73H/321",
           "is767Confirmed": true,
-          "is767Strict": true,
-          "tag": "767機種予定"
+          "is767Strict": false,
+          "tag": "763主力枠"
         },
         {
           "step": "③ 午後便",
@@ -14595,10 +14595,10 @@
           "orig": "HND",
           "dest": "FUK",
           "route": "東京(羽田) ➔ 福岡",
-          "model": "76P",
+          "model": "788/763/73H/321",
           "is767Confirmed": true,
-          "is767Strict": true,
-          "tag": "767機種予定"
+          "is767Strict": false,
+          "tag": "763主力枠"
         },
         {
           "step": "⑤ 夜最終",
@@ -14609,9 +14609,9 @@
           "orig": "FUK",
           "dest": "HND",
           "route": "福岡 ➔ 東京(羽田)",
-          "model": "76P",
+          "model": "788/763/73H/321",
           "is767Confirmed": true,
-          "is767Strict": true,
+          "is767Strict": false,
           "tag": "🌙羽田帰還(泊)"
         }
       ]
@@ -14622,7 +14622,7 @@
       "stayCode": "KMI",
       "startAirportCode": "KMI",
       "rank": "対抗 ▲",
-      "probability": 12,
+      "probability": 15,
       "title": "【前夜宮崎泊(NH608始発)】宮崎 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 宮崎(泊)",
       "routeSummary": "宮崎 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 宮崎(泊)",
       "airports": [
@@ -14630,13 +14630,13 @@
         "東京(羽田)",
         "札幌(新千歳)"
       ],
-      "description": "前夜宮崎駐機シナリオから連動。朝一NH608(10:25発 - 11:55着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全4便を運航して夜に宮崎泊となる予測スジ。 [フリート整合: 他機体8機スジ整合（76P確定枠カバー率100%）]",
+      "description": "前夜宮崎駐機シナリオから連動。朝一NH608(10:25発 - 11:55着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全4便を運航して夜に宮崎泊となる予測スジ。 [フリート整合: 他機体11機スジ整合（76P確定枠カバー率93%）]",
       "fleetConsistency": {
-        "fleetScore": 2.7,
-        "is100Percent": true,
-        "strictCoverageRate": 100,
-        "otherLinesCount": 8,
-        "summary": "他機体8機スジ整合（76P確定枠カバー率100%）"
+        "fleetScore": 2,
+        "is100Percent": false,
+        "strictCoverageRate": 93,
+        "otherLinesCount": 11,
+        "summary": "他機体11機スジ整合（76P確定枠カバー率93%）"
       },
       "flights": [
         {
@@ -14662,10 +14662,10 @@
           "orig": "HND",
           "dest": "CTS",
           "route": "東京(羽田) ➔ 札幌(新千歳)",
-          "model": "76P",
+          "model": "789/763/73H/321",
           "is767Confirmed": true,
-          "is767Strict": true,
-          "tag": "767機種予定"
+          "is767Strict": false,
+          "tag": "763主力枠"
         },
         {
           "step": "③ 夕方便",
@@ -14676,10 +14676,10 @@
           "orig": "CTS",
           "dest": "HND",
           "route": "札幌(新千歳) ➔ 東京(羽田)",
-          "model": "76P",
+          "model": "789/763/73H/321",
           "is767Confirmed": true,
-          "is767Strict": true,
-          "tag": "767機種予定"
+          "is767Strict": false,
+          "tag": "763主力枠"
         },
         {
           "step": "④ 夜最終",
@@ -14690,9 +14690,9 @@
           "orig": "HND",
           "dest": "KMI",
           "route": "東京(羽田) ➔ 宮崎",
-          "model": "76P",
+          "model": "763/73H",
           "is767Confirmed": true,
-          "is767Strict": true,
+          "is767Strict": false,
           "tag": "🌙宮崎ナイトステイ(泊)"
         }
       ]
