@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026年12月22日 21:45",
-  "updatedAtIso": "2026-12-22T12:45:14.137Z",
+  "updatedAt": "2026年12月22日 22:00",
+  "updatedAtIso": "2026-12-22T13:00:14.761Z",
   "aircraft": {
     "model": "ボーイング 767-300ER",
     "reg": "JA609A",
     "nickname": "ANA ちいかわジェット",
-    "currentLocation": "飛行中 (東京(羽田) ➔ 長崎)",
+    "currentLocation": "長崎",
     "currentLocationCode": "NGS",
     "currentSpot": null,
     "spotConfidenceNote": null,
     "groundSighting": null,
-    "isAirborne": true,
+    "isAirborne": false,
     "nightStay": "長崎 (確定)",
     "nightStayCode": "NGS",
     "isNightStayConfirmed": true,
@@ -4048,7 +4048,7 @@
           "route": "宮崎 ➔ 東京(羽田)"
         }
       },
-      "currentAirport": "飛行中 (東京(羽田) ➔ 長崎)",
+      "currentAirport": "長崎",
       "nightStay": "長崎 (確定)",
       "isNightStayConfirmed": true,
       "pendingNightStayNote": "",
@@ -4517,10 +4517,10 @@
           "actual": {
             "flightNo": "NH669",
             "route": "東京(羽田) ➔ 長崎",
-            "time": "20:16離陸",
-            "status": "飛行中",
-            "isLanded": false,
-            "isLive": true
+            "time": "20:16離陸 / 21:51着陸",
+            "status": "着陸済",
+            "isLanded": true,
+            "isLive": false
           }
         }
       ],
@@ -4586,9 +4586,9 @@
           "time": "19:15発 - 21:15着",
           "depGate": "59",
           "arrGate": null,
-          "status": "遅延 (21:51予定)",
-          "isLanded": false,
-          "isLive": true,
+          "status": "着陸済 (21:51)",
+          "isLanded": true,
+          "isLive": false,
           "isPredicted": false
         }
       ]
@@ -4620,7 +4620,150 @@
       "pendingNightStayNote": "",
       "idleResumeNote": null,
       "idleResumeAnalysis": null,
-      "peerFleetAnalysis": null,
+      "peerFleetAnalysis": {
+        "mode": "normal_day",
+        "dateStr": "2026-12-22",
+        "tomorrowDateStr": "2026-12-23",
+        "myNightStay": "NGS",
+        "myLastFlightNo": "NH669",
+        "activePeerCount": 8,
+        "inactivePeerCount": 1,
+        "estimatedPeerHndStays": 4,
+        "confirmedPeerHndStays": 4,
+        "totalHndStaysInclSelf": 4,
+        "hasEveningConfirmation": true,
+        "tomorrowMorningHndDemand": 3,
+        "tomorrowMorningFlights": [
+          {
+            "flightNo": "NH603",
+            "depTime": "07:50",
+            "dest": "KMI",
+            "destName": "宮崎"
+          },
+          {
+            "flightNo": "NH661",
+            "depTime": "08:30",
+            "dest": "NGS",
+            "destName": "長崎"
+          },
+          {
+            "flightNo": "NH245",
+            "depTime": "08:55",
+            "dest": "FUK",
+            "destName": "福岡"
+          }
+        ],
+        "balanceLabel": "長崎泊（同空港の他76P: 0機）",
+        "standbyRiskLevel": "low",
+        "standbyRiskLabel": "地方泊のため稼働濃厚",
+        "probabilitySmoothingAlpha": 1,
+        "empiricalRepeatStats": {
+          "totalHndStarts": 143,
+          "samplePairs": 121,
+          "expectedRandomRepeatPct": 14.4,
+          "actualRepeatPct": 24.8,
+          "empiricalRatio": 1.723,
+          "repeatMultiplier": 1.076,
+          "recentTargetFirstFlights": [
+            {
+              "date": "2026-12-13",
+              "fn": "NH245"
+            },
+            {
+              "date": "2026-12-15",
+              "fn": "NH1079"
+            },
+            {
+              "date": "2026-12-17",
+              "fn": "NH661"
+            },
+            {
+              "date": "2026-12-19",
+              "fn": "NH603"
+            },
+            {
+              "date": "2026-12-21",
+              "fn": "NH603"
+            }
+          ]
+        },
+        "peerCompetitionMultipliers": {},
+        "peerSummaries": [
+          {
+            "reg": "JA608A",
+            "lastFlightNo": "NH596",
+            "lastDest": "HND",
+            "lastDestName": "羽田",
+            "lastArrTime": "18:05",
+            "isEveningFinal": true,
+            "statusLabel": "羽田泊確定"
+          },
+          {
+            "reg": "JA610A",
+            "lastFlightNo": "NH308",
+            "lastDest": "NGO",
+            "lastDestName": "中部",
+            "lastArrTime": "20:00",
+            "isEveningFinal": true,
+            "statusLabel": "中部泊確定"
+          },
+          {
+            "reg": "JA611A",
+            "lastFlightNo": "NH81",
+            "lastDest": "CTS",
+            "lastDestName": "新千歳",
+            "lastArrTime": "22:05",
+            "isEveningFinal": true,
+            "statusLabel": "新千歳泊確定"
+          },
+          {
+            "reg": "JA612A",
+            "lastFlightNo": "NH36",
+            "lastDest": "HND",
+            "lastDestName": "羽田",
+            "lastArrTime": "21:40",
+            "isEveningFinal": true,
+            "statusLabel": "羽田泊確定"
+          },
+          {
+            "reg": "JA614A",
+            "lastFlightNo": "NH266",
+            "lastDest": "HND",
+            "lastDestName": "羽田",
+            "lastArrTime": "20:10",
+            "isEveningFinal": true,
+            "statusLabel": "羽田泊確定"
+          },
+          {
+            "reg": "JA615A",
+            "lastFlightNo": "NH38",
+            "lastDest": "HND",
+            "lastDestName": "羽田",
+            "lastArrTime": "20:10",
+            "isEveningFinal": true,
+            "statusLabel": "羽田泊確定"
+          },
+          {
+            "reg": "JA617A",
+            "lastFlightNo": "NH617",
+            "lastDest": "KMI",
+            "lastDestName": "宮崎",
+            "lastArrTime": "20:45",
+            "isEveningFinal": true,
+            "statusLabel": "宮崎泊確定"
+          },
+          {
+            "reg": "JA618A",
+            "lastFlightNo": "NH712",
+            "lastDest": "NGO",
+            "lastDestName": "中部",
+            "lastArrTime": "20:25",
+            "isEveningFinal": true,
+            "statusLabel": "中部泊確定"
+          }
+        ],
+        "summaryNote": "同型機(76P)フリート分析：ちいかわジェットは長崎泊予定（同空港の他76P: 0機）。本日稼働中の他76Pは 8機です。"
+      },
       "isRegionalNightStay": true,
       "confirmedFirstFlight": {
         "flightNo": "NH662",
@@ -6914,21 +7057,21 @@
       "code": "ITM",
       "name": "大阪(伊丹)",
       "note": "羽田シャトル便（NH18/NH21/NH23/NH39等）と新千歳直行便が乗り入れ。",
-      "prob": 47,
+      "prob": 46,
       "level": "B (中確率)"
     },
     {
       "code": "FUK",
       "name": "福岡空港",
       "note": "羽田幹線（NH245/NH250/NH265/NH270等）で連日高頻度運航。",
-      "prob": 41,
+      "prob": 42,
       "level": "B (中確率)"
     },
     {
       "code": "NGS",
       "name": "長崎空港",
       "note": "朝一便（NH661/NH664）および夜間ステイ便（NH669/NH662）で高頻度投入。",
-      "prob": 32,
+      "prob": 31,
       "level": "C (注目)"
     },
     {
@@ -6939,13 +7082,6 @@
       "level": "C (注目)"
     },
     {
-      "code": "HIJ",
-      "name": "広島空港",
-      "note": "昼往復便（NH679/NH680）および夜間ステイ便（NH685/NH672）の主要拠点。",
-      "prob": 23,
-      "level": "C (注目)"
-    },
-    {
       "code": "MYJ",
       "name": "松山空港",
       "note": "午後便（NH593/NH596）や夕方便での投入実績多数。",
@@ -6953,11 +7089,18 @@
       "level": "C (注目)"
     },
     {
+      "code": "HIJ",
+      "name": "広島空港",
+      "note": "昼往復便（NH679/NH680）および夜間ステイ便（NH685/NH672）の主要拠点。",
+      "prob": 22,
+      "level": "C (注目)"
+    },
+    {
       "code": "KMI",
       "name": "宮崎空港",
       "note": "羽田-宮崎線（NH601/NH608等）でB767投入実績あり。",
-      "prob": 19,
-      "level": "D (機会あり)"
+      "prob": 20,
+      "level": "C (注目)"
     },
     {
       "code": "KOJ",
@@ -7031,7 +7174,7 @@
     }
   ],
   "dbStats": {
-    "totalFleetFlights": 1673,
+    "totalFleetFlights": 1705,
     "fleetCount": 11
   }
 }
