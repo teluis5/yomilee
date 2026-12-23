@@ -2301,6 +2301,10 @@ export function generateDayPlansViaBeamSearch(priorStays, targetDateStr, anaFlee
   const usedSignatures = new Set();
   const usedMidAndEnd = new Set();
   const prefix3Counts = new Map();
+  const usedSecondFlights = new Set();
+  const uniqueFirstFlights = new Set(eligiblePlans.map(c => c.rawFlights?.[0]?.flightNo).filter(Boolean));
+  const isFirstFlightLocked = uniqueFirstFlights.size === 1;
+  const topPlanWeight = eligiblePlans[0]?.weight || 0;
 
   // ⓪ 週間連鎖アンカー整合（Day 2〜Day 6）:
   // 前日プランAの宿泊地(anchorStartAirport)から始まる最有力スジを必ずプランA(1枠目)に据え、
@@ -2311,14 +2315,17 @@ export function generateDayPlansViaBeamSearch(priorStays, targetDateStr, anaFlee
       const sig = anchorBest.rawFlights.map(f => f.flightNo).join('>');
       const p3 = anchorBest.rawFlights.slice(0, 3).map(f => f.flightNo).join('>');
       const midEndKey = `${anchorBest.midAirport}_${anchorBest.endAirport}`;
+      const f2 = anchorBest.rawFlights?.[1]?.flightNo;
       selectedRaw.push(anchorBest);
       usedSignatures.add(sig);
       usedMidAndEnd.add(midEndKey);
       prefix3Counts.set(p3, 1);
+      if (f2) usedSecondFlights.add(f2);
     }
   }
 
   // ① 確率（weight）が高い順に、前半スジや経由地・宿泊先が異なる代表シナリオを優先選出（同一前半の3枠独占を防止）
+  // 第1便が1本に確定している朝（地方泊など）のみ、現実的な確率下限（最上位比15%以上）を満たす範囲で第2便も分散させる
   for (const cand of eligiblePlans) {
     if (selectedRaw.length >= 3) break;
     const sig = cand.rawFlights.map(f => f.flightNo).join('>');
@@ -2327,13 +2334,17 @@ export function generateDayPlansViaBeamSearch(priorStays, targetDateStr, anaFlee
     const p3 = cand.rawFlights.slice(0, 3).map(f => f.flightNo).join('>');
     const p3Count = prefix3Counts.get(p3) || 0;
     const midEndKey = `${cand.midAirport}_${cand.endAirport}`;
+    const f2 = cand.rawFlights?.[1]?.flightNo;
+    const violatesLockedF2 = isFirstFlightLocked && selectedRaw.length > 0 && f2 && usedSecondFlights.has(f2);
+    const belowSpreadFloor = isFirstFlightLocked && selectedRaw.length > 0 && topPlanWeight > 0 && (cand.weight || 0) < topPlanWeight * 0.15;
 
     // 1位（selectedRaw.length === 0）は無条件採用。2枠目以降は同一前半プレフィックスを原則1つまでに制限して多様性を確保
-    if (!usedMidAndEnd.has(midEndKey) && (selectedRaw.length === 0 || p3Count === 0)) {
+    if (!usedMidAndEnd.has(midEndKey) && (selectedRaw.length === 0 || (p3Count === 0 && !violatesLockedF2 && !belowSpreadFloor))) {
       selectedRaw.push(cand);
       usedSignatures.add(sig);
       usedMidAndEnd.add(midEndKey);
       prefix3Counts.set(p3, p3Count + 1);
+      if (f2) usedSecondFlights.add(f2);
     }
   }
 

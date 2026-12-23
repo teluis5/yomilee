@@ -37,7 +37,7 @@ export const REGIONAL_FLEET = [
     name: 'ピカチュウジェット BC1',
     aircraftType: 'Boeing 737-800',
     color: '#eab308',
-    peerRegs: ['JA73NG', 'JA73AA', 'JA73AC'],
+    peerRegs: ['JA73NG', 'JA73AA', 'JA73AC', 'JA73NJ', 'JA73NK', 'JA73NL', 'JA73NM', 'JA73NN', 'JA737Q', 'JA737R', 'JA737T', 'JA737U', 'JA737X', 'JA737Y', 'JA737Z'],
     homeHubs: ['HND', 'OKA', 'UKB', 'FUK']
   },
   {
@@ -47,7 +47,7 @@ export const REGIONAL_FLEET = [
     name: 'ピカチュウジェット BC2',
     aircraftType: 'Boeing 737-800',
     color: '#ca8a04',
-    peerRegs: ['JA73AB', 'JA73AA', 'JA73AC'],
+    peerRegs: ['JA73AB', 'JA73AA', 'JA73AC', 'JA73NJ', 'JA73NK', 'JA73NL', 'JA73NM', 'JA73NN', 'JA737Q', 'JA737R', 'JA737T', 'JA737U', 'JA737X', 'JA737Y', 'JA737Z'],
     homeHubs: ['HND', 'OKA', 'UKB', 'FUK']
   },
   {
@@ -132,7 +132,7 @@ function fetchAircraftFlightsFR24(reg, limit = 80) {
   }
 }
 
-function parseFR24List(rawList, todayStr) {
+function parseFR24List(rawList, todayStr, reg = '') {
   const parsed = [];
   for (const f of rawList) {
     const flightNo = f.identification?.number?.default || f.identification?.callsign || '';
@@ -151,6 +151,7 @@ function parseFR24List(rawList, todayStr) {
     const dateStr = schedDepTs ? new Date(schedDepTs * 1000 + 9 * 3600 * 1000).toISOString().substr(0, 10) : '';
 
     parsed.push({
+      reg,
       flightNo, origin: orig, dest, origCode: orig, destCode: dest,
       originName: formatAirport(orig), destinationName: formatAirport(dest),
       route: `${AIRPORT_NAMES[orig] || orig} ➔ ${AIRPORT_NAMES[dest] || dest}`,
@@ -208,15 +209,18 @@ function mergeAndLoadFleetHistory(airline, freshFlights) {
   return Object.values(bucket);
 }
 
-function buildScheduleModelFromHistory(allFlights, airline = 'GENERIC') {
-  // 過去蓄積＋今回の同型機フリート履歴を統合して「便カタログ」「同日遷移」「前夜着➔翌朝発遷移」を構築
+function buildScheduleModelFromHistory(allFlights, airline = 'GENERIC', targetReg = '') {
+  // 過去蓄積＋今回の同型機フリート履歴を統合して「便カタログ」「同日遷移」「前夜着➔翌朝発遷移」「初便頻度・時間帯分布」を構築
   const merged = mergeAndLoadFleetHistory(airline, allFlights);
   const flightCatalog = new Map();
   const flightCounts = new Map();
+  const firstFlightCounts = new Map();
+  const ownFirstFlightCounts = new Map();
+  const firstDepHourCounts = new Map();
   const transitions = new Map();
   const overnightTransitions = new Map();
 
-  // reg単位・日付単位で正しく整理
+  // reg単位・日付単位で正しく整理（旧互換の reg===airline 混在データは遷移・初便学習から除外）
   const byRegDate = new Map();
   for (const f of merged) {
     if (!f.depTime || !f.arrTime) continue;
@@ -226,16 +230,32 @@ function buildScheduleModelFromHistory(allFlights, airline = 'GENERIC') {
     }
     flightCounts.set(f.flightNo, (flightCounts.get(f.flightNo) || 0) + 1);
     const rk = f.reg || airline;
+    if (rk === airline) continue;
     if (!byRegDate.has(rk)) byRegDate.set(rk, new Map());
     const dMap = byRegDate.get(rk);
     if (!dMap.has(f.dateJst)) dMap.set(f.dateJst, []);
     dMap.get(f.dateJst).push(f);
   }
 
-  for (const dMap of byRegDate.values()) {
+  for (const [rk, dMap] of byRegDate.entries()) {
     const dates = [...dMap.keys()].sort();
     for (let di = 0; di < dates.length; di++) {
       const list = dMap.get(dates[di]).sort((a, b) => a.depTime.localeCompare(b.depTime));
+      const first = list[0];
+      if (first) {
+        const fk = `${first.origin}|${first.flightNo}`;
+        firstFlightCounts.set(fk, (firstFlightCounts.get(fk) || 0) + 1);
+        firstFlightCounts.set(first.flightNo, (firstFlightCounts.get(first.flightNo) || 0) + 1);
+        if (targetReg && rk === targetReg) {
+          ownFirstFlightCounts.set(fk, (ownFirstFlightCounts.get(fk) || 0) + 1);
+          ownFirstFlightCounts.set(first.flightNo, (ownFirstFlightCounts.get(first.flightNo) || 0) + 1);
+        }
+        const fDepM = parseTimeToMinutes(first.depTime);
+        if (fDepM !== null) {
+          const hk = `${first.origin}|${Math.floor(fDepM / 60)}`;
+          firstDepHourCounts.set(hk, (firstDepHourCounts.get(hk) || 0) + 1);
+        }
+      }
       for (let i = 1; i < list.length; i++) {
         const prev = list[i - 1], cur = list[i];
         if (prev.dest === cur.origin && prev.flightNo !== cur.flightNo) {
@@ -257,14 +277,33 @@ function buildScheduleModelFromHistory(allFlights, airline = 'GENERIC') {
       }
     }
   }
-  return { catalog: [...flightCatalog.values()], flightCounts, transitions, overnightTransitions };
+  return { catalog: [...flightCatalog.values()], flightCounts, firstFlightCounts, ownFirstFlightCounts, firstDepHourCounts, transitions, overnightTransitions };
 }
 
-function predictRegionalJet(jetMeta, ownFlights, peerFlights, todayStr, tmrStr) {
+function scoreCompletedRegionalPath(flights, logSum, steps, homeHubs = []) {
+  const n = flights.length;
+  if (n === 0) return 0;
+  // 短経路ペナルティ回避：1便あたりの幾何平均確率をベースに、全日運航便数(5〜7便)・終着時刻・拠点帰還を評価
+  const geoMean = Math.exp(logSum / Math.max(1, steps));
+  const lastArr = parseTimeToMinutes(flights[n - 1]?.arrTime) ?? 0;
+  const lastDest = flights[n - 1]?.dest || '';
+  let legFactor = 1.0;
+  if (n <= 2) legFactor = 0.25;
+  else if (n === 3) legFactor = 0.55;
+  else if (n === 4) legFactor = 0.80;
+  else if (n >= 5 && n <= 7) legFactor = 1.15;
+  else legFactor = 1.0;
+  const endFactor = lastArr >= 1200 ? 1.15 : (lastArr >= 1140 ? 1.05 : (lastArr >= 1080 ? 0.90 : 0.65));
+  const hubBonus = homeHubs.includes(lastDest) ? 1.08 : 0.98;
+  return geoMean * legFactor * endFactor * hubBonus;
+}
+
+function predictRegionalJet(jetMeta, ownFlights, peerFlights, todayStr, tmrStr, targetMode = 'tomorrow', excludedFlights = new Set()) {
   const todayFlights = ownFlights.filter(f => f.isToday).sort((a, b) => a.depTime.localeCompare(b.depTime));
   const curLive = todayFlights.find(f => f.isLive) || null;
   const landedToday = todayFlights.filter(f => f.isLanded);
   const lastCompleted = curLive || landedToday[landedToday.length - 1] || ownFlights.find(f => f.isLanded);
+  const lastBeforeToday = ownFlights.find(f => f.dateJst < todayStr && f.isLanded) || null;
 
   let flightState = '確認中';
   let currentLocation = '確認中';
@@ -280,7 +319,7 @@ function predictRegionalJet(jetMeta, ownFlights, peerFlights, todayStr, tmrStr) 
   }
 
   // モデル学習（自機＋同型ピア機＋永続フリートDB）
-  const model = buildScheduleModelFromHistory([...ownFlights, ...peerFlights], jetMeta.airline);
+  const model = buildScheduleModelFromHistory([...ownFlights, ...peerFlights], jetMeta.airline, jetMeta.reg);
   const startAirport = lastCompleted?.dest || jetMeta.homeHubs[0] || 'HND';
   const startArrMin = curLive
     ? (parseTimeToMinutes(curLive.arrTime) ?? 600)
@@ -347,23 +386,63 @@ function predictRegionalJet(jetMeta, ownFlights, peerFlights, todayStr, tmrStr) 
     }
   }
 
-  // 翌日の3大プラン予測（ビームサーチ：前夜着便相関・夜間インターバル・第1便重複禁止・確率較正）
-  const lastTodayArrMin = lastCompleted ? parseTimeToMinutes(lastCompleted.arrTime) : null;
+  // 予測対象日（tomorrow通常 / today朝06:00確定版）
+  const isSky = jetMeta.airline === 'SKY';
+  const isTodayMode = targetMode === 'today';
+  const planTargetDate = isTodayMode ? todayStr : tmrStr;
+  const anchorFlight = isTodayMode ? (lastBeforeToday || lastCompleted) : lastCompleted;
+  const priorStays = isTodayMode
+    ? [{ code: anchorFlight?.dest || jetMeta.homeHubs[0] || 'HND', airport: shortAirportName(anchorFlight?.dest || jetMeta.homeHubs[0] || 'HND'), probability: 100 }]
+    : nightStayProbabilities;
+  const confirmedMorningToday = isTodayMode && todayFlights.length > 0 ? todayFlights[0] : null;
+  const lastAnchorArrMin = anchorFlight ? parseTimeToMinutes(anchorFlight.arrTime) : null;
+
+  // 3大プラン予測（ビームサーチ：初便頻度＆時間帯分布・前夜着便相関・短経路バイアス解消・姉妹機除外）
   const completed = [];
-  for (const stay of nightStayProbabilities) {
-    const morning = model.catalog.filter(f =>
-      f.origin === stay.code &&
-      (parseTimeToMinutes(f.depTime) ?? 0) >= 360 &&
-      (parseTimeToMinutes(f.depTime) ?? 0) <= 660
-    );
+  for (const stay of priorStays) {
+    let morning = [];
+    if (confirmedMorningToday) {
+      morning = [confirmedMorningToday];
+    } else {
+      morning = model.catalog.filter(f =>
+        f.origin === stay.code &&
+        (parseTimeToMinutes(f.depTime) ?? 0) >= 360 &&
+        (parseTimeToMinutes(f.depTime) ?? 0) <= 660 &&
+        !excludedFlights.has(f.flightNo)
+      );
+      if (morning.length === 0) {
+        morning = model.catalog.filter(f =>
+          f.origin === stay.code &&
+          (parseTimeToMinutes(f.depTime) ?? 0) >= 360 &&
+          (parseTimeToMinutes(f.depTime) ?? 0) <= 660
+        );
+      }
+    }
+
     const mWeights = morning.map(f => {
-      let w = 1.0 + Math.log1p(model.flightCounts.get(f.flightNo) || 0) * 0.55;
-      if (lastCompleted && lastCompleted.dest === stay.code) {
-        const ov = model.overnightTransitions.get(`${lastCompleted.flightNo}>${f.flightNo}`) || 0;
-        if (ov > 0) w *= (1.0 + Math.min(ov, 6) * 0.40);
-        const depM = parseTimeToMinutes(f.depTime);
-        if (lastTodayArrMin !== null && depM !== null) {
-          const gapH = ((24 * 60 - lastTodayArrMin) + depM) / 60;
+      if (confirmedMorningToday && f.flightNo === confirmedMorningToday.flightNo) {
+        return { flights: [f], weight: 10.0 };
+      }
+      const fk = `${stay.code}|${f.flightNo}`;
+      const fleetFirst = model.firstFlightCounts.get(fk) || 0;
+      const ownFirst = model.ownFirstFlightCounts.get(fk) || 0;
+      const totalCnt = model.flightCounts.get(f.flightNo) || 0;
+      // 総出現回数ではなく「その日の初便として実運航された回数」を主軸にする
+      let w = 0.6 + Math.log1p(fleetFirst) * (isSky ? 1.35 : 1.15) + Math.log1p(ownFirst) * 0.90 + Math.log1p(totalCnt) * 0.12;
+      const depM = parseTimeToMinutes(f.depTime);
+      if (depM !== null) {
+        const hk = `${stay.code}|${Math.floor(depM / 60)}`;
+        const hCnt = model.firstDepHourCounts.get(hk) || 0;
+        if (hCnt > 0) w *= (1.0 + Math.min(hCnt, 12) * 0.10);
+        // 実績初便は朝早め（06:00〜09:29）が多いため、遅い朝便(09:30〜)への偏りを軽く抑える
+        else if (depM >= 570) w *= 0.80;
+        else if (depM <= 510) w *= 1.08;
+      }
+      if (anchorFlight && anchorFlight.dest === stay.code) {
+        const ov = model.overnightTransitions.get(`${anchorFlight.flightNo}>${f.flightNo}`) || 0;
+        if (ov > 0) w *= (1.0 + Math.min(ov, isSky ? 10 : 6) * (isSky ? 0.65 : 0.45));
+        if (lastAnchorArrMin !== null && depM !== null) {
+          const gapH = ((24 * 60 - lastAnchorArrMin) + depM) / 60;
           if (gapH < 9.0) w *= 0.72;
           else if (gapH < 10.0) w *= 0.85;
           else if (gapH < 11.0) w *= 0.96;
@@ -372,36 +451,59 @@ function predictRegionalJet(jetMeta, ownFlights, peerFlights, todayStr, tmrStr) 
       }
       return { flights: [f], weight: w };
     });
+
     const totM = mWeights.reduce((s, it) => s + it.weight, 0) || 1;
-    let beam = mWeights.map(it => ({ flights: it.flights, score: (stay.probability / 100) * it.weight / totM }))
-      .sort((a, b) => b.score - a.score).slice(0, 12);
+    let beam = mWeights.map(it => {
+      const p0 = Math.max(1e-6, (stay.probability / 100) * it.weight / totM);
+      return { flights: it.flights, logSum: Math.log(p0), steps: 1 };
+    }).sort((a, b) => b.logSum - a.logSum).slice(0, 14);
 
     for (let step = 1; step < 7 && beam.length; step++) {
       const nextBeam = [];
       for (const state of beam) {
         const last = state.flights[state.flights.length - 1];
         const arrM = parseTimeToMinutes(last.arrTime) ?? 0;
-        if (arrM >= 1050) completed.push(state);
-        const nexts = model.catalog.filter(f => {
+        if (arrM >= 1140) {
+          completed.push({ ...state, score: scoreCompletedRegionalPath(state.flights, state.logSum, state.steps, jetMeta.homeHubs) });
+        }
+        const maxTurn = isSky ? (last.dest === 'HND' ? 130 : 95) : 185;
+        let candNexts = model.catalog.filter(f => {
           const depM = parseTimeToMinutes(f.depTime) ?? 0;
           const turn = depM - arrM;
-          return f.origin === last.dest && turn >= 30 && turn <= 185 && !state.flights.some(p => p.flightNo === f.flightNo);
-        }).map(f => {
+          return f.origin === last.dest && turn >= 30 && turn <= maxTurn && !state.flights.some(p => p.flightNo === f.flightNo);
+        });
+        if (candNexts.length === 0 && isSky) {
+          candNexts = model.catalog.filter(f => {
+            const depM = parseTimeToMinutes(f.depTime) ?? 0;
+            const turn = depM - arrM;
+            return f.origin === last.dest && turn >= 30 && turn <= 185 && !state.flights.some(p => p.flightNo === f.flightNo);
+          });
+        }
+        const nexts = candNexts.map(f => {
           const tr = model.transitions.get(`${last.flightNo}>${f.flightNo}`) || 0;
           const cnt = model.flightCounts.get(f.flightNo) || 0;
-          return { flight: f, weight: (1 + tr * 2.4 + Math.log1p(cnt) * 0.4) };
+          const turn = (parseTimeToMinutes(f.depTime) ?? 0) - arrM;
+          const turnBoost = isSky
+            ? (turn >= 35 && turn <= 55 ? 1.45 : (turn <= 75 ? 1.1 : (turn > 90 ? 0.65 : 0.9)))
+            : ((turn >= 35 && turn <= 90) ? 1.2 : 0.95);
+          const trMult = isSky ? 3.2 : 2.6;
+          return { flight: f, weight: (1 + tr * trMult + Math.log1p(cnt) * 0.25) * turnBoost };
         }).sort((a, b) => b.weight - a.weight).slice(0, 6);
 
-        if (nexts.length === 0) { completed.push(state); continue; }
+        if (nexts.length === 0) {
+          completed.push({ ...state, score: scoreCompletedRegionalPath(state.flights, state.logSum, state.steps, jetMeta.homeHubs) });
+          continue;
+        }
         const tot = nexts.reduce((s, it) => s + it.weight, 0) || 1;
-        for (const it of nexts) nextBeam.push({ flights: [...state.flights, it.flight], score: state.score * it.weight / tot });
+        for (const it of nexts) {
+          const pEdge = Math.max(1e-6, it.weight / tot);
+          nextBeam.push({ flights: [...state.flights, it.flight], logSum: state.logSum + Math.log(pEdge), steps: state.steps + 1 });
+        }
       }
-      beam = nextBeam.sort((a, b) => b.score - a.score).slice(0, 20);
+      beam = nextBeam.sort((a, b) => (b.logSum / b.steps) - (a.logSum / a.steps)).slice(0, 24);
     }
     for (const st of beam) {
-      const lastArr = parseTimeToMinutes(st.flights[st.flights.length - 1]?.arrTime) ?? 0;
-      const legFactor = st.flights.length >= 3 && lastArr >= 960 ? 1.0 : 0.2;
-      completed.push({ ...st, score: st.score * legFactor });
+      completed.push({ ...st, score: scoreCompletedRegionalPath(st.flights, st.logSum, st.steps, jetMeta.homeHubs) });
     }
   }
 
@@ -412,8 +514,8 @@ function predictRegionalJet(jetMeta, ownFlights, peerFlights, todayStr, tmrStr) 
     seen.add(k);
     return true;
   });
-  const multiLeg = sortedAll.filter(p => p.flights.length >= 3);
-  const pool = multiLeg.length >= 3 ? multiLeg : sortedAll;
+  const multiLeg = sortedAll.filter(p => p.flights.length >= 4);
+  const pool = multiLeg.length >= 3 ? multiLeg : (sortedAll.filter(p => p.flights.length >= 3).length >= 3 ? sortedAll.filter(p => p.flights.length >= 3) : sortedAll);
   // Plan A〜C の第1便重複禁止（異なる始発便から上位3プランを選出）
   const top3 = [];
   const usedFirst = new Set();
@@ -434,17 +536,18 @@ function predictRegionalJet(jetMeta, ownFlights, peerFlights, todayStr, tmrStr) 
     }
   }
 
-  const cal3 = top3.map(p => ({ ...p, calScore: Math.pow(Math.max(1e-6, p.score), 0.80) }));
+  const cal3 = top3.map(p => ({ ...p, calScore: Math.pow(Math.max(1e-6, p.score), 0.85) }));
   const norm3 = normalizeTo100Percent(cal3, 'calScore', 0);
   const tomorrowPlans = norm3.map((plan, idx) => {
     const pathF = plan.flights;
     const routeSummary = [pathF[0].origin, ...pathF.map(f => f.dest)].map(shortAirportName).join(' ➔ ');
     return {
-      planId: `tomorrow-plan-${idx + 1}`,
+      planId: `${isTodayMode ? 'today' : 'tomorrow'}-plan-${idx + 1}`,
       planName: `プラン${['A', 'B', 'C'][idx]}`,
       stayCode: pathF[pathF.length - 1].dest,
       rank: ['本命', '候補', '候補'][idx],
       probability: plan.probability,
+      rawScore: Number((plan.score || 0).toFixed(6)),
       routeSummary,
       flights: pathF.map((f, i) => ({
         step: `第${i + 1}便`,
@@ -453,7 +556,7 @@ function predictRegionalJet(jetMeta, ownFlights, peerFlights, todayStr, tmrStr) 
         dest: f.dest,
         route: `${AIRPORT_NAMES[f.origin] || f.origin} ➔ ${AIRPORT_NAMES[f.dest] || f.dest}`,
         time: `${f.depTime}発 - ${f.arrTime}着`,
-        tag: 'FR24履歴予想'
+        tag: (isTodayMode && i === 0 && confirmedMorningToday) ? '朝確定/FR24' : 'FR24履歴予想'
       }))
     };
   });
@@ -469,7 +572,9 @@ function predictRegionalJet(jetMeta, ownFlights, peerFlights, todayStr, tmrStr) 
     nightStayCode,
     isNightStayConfirmed,
     nightStayProbabilities,
-    tomorrowDate: tmrStr,
+    targetMode,
+    targetDate: planTargetDate,
+    tomorrowDate: planTargetDate,
     tomorrowPlans
   };
 }
@@ -577,24 +682,53 @@ function buildIntlRecentAndPredicted(parsed, todayStr) {
   return { recent2, predicted2: predicted.slice(0, 2) };
 }
 
-export async function generateRegionalAndIntlPrediction() {
-  console.log('⚡ === グループC（中堅国内4機）＆ グループD（国際線レア国内投入監視）実行 ===');
+function parseTargetModeArg() {
+  const idx = process.argv.indexOf('--target-mode');
+  if (idx !== -1 && process.argv[idx + 1] === 'today') return 'today';
+  return 'tomorrow';
+}
+
+export async function generateRegionalAndIntlPrediction(opts = {}) {
+  const targetMode = opts.targetMode || parseTargetModeArg();
+  console.log(`⚡ === グループC（中堅国内4機）＆ グループD（国際線レア国内投入監視）実行 [mode: ${targetMode}] ===`);
   const todayStr = getTodayJstDateStr(0);
   const tmrStr = getTodayJstDateStr(1);
 
   const regionalJets = [];
+  const claimedPlanAFirstByAirline = new Map();
+  // 同一航空会社（BC1・BC2など）のFR24取得データをキャッシュし、確定済便の重複を回避
+  const fetchedByReg = new Map();
+  const getFlightsCached = (reg, limit = 80) => {
+    if (fetchedByReg.has(reg)) return fetchedByReg.get(reg);
+    const parsed = parseFR24List(fetchAircraftFlightsFR24(reg, limit), todayStr, reg);
+    fetchedByReg.set(reg, parsed);
+    return parsed;
+  };
+
   for (const jetMeta of REGIONAL_FLEET) {
     process.stdout.write(`📡 [${jetMeta.reg}] ${jetMeta.name} を取得中... `);
-    const ownRaw = fetchAircraftFlightsFR24(jetMeta.reg, 80);
-    const ownParsed = parseFR24List(ownRaw, todayStr);
+    const ownParsed = getFlightsCached(jetMeta.reg, 80);
     const peerParsed = [];
     for (const preg of (jetMeta.peerRegs || [])) {
-      const pr = fetchAircraftFlightsFR24(preg, 40);
-      peerParsed.push(...parseFR24List(pr, todayStr));
+      peerParsed.push(...getFlightsCached(preg, 40));
     }
-    const res = predictRegionalJet(jetMeta, ownParsed, peerParsed, todayStr, tmrStr);
+    const excludedFirsts = claimedPlanAFirstByAirline.get(jetMeta.airline) || new Set();
+    // 姉妹機が既に当日予定/実運航で押さえている初便も除外
+    if (targetMode === 'today') {
+      for (const pf of peerParsed) {
+        if (pf.isToday && pf.flightNo && jetMeta.peerRegs?.includes(pf.reg)) {
+          excludedFirsts.add(pf.flightNo);
+        }
+      }
+    }
+    const res = predictRegionalJet(jetMeta, ownParsed, peerParsed, todayStr, tmrStr, targetMode, excludedFirsts);
+    const planAFirst = res.tomorrowPlans?.[0]?.flights?.[0]?.flightNo;
+    if (planAFirst) {
+      if (!claimedPlanAFirstByAirline.has(jetMeta.airline)) claimedPlanAFirstByAirline.set(jetMeta.airline, new Set());
+      claimedPlanAFirstByAirline.get(jetMeta.airline).add(planAFirst);
+    }
     regionalJets.push(res);
-    console.log(`✅ [${res.flightState}] ${res.currentLocation} | 明日プランA: ${res.tomorrowPlans[0]?.routeSummary || '解析中'}`);
+    console.log(`✅ [${res.flightState}] ${res.currentLocation} | ${targetMode === 'today' ? '当日' : '明日'}プランA: ${res.tomorrowPlans[0]?.routeSummary || '解析中'} (${planAFirst || '-'})`);
   }
 
   // グループD: 国際線3機のレア国内投入（国内空港⇔国内空港）検知＋直近2便＆予測2便
@@ -602,7 +736,7 @@ export async function generateRegionalAndIntlPrediction() {
   for (const intlMeta of INTL_POKEMON_FLEET) {
     process.stdout.write(`🌏 [${intlMeta.reg}] ${intlMeta.name} 国内間合い監視中... `);
     const raw = fetchAircraftFlightsFR24(intlMeta.reg, 40);
-    const parsed = parseFR24List(raw, todayStr);
+    const parsed = parseFR24List(raw, todayStr, intlMeta.reg);
     const rareDomesticFlights = parsed.filter(f =>
       DOMESTIC_AIRPORTS.has(f.origin) && DOMESTIC_AIRPORTS.has(f.dest) && f.origin !== f.dest
     );
@@ -630,6 +764,7 @@ export async function generateRegionalAndIntlPrediction() {
   const result = {
     updatedAt: nowJa,
     updatedAtIso: new Date().toISOString(),
+    targetMode,
     regionalJets,
     intlMonitors
   };
@@ -641,7 +776,7 @@ export async function generateRegionalAndIntlPrediction() {
   }
   console.log(`💾 グループC/D予測データを保存しました: ${OUTPUT_FILE}`);
 
-  // 全国内機（ロコン・BC1・BC2・ナッシー）の翌日以降スナップショットをImmutable保存
+  // 全国内機（ロコン・BC1・BC2・ナッシー）のスナップショットを保存（06:00朝確定モード時は当日分を上書き保存）
   try {
     const snapFile = path.join(DATA_DIR, 'regional_prediction_snapshots.json');
     let snaps = {};
@@ -652,7 +787,7 @@ export async function generateRegionalAndIntlPrediction() {
     for (const rj of regionalJets) {
       if (!rj?.tomorrowDate || !Array.isArray(rj.tomorrowPlans) || rj.tomorrowPlans.length === 0) continue;
       const key = `${rj.id}:${rj.tomorrowDate}`;
-      if (rj.tomorrowDate > todayJstStr || !snaps[key]) {
+      if (targetMode === 'today' || rj.tomorrowDate > todayJstStr || !snaps[key]) {
         snaps[key] = rj.tomorrowPlans;
       }
     }

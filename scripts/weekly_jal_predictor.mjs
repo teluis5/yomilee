@@ -243,16 +243,83 @@ function predictTodayRemainder(todayFlights, todayStr, odptData, modelRegex = /^
   };
 }
 
-function predictTomorrowPlans(priorStays, targetDateStr, odptData, history, modelRegex = /^(73H|738)$/) {
+function evaluateSpotAffinity(currentGate, candidateDepGate, turnaroundMin) {
+  if (!currentGate || !candidateDepGate) return 1.0;
+  const g1 = String(currentGate).trim();
+  const g2 = String(candidateDepGate).trim();
+  if (!g1 || !g2) return 1.0;
+  const s1 = parseInt(g1.replace(/[^0-9]/g, ''), 10);
+  const s2 = parseInt(g2.replace(/[^0-9]/g, ''), 10);
+  if (isNaN(s1) || isNaN(s2)) return 1.0;
+  if (s1 === s2) return (turnaroundMin >= 35 && turnaroundMin <= 85) ? 2.4 : 1.5;
+  const diff = Math.abs(s1 - s2);
+  if (diff <= 3) return 1.35;
+  if (diff <= 7) return 1.1;
+  if (diff >= 12 && turnaroundMin <= 75) return 0.45;
+  return 0.9;
+}
+
+function loadAccumulatedJalHistory(freshHistory, reg) {
+  const mergedMap = new Map();
+  try {
+    const fleetHistFile = path.join(DATA_DIR, 'special_liveries_fleet_history.json');
+    if (fs.existsSync(fleetHistFile)) {
+      const fdb = JSON.parse(fs.readFileSync(fleetHistFile, 'utf-8'));
+      for (const f of Object.values(fdb.JAL_JUBILEE || {})) {
+        if (reg && f.reg && f.reg !== reg) continue;
+        if (!f?.flightNo || !f?.dateJst || !f?.origin || !f?.dest || !f?.depTime) continue;
+        const k = `${f.dateJst}|${f.flightNo}|${f.origin}|${f.dest}`;
+        mergedMap.set(k, {
+          flightNo: f.flightNo,
+          origCode: f.origin,
+          destCode: f.dest,
+          depTime: f.depTime,
+          arrTime: f.arrTime || '',
+          dateJst: f.dateJst,
+          isLanded: true,
+          isLive: false
+        });
+      }
+    }
+  } catch {}
+  for (const f of (freshHistory || [])) {
+    if (!f?.flightNo || !f?.dateJst || !f?.origCode || !f?.destCode || !f?.depTime) continue;
+    if (!f.isLanded && !f.isLive) continue;
+    const k = `${f.dateJst}|${f.flightNo}|${f.origCode}|${f.destCode}`;
+    mergedMap.set(k, f);
+  }
+  return [...mergedMap.values()];
+}
+
+function scoreCompletedJalPath(flights, logSum, steps) {
+  const n = flights.length;
+  if (n === 0) return 0;
+  const geoMean = Math.exp(logSum / Math.max(1, steps));
+  const lastArr = parseTimeToMinutes(flights[n - 1]?.arrTime) ?? 0;
+  const lastDest = flights[n - 1]?.dest || '';
+  let legFactor = 1.0;
+  if (n <= 2) legFactor = 0.25;
+  else if (n === 3) legFactor = 0.55;
+  else if (n === 4) legFactor = 0.80;
+  else if (n >= 5 && n <= 7) legFactor = 1.18;
+  const endFactor = lastArr >= 1200 ? 1.15 : (lastArr >= 1140 ? 1.05 : (lastArr >= 1080 ? 0.90 : 0.65));
+  const hubBonus = (lastDest === 'HND' || lastDest === 'ITM') ? 1.06 : 0.98;
+  return geoMean * legFactor * endFactor * hubBonus;
+}
+
+function predictTomorrowPlans(priorStays, targetDateStr, odptData, history, modelRegex = /^(73H|738)$/, reg = 'JA339J', forcedMorningFlight = null) {
   const flights = Object.values(odptData?.dates?.[targetDateStr.replace(/-/g, '')] || {})
     .filter(f => !f.isCancelled && modelRegex.test(String(f.model || '')) &&
       f.origin && f.dest && parseTimeToMinutes(f.depTime) !== null && parseTimeToMinutes(f.arrTime) !== null);
   if (!flights.length || !priorStays.length) return [];
 
   const counts = new Map();
+  const firstFlightCounts = new Map();
+  const firstDepHourCounts = new Map();
   const transitions = new Map();
   const overnightTransitions = new Map();
-  const past = history.filter(f => f.dateJst < targetDateStr && (f.isLanded || f.isLive))
+  const accumulated = loadAccumulatedJalHistory(history, reg);
+  const past = accumulated.filter(f => f.dateJst < targetDateStr && (f.isLanded || f.isLive))
     .sort((a, b) => a.dateJst.localeCompare(b.dateJst) || a.depTime.localeCompare(b.depTime));
   const byDate = new Map();
   for (let i = 0; i < past.length; i++) {
@@ -267,14 +334,28 @@ function predictTomorrowPlans(priorStays, targetDateStr, odptData, history, mode
     }
   }
   const sortedDates = [...byDate.keys()].sort();
-  for (let i = 0; i < sortedDates.length - 1; i++) {
-    const d1 = sortedDates[i], d2 = sortedDates[i + 1];
-    if ((new Date(d2) - new Date(d1)) / 86400000 !== 1) continue;
-    const last1 = byDate.get(d1)[byDate.get(d1).length - 1];
-    const first2 = byDate.get(d2)[0];
-    if (last1 && first2 && last1.destCode === first2.origCode) {
-      const k = `${last1.flightNo}>${first2.flightNo}`;
-      overnightTransitions.set(k, (overnightTransitions.get(k) || 0) + 1);
+  for (let i = 0; i < sortedDates.length; i++) {
+    const d1 = sortedDates[i];
+    const list1 = byDate.get(d1);
+    const first1 = list1[0];
+    if (first1) {
+      const fk = `${first1.origCode}|${first1.flightNo}`;
+      firstFlightCounts.set(fk, (firstFlightCounts.get(fk) || 0) + 1);
+      const dm = parseTimeToMinutes(first1.depTime);
+      if (dm !== null) {
+        const hk = `${first1.origCode}|${Math.floor(dm / 60)}`;
+        firstDepHourCounts.set(hk, (firstDepHourCounts.get(hk) || 0) + 1);
+      }
+    }
+    if (i < sortedDates.length - 1) {
+      const d2 = sortedDates[i + 1];
+      if ((new Date(d2) - new Date(d1)) / 86400000 !== 1) continue;
+      const last1 = list1[list1.length - 1];
+      const first2 = byDate.get(d2)[0];
+      if (last1 && first2 && last1.destCode === first2.origCode) {
+        const k = `${last1.flightNo}>${first2.flightNo}`;
+        overnightTransitions.set(k, (overnightTransitions.get(k) || 0) + 1);
+      }
     }
   }
   const lastPastFlight = past[past.length - 1] || null;
@@ -282,15 +363,32 @@ function predictTomorrowPlans(priorStays, targetDateStr, odptData, history, mode
 
   const completed = [];
   for (const stay of priorStays) {
-    const morning = flights.filter(f => f.origin === stay.code &&
+    let morning = flights.filter(f => f.origin === stay.code &&
       parseTimeToMinutes(f.depTime) >= 360 && parseTimeToMinutes(f.depTime) <= 660);
+    if (forcedMorningFlight) {
+      const matched = flights.find(f => f.flightNo === forcedMorningFlight.flightNo);
+      morning = matched ? [matched] : morning;
+    }
     const morningWeights = morning.map(f => {
-      // 確定73H枠での単純回数バイアスを対数圧縮 + 前夜着便相関 + 夜間インターバル倍率
-      let w = 1.0 + Math.log1p(counts.get(f.flightNo) || 0) * 0.45;
+      if (forcedMorningFlight && f.flightNo === forcedMorningFlight.flightNo) {
+        return { flights: [f], weight: 10.0 };
+      }
+      const fk = `${stay.code}|${f.flightNo}`;
+      const firstCnt = firstFlightCounts.get(fk) || 0;
+      const totalCnt = counts.get(f.flightNo) || 0;
+      // 確定73H枠での総出現回数バイアスを抑え、「実際の初便実績回数」＋時間帯分布を主軸にする
+      let w = 0.7 + Math.log1p(firstCnt) * 1.35 + Math.log1p(totalCnt) * 0.12;
+      const depM = parseTimeToMinutes(f.depTime);
+      if (depM !== null) {
+        const hk = `${stay.code}|${Math.floor(depM / 60)}`;
+        const hCnt = firstDepHourCounts.get(hk) || 0;
+        if (hCnt > 0) w *= (1.0 + Math.min(hCnt, 8) * 0.10);
+        else if (depM >= 570) w *= 0.80;
+        else if (depM <= 510) w *= 1.08;
+      }
       if (lastPastFlight && lastPastFlight.destCode === stay.code) {
         const ov = overnightTransitions.get(`${lastPastFlight.flightNo}>${f.flightNo}`) || 0;
-        if (ov > 0) w *= (1.0 + Math.min(ov, 5) * 0.35);
-        const depM = parseTimeToMinutes(f.depTime);
+        if (ov > 0) w *= (1.0 + Math.min(ov, 5) * 0.45);
         if (stay.code === 'HND' && lastArrMin !== null && depM !== null) {
           const gapH = ((24 * 60 - lastArrMin) + depM) / 60;
           if (gapH < 9.0) w *= 0.72;
@@ -302,15 +400,19 @@ function predictTomorrowPlans(priorStays, targetDateStr, odptData, history, mode
       return { flights: [f], weight: w };
     });
     const totalW = morningWeights.reduce((s, it) => s + it.weight, 0) || 1;
-    let beam = morningWeights.map(it => ({ flights: it.flights, score: (stay.probability / 100) * it.weight / totalW }))
-      .sort((a, b) => b.score - a.score).slice(0, 12);
+    let beam = morningWeights.map(it => {
+      const p0 = Math.max(1e-6, (stay.probability / 100) * it.weight / totalW);
+      return { flights: it.flights, logSum: Math.log(p0), steps: 1 };
+    }).sort((a, b) => b.logSum - a.logSum).slice(0, 14);
 
     for (let step = 1; step < 8 && beam.length; step++) {
       const nextBeam = [];
       for (const state of beam) {
         const last = state.flights[state.flights.length - 1];
         const arrival = parseTimeToMinutes(last.arrTime);
-        if (arrival >= 1020) completed.push(state);
+        if (arrival >= 1140) {
+          completed.push({ ...state, score: scoreCompletedJalPath(state.flights, state.logSum, state.steps) });
+        }
         const next = flights.filter(f => {
           const dep = parseTimeToMinutes(f.depTime);
           const turn = dep - arrival;
@@ -319,18 +421,25 @@ function predictTomorrowPlans(priorStays, targetDateStr, odptData, history, mode
         }).map(f => {
           const turn = parseTimeToMinutes(f.depTime) - arrival;
           const tr = transitions.get(`${last.flightNo}>${f.flightNo}`) || 0;
-          return { flight: f, weight: (1 + Math.min(tr, 8) * 1.4) * (turn <= 95 ? 1.25 : 0.9) };
+          const spotAffinity = (last.dest === 'HND' || last.dest === 'ITM')
+            ? evaluateSpotAffinity(last.arrGate, f.depGate, turn)
+            : 1.0;
+          return { flight: f, weight: (1 + Math.min(tr, 8) * 1.6) * (turn <= 95 ? 1.25 : 0.9) * spotAffinity };
         }).sort((a, b) => b.weight - a.weight).slice(0, 8);
-        if (!next.length) { completed.push(state); continue; }
-        const tot = next.reduce((s, it) => s + it.weight, 0);
-        for (const it of next) nextBeam.push({ flights: [...state.flights, it.flight], score: state.score * it.weight / tot });
+        if (!next.length) {
+          completed.push({ ...state, score: scoreCompletedJalPath(state.flights, state.logSum, state.steps) });
+          continue;
+        }
+        const tot = next.reduce((s, it) => s + it.weight, 0) || 1;
+        for (const it of next) {
+          const pEdge = Math.max(1e-6, it.weight / tot);
+          nextBeam.push({ flights: [...state.flights, it.flight], logSum: state.logSum + Math.log(pEdge), steps: state.steps + 1 });
+        }
       }
-      beam = nextBeam.sort((a, b) => b.score - a.score).slice(0, 24);
+      beam = nextBeam.sort((a, b) => (b.logSum / b.steps) - (a.logSum / a.steps)).slice(0, 26);
     }
     for (const st of beam) {
-      const lastArr = parseTimeToMinutes(st.flights[st.flights.length - 1]?.arrTime) ?? 0;
-      const legFactor = st.flights.length >= 3 && lastArr >= 960 ? 1.0 : 0.2;
-      completed.push({ ...st, score: st.score * legFactor });
+      completed.push({ ...st, score: scoreCompletedJalPath(st.flights, st.logSum, st.steps) });
     }
   }
 
@@ -341,8 +450,8 @@ function predictTomorrowPlans(priorStays, targetDateStr, odptData, history, mode
     seen.add(k);
     return true;
   });
-  const multiLeg = sortedAll.filter(p => p.flights.length >= 3);
-  const pool = multiLeg.length >= 3 ? multiLeg : sortedAll;
+  const multiLeg = sortedAll.filter(p => p.flights.length >= 4);
+  const pool = multiLeg.length >= 3 ? multiLeg : (sortedAll.filter(p => p.flights.length >= 3).length >= 3 ? sortedAll.filter(p => p.flights.length >= 3) : sortedAll);
   // Plan A〜C の第1便重複禁止（異なる始発便から上位3プランを選出）
   const candidates = [];
   const usedFirst = new Set();
@@ -388,8 +497,15 @@ function predictTomorrowPlans(priorStays, targetDateStr, odptData, history, mode
   });
 }
 
-export async function generateJalWeeklyPrediction() {
-  console.log('⚡ === JAL 特別塗装機 (Jubilee Express) 追跡＆週間予測エンジン ===');
+function parseTargetModeArg() {
+  const idx = process.argv.indexOf('--target-mode');
+  if (idx !== -1 && process.argv[idx + 1] === 'today') return 'today';
+  return 'tomorrow';
+}
+
+export async function generateJalWeeklyPrediction(opts = {}) {
+  const targetMode = opts.targetMode || parseTargetModeArg();
+  console.log(`⚡ === JAL 特別塗装機 (Jubilee Express) 追跡＆週間予測エンジン [mode: ${targetMode}] ===`);
   const now = new Date();
   const jstNow = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60 * 1000);
   const nowJa = `${jstNow.getFullYear()}年${jstNow.getMonth() + 1}月${jstNow.getDate()}日 ${String(jstNow.getHours()).padStart(2, '0')}:${String(jstNow.getMinutes()).padStart(2, '0')}`;
@@ -471,17 +587,25 @@ export async function generateJalWeeklyPrediction() {
     const modelRegex = new RegExp(jet.odptModelPattern || '^(73H|738)$');
     const observed = jet.todayFlights.filter(f => f.isLive || f.isLanded);
     const lastKnownAirport = jet.recentFlights.find(f => f.isLanded && f.destCode)?.destCode || 'HND';
+    const lastBeforeToday = jet.history.find(f => f.dateJst < todayStr && f.isLanded && f.destCode) || null;
     const todayRemainder = predictTodayRemainder(observed, todayStr, odptData, modelRegex, lastKnownAirport);
-    const tomorrowPlans = predictTomorrowPlans(todayRemainder.nightStayProbabilities, tmrStr, odptData, jet.history, modelRegex);
+    const planTargetDate = targetMode === 'today' ? todayStr : tmrStr;
+    const priorStays = targetMode === 'today'
+      ? [{ code: lastBeforeToday?.destCode || lastKnownAirport, airport: shortAirportName(lastBeforeToday?.destCode || lastKnownAirport), probability: 100 }]
+      : todayRemainder.nightStayProbabilities;
+    const forcedMorning = targetMode === 'today' && jet.todayFlights.length > 0 ? jet.todayFlights[0] : null;
+    const tomorrowPlans = predictTomorrowPlans(priorStays, planTargetDate, odptData, jet.history, modelRegex, jet.reg, forcedMorning);
     if (tomorrowPlans.length > 0) {
-      snapshots[`${jet.id}:${tmrStr}`] = { updatedAtIso: new Date().toISOString(), plans: tomorrowPlans };
+      snapshots[`${jet.id}:${planTargetDate}`] = { updatedAtIso: new Date().toISOString(), targetMode, plans: tomorrowPlans };
     }
     domesticPredictions[jet.id] = {
       id: jet.id,
       reg: jet.reg,
       name: jet.name,
+      targetMode,
+      targetDate: planTargetDate,
       ...todayRemainder,
-      tomorrowDate: tmrStr,
+      tomorrowDate: planTargetDate,
       tomorrowPlans
     };
   }
