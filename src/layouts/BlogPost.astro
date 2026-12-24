@@ -298,9 +298,10 @@ const articleSchema = {
 				margin-bottom: 2rem;
 			}
 			.e-hero-figure {
+				--hero-height: clamp(240px, 38vw, 440px);
 				position: relative;
 				width: 100%;
-				height: clamp(240px, 38vw, 440px);
+				height: var(--hero-height);
 				margin: 0;
 				overflow: hidden;
 				background: #0f172a;
@@ -327,10 +328,9 @@ const articleSchema = {
 				box-sizing: border-box;
 			}
 			.e-hero-img-wrap img {
-				max-width: 100%;
-				max-height: 100%;
-				width: auto;
+				width: min(100%, calc(var(--hero-height) * 1200 / 630));
 				height: auto;
+				aspect-ratio: 1200 / 630;
 				object-fit: contain;
 				border-radius: 0;
 				box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
@@ -492,9 +492,7 @@ const articleSchema = {
 				<!-- メイン本文 (右カラム) -->
 				<article class="e-article layout-main google-anno-skip">
 					<div class="prose google-anno-skip">
-						<div id="toc-wrapper">
-							{headings && <TableOfContents headings={headings} />}
-						</div>
+						{headings && <TableOfContents headings={headings} />}
 						<slot />
 						
 						<!-- 記事下広告枠（まとめ直後・シェアボタン前） -->
@@ -506,19 +504,6 @@ const articleSchema = {
 						<Ad position="custom" type="adsense" slot="5493503745" format="autorelaxed" />
 					</div>
 
-					<script is:inline>
-						(() => {
-							const toc = document.getElementById('toc-wrapper');
-							if (!toc) return;
-							if (!toc.querySelector('.toc-container')) return;
-							
-							// 記事本文(.prose)内の最初の見出し(h2, h3, h4)を取得
-							const firstHeading = document.querySelector('.prose h2, .prose h3, .prose h4');
-							if (firstHeading && firstHeading.parentNode && toc.nextElementSibling !== firstHeading) {
-								firstHeading.parentNode.insertBefore(toc, firstHeading);
-							}
-						})();
-					</script>
 				</article>
 			</div>
 		</main>
@@ -539,14 +524,6 @@ const articleSchema = {
 		</script>
 		<script>
 			document.addEventListener('DOMContentLoaded', () => {
-				const toc = document.getElementById('toc-wrapper');
-				if (toc && toc.querySelector('.toc-container')) {
-					const firstHeading = document.querySelector('.prose h2, .prose h3, .prose h4');
-					if (firstHeading && firstHeading.parentNode && toc.nextElementSibling !== firstHeading) {
-						firstHeading.parentNode.insertBefore(toc, firstHeading);
-					}
-				}
-
 				// 記事内画像の非同期・遅延読み込み補完
 				const proseImages = document.querySelectorAll('.prose img');
 				proseImages.forEach(img => {
