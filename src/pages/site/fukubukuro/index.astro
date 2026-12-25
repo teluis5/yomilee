@@ -69,15 +69,15 @@ const fukubukuroList = [
   },
   {
     brand: 'ミスタードーナツ（ミスド）',
-    name: 'ミスド福袋2027（ポケモンコラボ）',
+    name: 'ミスド福袋2027（フレンチウーラーなど）',
     category: 'カフェ・スイーツ',
-    price: '2,400円 / 3,600円 / 5,900円',
-    status: '11月下旬予約開始',
+    price: '3,900円 / 6,800円',
+    status: 'ネット先行予約中止',
     statusColor: 'upcoming',
-    schedule: 'ネットオーダー予約：11月下旬〜 / 店頭販売：12月26日〜',
-    multiplier: '先着順（予約推奨）',
-    summary: '大人気ポケモンコラボグッズ（エコバッグ、カレンダー、ポーチ等）＋ドーナツ引換カードだけで購入金額以上の還元！',
-    articleUrl: null
+    schedule: '店頭予約券：12月18日〜（一部店舗・数量限定） / 一般店頭販売：12月26日〜店舗ごとに順次（予約券なしでも購入可）',
+    multiplier: '数量限定（店舗ごとの販売日・予約券配布を要確認）',
+    summary: 'ポン・デ・ライオンと仲間たちのグッズとドーナツ引換カード（3,900円は20個分、6,800円は35個分）。',
+    articleUrl: 'https://www.misterdonut.jp/m_menu/goods/fukubukuro2027_lp/'
   },
   {
     brand: 'ヨドバシカメラ',
@@ -227,7 +227,7 @@ const pageSchema = {
                 <td class="action-cell">
                   {item.articleUrl ? (
                     <a href={item.articleUrl} class="detail-link-btn">
-                      攻略記事 ➔
+                      {item.articleUrl.startsWith('https://') ? '公式案内 ➔' : '攻略記事 ➔'}
                     </a>
                   ) : (
                     <span class="tba-text">準備中</span>
