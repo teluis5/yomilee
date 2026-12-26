@@ -1,23 +1,23 @@
 {
-  "updatedAt": "2026年12月26日 16:15",
-  "updatedAtIso": "2026-12-26T07:15:16.395Z",
+  "updatedAt": "2026年12月26日 16:30",
+  "updatedAtIso": "2026-12-26T07:30:18.023Z",
   "aircraft": {
     "model": "ボーイング 767-300ER",
     "reg": "JA609A",
     "nickname": "ANA ちいかわジェット",
-    "currentLocation": "飛行中 (東京(羽田) ➔ 山口宇部)",
-    "currentLocationCode": "UBJ",
+    "currentLocation": "福岡 (ダイバート)",
+    "currentLocationCode": "FUK",
     "currentSpot": null,
     "spotConfidenceNote": null,
     "groundSighting": null,
-    "isAirborne": true,
-    "nightStay": "山口宇部 (有力)",
-    "nightStayCode": "UBJ",
+    "isAirborne": false,
+    "nightStay": "福岡 (有力)",
+    "nightStayCode": "FUK",
     "isNightStayConfirmed": false,
     "nightStayProbabilities": [
       {
-        "airport": "山口宇部",
-        "code": "UBJ",
+        "airport": "福岡",
+        "code": "FUK",
         "probability": 100
       }
     ]
@@ -155,8 +155,8 @@
     "fleetRegionalReturnCurve": {
       "streak_1": {
         "total": 100,
-        "hndReturns": 58,
-        "returnRatePct": 58
+        "hndReturns": 57,
+        "returnRatePct": 57
       },
       "streak_2": {
         "total": 42,
@@ -4173,15 +4173,15 @@
           "route": "鹿児島 ➔ 東京(羽田)"
         }
       },
-      "currentAirport": "飛行中 (東京(羽田) ➔ 山口宇部)",
-      "nightStay": "山口宇部 (有力)",
+      "currentAirport": "福岡 (ダイバート)",
+      "nightStay": "福岡 (有力)",
       "isNightStayConfirmed": false,
       "pendingNightStayNote": "本日の後続便候補を解析中です。",
       "todayOutlook": "本日の後続便候補を解析中です。",
       "nightStayProbabilities": [
         {
-          "airport": "山口宇部",
-          "code": "UBJ",
+          "airport": "福岡",
+          "code": "FUK",
           "probability": 100
         }
       ],
@@ -4556,11 +4556,11 @@
           },
           "actual": {
             "flightNo": "NH693",
-            "route": "東京(羽田) ➔ 山口宇部",
-            "time": "10:53離陸",
-            "status": "飛行中",
-            "isLanded": false,
-            "isLive": true
+            "route": "東京(羽田) ➔ 福岡 (ダイバート)",
+            "time": "10:53離陸 / 14:24着陸",
+            "status": "着陸済",
+            "isLanded": true,
+            "isLive": false
           }
         },
         {
@@ -4656,13 +4656,13 @@
         },
         {
           "flightNo": "NH693",
-          "route": "東京(羽田) ➔ 山口宇部",
-          "time": "10:15発 - 12:00着",
+          "route": "東京(羽田) ➔ 福岡 (ダイバート)",
+          "time": "10:15発 - 14:24着",
           "depGate": null,
           "arrGate": null,
-          "status": "Diverted to FUK",
-          "isLanded": false,
-          "isLive": true,
+          "status": "福岡へダイバート",
+          "isLanded": true,
+          "isLive": false,
           "isPredicted": false
         }
       ]
@@ -6119,7 +6119,7 @@
           ],
           "description": "前夜長崎駐機シナリオから連動。朝一NH662(08:25発 - 10:00着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に羽田泊となる予測スジ。 [フリート整合: 他機体12機スジ整合（76P確定枠カバー率90%）]",
           "fleetConsistency": {
-            "fleetScore": 1.7550500000000004,
+            "fleetScore": 1.7550187500000003,
             "is100Percent": false,
             "strictCoverageRate": 90,
             "otherLinesCount": 12,
@@ -6801,7 +6801,7 @@
     }
   ],
   "dbStats": {
-    "totalFleetFlights": 1961,
+    "totalFleetFlights": 1962,
     "fleetCount": 11
   }
 }
