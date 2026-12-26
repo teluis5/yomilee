@@ -2997,12 +2997,19 @@ export async function generateWeeklyPrediction() {
     const origName = AIRPORT_NAMES[origCode] || origCode;
     const destName = AIRPORT_NAMES[destCode] || destCode;
     const statusText = f.status?.text || '';
+    const divertedMatch = statusText.match(/Diverted\s+to\s+([A-Z]{3})/i);
+    const divertedCode = String(f.status?.generic?.status?.diverted || (divertedMatch ? divertedMatch[1] : '') || '').toUpperCase();
+    const isDiverted = Boolean(divertedCode);
+    const plannedDestCode = destCode;
+    const effectiveDestCode = isDiverted ? divertedCode : destCode;
+    const effectiveDestName = AIRPORT_NAMES[effectiveDestCode] || effectiveDestCode;
 
     const depSched = f.time?.scheduled?.departure;
     const depReal = f.time?.real?.departure;
     const arrSched = f.time?.scheduled?.arrival;
     const arrReal = f.time?.real?.arrival;
-    const isLanded = Boolean(arrReal) || /Landed/i.test(statusText);
+    const isFr24Live = Boolean(f.status?.live);
+    const isLanded = Boolean(arrReal) || /Landed/i.test(statusText) || (isDiverted && !isFr24Live);
     const isLive = !isLanded && (Boolean(depReal) || /Active|Live|EnRoute|InAir/i.test(statusText));
     const depTs = depSched || depReal || 0;
     const arrTs = arrSched || arrReal || 0;
@@ -3011,25 +3018,29 @@ export async function generateWeeklyPrediction() {
     const depDate = new Date(depTs * 1000);
     const depJst = new Date(depDate.getTime() + (9 * 60 + depDate.getTimezoneOffset()) * 60 * 1000);
     const flightDateStr = formatDate(depJst);
+    const divertedArrTs = (isDiverted && !arrReal && !isFr24Live) ? (f.time?.other?.updated || null) : null;
 
     parsedFlights.push({
       flightNo: normFn,
       origCode,
-      destCode,
+      destCode: effectiveDestCode,
+      plannedDestCode,
       origName,
-      destName,
-      route: `${origName} ➔ ${destName}`,
+      destName: effectiveDestName,
+      route: isDiverted ? `${origName} ➔ ${effectiveDestName} (ダイバート)` : `${origName} ➔ ${destName}`,
       dateStr: flightDateStr,
       depTime: formatTime(depTs),
-      arrTime: formatTime(arrTs),
+      arrTime: divertedArrTs ? formatTime(divertedArrTs) : formatTime(arrTs),
       depTs,
-      arrTs,
+      arrTs: divertedArrTs || arrTs,
       statusRaw: statusText,
-      statusJa: translateStatus(statusText),
+      statusJa: isDiverted ? `${effectiveDestName}へダイバート` : translateStatus(statusText),
       isLanded,
       isLive,
+      isDiverted,
+      divertedTo: isDiverted ? divertedCode : null,
       actualDepTime: depReal ? formatTime(depReal) : null,
-      actualArrTime: arrReal ? formatTime(arrReal) : null
+      actualArrTime: arrReal ? formatTime(arrReal) : (divertedArrTs ? formatTime(divertedArrTs) : null)
     });
   }
 
@@ -3081,7 +3092,7 @@ export async function generateWeeklyPrediction() {
     isAirborne = true;
   } else if (landedToday.length > 0) {
     const lastLanded = landedToday[landedToday.length - 1];
-    currentAirport = lastLanded.destName;
+    currentAirport = lastLanded.isDiverted ? `${lastLanded.destName} (ダイバート)` : lastLanded.destName;
     currentAirportCode = lastLanded.destCode;
   } else if (todayFlights.length > 0) {
     currentAirport = todayFlights[0].origName;
