@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026年12月27日 09:00",
-  "updatedAtIso": "2026-12-27T00:00:29.672Z",
+  "updatedAt": "2026年12月27日 10:00",
+  "updatedAtIso": "2026-12-27T01:00:27.862Z",
   "totalJets": 1,
   "jets": [
     {
@@ -18,9 +18,26 @@
       "routesSummary": "羽田 / 伊丹 ➔ 三沢 / 大分 / 函館 / 福岡 / 札幌 / 沖縄 等 737-800幹線・地方線",
       "color": "#0284c7",
       "serviceStart": "2026-06-04",
-      "flightState": "駐機待機中 🟡",
-      "currentLocation": "大阪(伊丹) (ITM)",
-      "currentFlight": null,
+      "flightState": "飛行中 🟢",
+      "currentLocation": "大阪(伊丹) (ITM) ➔ 旭川 (AKJ)",
+      "currentFlight": {
+        "flightNo": "JL2111",
+        "origin": "ITM",
+        "dest": "AKJ",
+        "originName": "大阪(伊丹) (ITM)",
+        "destinationName": "旭川 (AKJ)",
+        "origCode": "ITM",
+        "destCode": "AKJ",
+        "route": "大阪(伊丹) ➔ 旭川",
+        "depTime": "09:06",
+        "arrTime": "10:30",
+        "timeRange": "09:06 - 10:30",
+        "dateJst": "2026-12-27",
+        "status": "Estimated 10:35",
+        "isLive": true,
+        "isLanded": false,
+        "isToday": true
+      },
       "todayFlights": [
         {
           "flightNo": "JL2111",
@@ -31,12 +48,12 @@
           "origCode": "ITM",
           "destCode": "AKJ",
           "route": "大阪(伊丹) ➔ 旭川",
-          "depTime": "08:45",
+          "depTime": "09:06",
           "arrTime": "10:30",
-          "timeRange": "08:45 - 10:30",
+          "timeRange": "09:06 - 10:30",
           "dateJst": "2026-12-27",
-          "status": "Estimated dep 09:01",
-          "isLive": false,
+          "status": "Estimated 10:35",
+          "isLive": true,
           "isLanded": false,
           "isToday": true
         }
@@ -51,12 +68,12 @@
           "origCode": "ITM",
           "destCode": "AKJ",
           "route": "大阪(伊丹) ➔ 旭川",
-          "depTime": "08:45",
+          "depTime": "09:06",
           "arrTime": "10:30",
-          "timeRange": "08:45 - 10:30",
+          "timeRange": "09:06 - 10:30",
           "dateJst": "2026-12-27",
-          "status": "Estimated dep 09:01",
-          "isLive": false,
+          "status": "Estimated 10:35",
+          "isLive": true,
           "isLanded": false,
           "isToday": true
         },
@@ -160,17 +177,91 @@
       "name": "JAL Jubilee Express",
       "targetMode": "tomorrow",
       "targetDate": "2026-12-28",
-      "nightStayName": "伊丹 (待機見込)",
+      "nightStayName": "伊丹 (59%)",
       "nightStayCode": "ITM",
       "isNightStayConfirmed": false,
       "nightStayProbabilities": [
         {
-          "airport": "伊丹",
           "code": "ITM",
-          "probability": 100
+          "airport": "伊丹",
+          "weight": 7.225,
+          "floored": 59,
+          "remainder": 0.42344861619442753,
+          "originalIndex": 0,
+          "probability": 59
+        },
+        {
+          "code": "HND",
+          "airport": "羽田",
+          "weight": 3.06,
+          "floored": 25,
+          "remainder": 0.1675782374470529,
+          "originalIndex": 1,
+          "probability": 25
+        },
+        {
+          "code": "CTS",
+          "airport": "新千歳",
+          "weight": 1.8,
+          "floored": 14,
+          "remainder": 0.8044577867335612,
+          "originalIndex": 2,
+          "probability": 14
+        },
+        {
+          "code": "NGO",
+          "airport": "名古屋(中部",
+          "weight": 0.07349999999999998,
+          "floored": 5,
+          "remainder": -4.395484640375046,
+          "originalIndex": 3,
+          "probability": 5
         }
       ],
-      "predictedRemainingToday": [],
+      "predictedRemainingToday": [
+        {
+          "flightNo": "JL2112",
+          "orig": "AKJ",
+          "dest": "ITM",
+          "origCode": "AKJ",
+          "destCode": "ITM",
+          "route": "旭川 ➔ 大阪(伊丹)",
+          "depTime": "11:10",
+          "arrTime": "13:10",
+          "time": "11:10発 - 13:10着 (予想)",
+          "model": "73H",
+          "status": "後続便候補",
+          "isPredicted": true
+        },
+        {
+          "flightNo": "JL3947",
+          "orig": "ITM",
+          "dest": "OKA",
+          "origCode": "ITM",
+          "destCode": "OKA",
+          "route": "大阪(伊丹) ➔ 沖縄(那覇)",
+          "depTime": "15:05",
+          "arrTime": "17:20",
+          "time": "15:05発 - 17:20着 (予想)",
+          "model": "73H",
+          "status": "後続便候補",
+          "isPredicted": true
+        },
+        {
+          "flightNo": "JL3948",
+          "orig": "OKA",
+          "dest": "ITM",
+          "origCode": "OKA",
+          "destCode": "ITM",
+          "route": "沖縄(那覇) ➔ 大阪(伊丹)",
+          "depTime": "18:15",
+          "arrTime": "20:10",
+          "time": "18:15発 - 20:10着 (予想)",
+          "model": "73H",
+          "status": "予想 (伊丹泊候補)",
+          "isPredicted": true
+        }
+      ],
       "todayPlans": [],
       "tomorrowDate": "2026-12-28",
       "tomorrowPlans": [
@@ -179,7 +270,7 @@
           "planName": "プランA",
           "stayCode": "HND",
           "rank": "本命",
-          "probability": 39,
+          "probability": 36,
           "routeSummary": "伊丹 ➔ 新千歳 ➔ 名古屋(中部 ➔ 新千歳 ➔ 広島 ➔ 羽田",
           "flights": [
             {
@@ -234,7 +325,7 @@
           "planName": "プランB",
           "stayCode": "HND",
           "rank": "候補",
-          "probability": 31,
+          "probability": 33,
           "routeSummary": "伊丹 ➔ 旭川 ➔ 伊丹 ➔ 成田 ➔ 名古屋(中部 ➔ 羽田",
           "flights": [
             {
@@ -289,20 +380,29 @@
           "planName": "プランC",
           "stayCode": "HND",
           "rank": "候補",
-          "probability": 30,
-          "routeSummary": "伊丹 ➔ 新千歳 ➔ 関空 ➔ 新千歳 ➔ 関空 ➔ 羽田",
+          "probability": 31,
+          "routeSummary": "羽田 ➔ 関空 ➔ 新千歳 ➔ 関空 ➔ 新千歳 ➔ 関空 ➔ 羽田",
           "flights": [
             {
               "step": "第1便",
-              "flightNo": "JL3911",
-              "orig": "ITM",
-              "dest": "CTS",
-              "route": "大阪(伊丹) ➔ 札幌(新千歳)",
-              "time": "08:55発 - 10:45着",
+              "flightNo": "JL221",
+              "orig": "HND",
+              "dest": "KIX",
+              "route": "東京(羽田) ➔ 大阪(関空)",
+              "time": "07:05発 - 08:25着",
               "tag": "予想"
             },
             {
               "step": "第2便",
+              "flightNo": "JL2501",
+              "orig": "KIX",
+              "dest": "CTS",
+              "route": "大阪(関空) ➔ 札幌(新千歳)",
+              "time": "09:45発 - 11:35着",
+              "tag": "予想"
+            },
+            {
+              "step": "第3便",
               "flightNo": "JL2504",
               "orig": "CTS",
               "dest": "KIX",
@@ -311,7 +411,7 @@
               "tag": "予想"
             },
             {
-              "step": "第3便",
+              "step": "第4便",
               "flightNo": "JL2505",
               "orig": "KIX",
               "dest": "CTS",
@@ -320,7 +420,7 @@
               "tag": "予想"
             },
             {
-              "step": "第4便",
+              "step": "第5便",
               "flightNo": "JL2506",
               "orig": "CTS",
               "dest": "KIX",
@@ -329,7 +429,7 @@
               "tag": "予想"
             },
             {
-              "step": "第5便",
+              "step": "第6便",
               "flightNo": "JL228",
               "orig": "KIX",
               "dest": "HND",
