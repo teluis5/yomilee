@@ -145,13 +145,18 @@ async function main() {
       console.warn('⚠️ 特別塗装機（ポケモン以外）記事の生成に失敗しました:', err.message);
     }
 
-    // 運行予想インフォグラフィック画像（Twitterカード/OGP）を最新データで自動生成
-    try {
-      const cardGenScript = path.resolve(YOMILEE_ROOT, '..', '..', '5_script', 'generate_chiikawa_tweet_card.py');
-      console.log(`🖼️ 運行予想インフォグラフィック画像を再生成中: python "${cardGenScript}"`);
-      execSync(`python "${cardGenScript}"`, { stdio: 'inherit' });
-    } catch (err) {
-      console.warn('⚠️ カード画像生成で警告が発生しました:', err.message);
+    // 運行予想インフォグラフィック画像（Twitterカード/OGP）を最新データで自動生成（深夜0〜5時台は固定最新名の上書き防止でスキップ）
+    const jstHour = new Date(Date.now() + (9 * 60 + new Date().getTimezoneOffset()) * 60 * 1000).getHours();
+    if (jstHour >= 6) {
+      try {
+        const cardGenScript = path.resolve(YOMILEE_ROOT, '..', '..', '5_script', 'generate_chiikawa_tweet_card.py');
+        console.log(`🖼️ 運行予想インフォグラフィック画像を再生成中: python "${cardGenScript}"`);
+        execSync(`python "${cardGenScript}"`, { stdio: 'inherit' });
+      } catch (err) {
+        console.warn('⚠️ カード画像生成で警告が発生しました:', err.message);
+      }
+    } else {
+      console.log(`ℹ️ カルーセルカード自動更新は朝6時以降に実行します（現在JST ${jstHour}時台のためスキップ）`);
     }
   } else {
     console.log('⚡ 15分毎クイックモード: ポケモン予想・記事生成・画像レンダリングをスキップ（サーバー負荷抑制）');
