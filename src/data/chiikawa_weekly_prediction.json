@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026年12月28日 14:30",
-  "updatedAtIso": "2026-12-28T05:30:49.944Z",
+  "updatedAt": "2026年12月28日 14:45",
+  "updatedAtIso": "2026-12-28T05:45:26.324Z",
   "aircraft": {
     "model": "ボーイング 767-300ER",
     "reg": "JA609A",
     "nickname": "ANA ちいかわジェット",
-    "currentLocation": "飛行中 (宮崎 ➔ 東京(羽田))",
+    "currentLocation": "東京(羽田)",
     "currentLocationCode": "HND",
     "currentSpot": "南ピア(4,5,6)",
     "spotConfidenceNote": "羽田第2ターミナル 南ピア（到着口4,5,6 / 63〜73番ゲート帯）連動判定",
     "groundSighting": null,
-    "isAirborne": true,
+    "isAirborne": false,
     "nightStay": "東京(羽田) (100%)",
     "nightStayCode": "HND",
     "isNightStayConfirmed": false,
@@ -23,12 +23,12 @@
     ]
   },
   "accuracyStats": {
-    "dailyFullHitRate": 79.7,
+    "dailyFullHitRate": 79.4,
     "firstFlightHitRate": 89.2,
     "totalEvaluatedDays": 65,
-    "perfectDays": 43,
+    "perfectDays": 42,
     "totalFlightsEvaluated": 335,
-    "totalFlightsHit": 267,
+    "totalFlightsHit": 266,
     "streakHits": 0,
     "failureBreakdown": {
       "hnd_morning_branch": {
@@ -38,8 +38,8 @@
       },
       "hnd_turnaround_branch": {
         "label": "羽田折返し分岐",
-        "count": 8,
-        "ratePct": 12.3
+        "count": 9,
+        "ratePct": 13.8
       },
       "regional_mid_branch": {
         "label": "地方中盤分岐",
@@ -53,8 +53,8 @@
       },
       "perfect": {
         "label": "完全的中",
-        "count": 43,
-        "ratePct": 66.2
+        "count": 42,
+        "ratePct": 64.6
       },
       "delay_or_disruption": {
         "label": "遅延・イレギュラー運航",
@@ -272,9 +272,9 @@
       "dateStr": "2026-12-25",
       "date": "12月25日(金)",
       "type": "1日通しダイヤ (全5便)",
-      "hitLabel": "🎯 プランC 完全的中 (5/5便)",
-      "hitRate": "100%",
-      "predicted": "プランC: 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 伊丹 ➔ 羽田 ➔ 鹿児島(泊)",
+      "hitLabel": "📊 5便中4便的中 (80%)",
+      "hitRate": "80%",
+      "predicted": "プランC: 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 伊丹 ➔ 羽田(泊)",
       "actual": "実運航: 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 伊丹 ➔ 羽田 ➔ 鹿児島(泊)",
       "flights": [
         {
@@ -314,18 +314,18 @@
           "flightNo": "NH629",
           "route": "羽田 ➔ 鹿児島",
           "time": "19:05発 - 21:05着",
-          "isHit": true,
-          "hitLabel": "🎯 的中"
+          "isHit": false,
+          "hitLabel": "△ プラン外分岐"
         }
       ],
-      "dayHitFlights": 5,
+      "dayHitFlights": 4,
       "dayTotalFlights": 5,
-      "isPerfect": true,
+      "isPerfect": false,
       "isFirstHit": true,
-      "failureCategory": "perfect",
-      "failureCategoryLabel": "完全的中",
-      "failureDetail": "全5便が予測シナリオと一致",
-      "reason": "前夜羽田泊からの初便(NH15)および後続の全5便が予測シナリオと完全一致"
+      "failureCategory": "hnd_turnaround_branch",
+      "failureCategoryLabel": "羽田折返し分岐",
+      "failureDetail": "NH34着後の羽田発 第5便 NH629(羽田➔KOJ) で別スジへ分岐",
+      "reason": "羽田折返し分岐: NH34着後の羽田発 第5便 NH629(羽田➔KOJ) で別スジへ分岐（4/5便的中）"
     },
     {
       "dateStr": "2026-12-23",
@@ -3441,7 +3441,7 @@
       "type": "1日通しダイヤ (全5便)",
       "hitLabel": "📊 5便中4便的中 (80%)",
       "hitRate": "80%",
-      "predicted": "プランA: 羽田 ➔ 長崎 ➔ 羽田 ➔ 広島 ➔ 羽田 ➔ 長崎(泊)",
+      "predicted": "プランB: 羽田 ➔ 福岡 ➔ 羽田 ➔ 広島 ➔ 羽田 ➔ 長崎(泊)",
       "actual": "実運航: 羽田 ➔ 長崎 ➔ 羽田 ➔ 広島 ➔ 羽田 ➔ 伊丹(泊)",
       "flights": [
         {
@@ -4328,7 +4328,7 @@
           "route": "長崎 ➔ 東京(羽田)"
         }
       },
-      "currentAirport": "飛行中 (宮崎 ➔ 東京(羽田))",
+      "currentAirport": "東京(羽田)",
       "nightStay": "東京(羽田) (100%)",
       "isNightStayConfirmed": false,
       "pendingNightStayNote": "現在 NH612 (宮崎 ➔ 東京(羽田)) まで確定。ODPTリアルタイム76P枠とマルコフ遷移確率・実到着見込み時刻から、今夜の最終着陸地は 東京(羽田) 100% と推定されます。",
@@ -4374,7 +4374,7 @@
               "dest": "HND",
               "route": "宮崎 ➔ 東京(羽田)",
               "time": "13:10発 - 14:40着",
-              "tag": "飛行中",
+              "tag": "運航完了",
               "step": "③ 第3便"
             },
             {
@@ -4430,7 +4430,7 @@
               "dest": "HND",
               "route": "宮崎 ➔ 東京(羽田)",
               "time": "13:10発 - 14:40着",
-              "tag": "飛行中",
+              "tag": "運航完了",
               "step": "③ 第3便"
             },
             {
@@ -4486,7 +4486,7 @@
               "dest": "HND",
               "route": "宮崎 ➔ 東京(羽田)",
               "time": "13:10発 - 14:40着",
-              "tag": "飛行中",
+              "tag": "運航完了",
               "step": "③ 第3便"
             },
             {
@@ -4606,10 +4606,10 @@
           "actual": {
             "flightNo": "NH612",
             "route": "宮崎 ➔ 東京(羽田)",
-            "time": "13:22離陸",
-            "status": "飛行中",
-            "isLanded": false,
-            "isLive": true
+            "time": "13:22離陸 / 14:40着陸",
+            "status": "着陸済",
+            "isLanded": true,
+            "isLive": false
           }
         },
         {
@@ -4693,9 +4693,9 @@
           "time": "13:10発 - 14:40着",
           "depGate": null,
           "arrGate": "4,5,6",
-          "status": "到着予定 (14:41)",
-          "isLanded": false,
-          "isLive": true,
+          "status": "着陸済 (14:40)",
+          "isLanded": true,
+          "isLive": false,
           "isPredicted": false
         },
         {
@@ -5647,7 +5647,7 @@
           ],
           "description": "前夜長崎駐機シナリオから連動。朝一NH662(08:25発 - 10:00着)で始動し、ODPT公式ダイヤとマルコフ遷移実績に基づき全5便を運航して夜に羽田泊となる予測スジ。 [フリート整合: 他機体13機スジ整合（76P確定枠カバー率90%）]",
           "fleetConsistency": {
-            "fleetScore": 1.7763443181818184,
+            "fleetScore": 1.7812431818181822,
             "is100Percent": false,
             "strictCoverageRate": 90,
             "otherLinesCount": 13,
@@ -7260,7 +7260,7 @@
     }
   ],
   "dbStats": {
-    "totalFleetFlights": 2082,
+    "totalFleetFlights": 2085,
     "fleetCount": 11
   }
 }
