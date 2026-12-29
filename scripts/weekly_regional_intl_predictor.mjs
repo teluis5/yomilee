@@ -732,11 +732,48 @@ export async function generateRegionalAndIntlPrediction(opts = {}) {
   }
 
   // グループD: 国際線3機のレア国内投入（国内空港⇔国内空港）検知＋直近2便＆予測2便
+  // FR24が一時空レス・レート制限になった場合は、直前に取得済みの pokemon_weekly_prediction.json を自動流用
+  let pokemonFallbackJets = [];
+  try {
+    const pkPath = path.join(DATA_DIR, 'pokemon_weekly_prediction.json');
+    if (fs.existsSync(pkPath)) {
+      const pkJson = JSON.parse(fs.readFileSync(pkPath, 'utf-8'));
+      pokemonFallbackJets = Array.isArray(pkJson.jets) ? pkJson.jets : [];
+    }
+  } catch {}
+
   const intlMonitors = [];
   for (const intlMeta of INTL_POKEMON_FLEET) {
     process.stdout.write(`🌏 [${intlMeta.reg}] ${intlMeta.name} 国内間合い監視中... `);
-    const raw = fetchAircraftFlightsFR24(intlMeta.reg, 40);
-    const parsed = parseFR24List(raw, todayStr, intlMeta.reg);
+    let raw = fetchAircraftFlightsFR24(intlMeta.reg, 40);
+    if (!raw.length) {
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1200);
+      raw = fetchAircraftFlightsFR24(intlMeta.reg, 40);
+    }
+    let parsed = parseFR24List(raw, todayStr, intlMeta.reg);
+    let sourceLabel = 'FR24';
+    if (!parsed.length) {
+      const fbJet = pokemonFallbackJets.find(j => j.id === intlMeta.id || j.reg === intlMeta.reg);
+      if (fbJet && Array.isArray(fbJet.recentFlights) && fbJet.recentFlights.length > 0) {
+        parsed = fbJet.recentFlights.map(f => ({
+          ...f,
+          reg: intlMeta.reg,
+          origin: f.origin || f.origCode || '',
+          dest: f.dest || f.destCode || '',
+          origCode: f.origCode || f.origin || '',
+          destCode: f.destCode || f.dest || '',
+          route: f.route || `${AIRPORT_NAMES[f.origin || f.origCode] || f.origin || f.origCode} ➔ ${AIRPORT_NAMES[f.dest || f.destCode] || f.dest || f.destCode}`,
+          depTime: f.depTime || '',
+          arrTime: f.arrTime || '',
+          timeRange: f.timeRange || `${f.depTime || ''} - ${f.arrTime || ''}`,
+          dateJst: f.dateJst || todayStr,
+          isLive: Boolean(f.isLive),
+          isLanded: Boolean(f.isLanded),
+          isToday: f.dateJst === todayStr
+        })).filter(f => f.flightNo && f.origin && f.dest);
+        sourceLabel = 'pokemon_weekly_prediction補完';
+      }
+    }
     const rareDomesticFlights = parsed.filter(f =>
       DOMESTIC_AIRPORTS.has(f.origin) && DOMESTIC_AIRPORTS.has(f.dest) && f.origin !== f.dest
     );
@@ -746,6 +783,7 @@ export async function generateRegionalAndIntlPrediction(opts = {}) {
     const latest = curLive || recent2[0] || parsed[0] || null;
     intlMonitors.push({
       ...intlMeta,
+      source: sourceLabel,
       currentFlight: curLive,
       latestFlight: latest,
       rareDomesticAlert: todayRare.length > 0,
@@ -754,7 +792,7 @@ export async function generateRegionalAndIntlPrediction(opts = {}) {
       recentFlights: recent2,
       predictedNextFlights: predicted2
     });
-    console.log(todayRare.length > 0 ? `🚨 国内線投入検知 (${todayRare[0].flightNo} ${todayRare[0].route})` : '✅ 国際線通常運用');
+    console.log(todayRare.length > 0 ? `🚨 国内線投入検知 (${todayRare[0].flightNo} ${todayRare[0].route})` : `✅ 国際線通常運用 [${sourceLabel}: ${recent2.length}実績/${predicted2.length}予想]`);
   }
 
   const now = new Date();

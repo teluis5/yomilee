@@ -85,13 +85,26 @@ export function buildSpecialLiveriesSummary() {
         tomorrowPlans: (jet?.tomorrowPlans || []).slice(0, 3),
         rareDomesticAlert: false
       });
-    } else if (meta.group === 'D_ANA_INTERNATIONAL' && regional) {
-      const mon = (regional.intlMonitors || []).find(m => m.id === meta.id);
-      const latest = mon?.currentFlight || mon?.latestFlight;
+    } else if (meta.group === 'D_ANA_INTERNATIONAL' && (regional || pokemon)) {
+      const mon = (regional?.intlMonitors || []).find(m => m.id === meta.id);
+      const pkJet = (pokemon?.jets || []).find(j => j.id === meta.id || j.reg === meta.reg);
+      const pkRecent = Array.isArray(pkJet?.recentFlights) ? pkJet.recentFlights : [];
+      const monRecent = Array.isArray(mon?.recentFlights) ? mon.recentFlights : [];
+      const recentFlights = monRecent.length > 0 ? monRecent : pkRecent.slice(0, 2);
+      const predictedNextFlights = Array.isArray(mon?.predictedNextFlights) ? mon.predictedNextFlights : [];
+      const latest = mon?.currentFlight || mon?.latestFlight || pkJet?.currentFlight || recentFlights[0] || null;
+      const flightState = mon?.currentFlight
+        ? '飛行中 🟢'
+        : (pkJet?.flightState && pkJet.flightState !== '確認中'
+          ? pkJet.flightState
+          : (latest ? '国際線運用中' : '確認中'));
+      const currentLocation = latest?.flightNo && latest?.route
+        ? `${latest.flightNo} ${latest.route}`
+        : (pkJet?.currentLocation || '確認中');
       items.push({
         ...meta,
-        flightState: mon?.currentFlight ? '飛行中 🟢' : (latest ? '国際線運用中' : '確認中'),
-        currentLocation: latest ? `${latest.flightNo} ${latest.route}` : '確認中',
+        flightState,
+        currentLocation,
         nightStayName: '国際線ローテ',
         isNightStayConfirmed: false,
         tomorrowDate: null,
@@ -99,8 +112,8 @@ export function buildSpecialLiveriesSummary() {
         rareDomesticAlert: Boolean(mon?.rareDomesticAlert),
         todayRareDomesticFlights: mon?.todayRareDomesticFlights || [],
         recentRareDomesticFlights: mon?.recentRareDomesticFlights || [],
-        recentFlights: mon?.recentFlights || [],
-        predictedNextFlights: mon?.predictedNextFlights || []
+        recentFlights,
+        predictedNextFlights
       });
     } else {
       items.push({ ...meta, flightState: '未取得', tomorrowPlans: [] });

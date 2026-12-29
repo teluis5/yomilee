@@ -3477,8 +3477,10 @@ export async function generateWeeklyPrediction() {
   if (firstFlightHistory) {
     if (tomorrowFirstFlights.length && jstNow.getHours() >= 17) {
       firstFlightHistory[tomorrowDateStr] ||= {};
+      const hasConfirmed76P = tomorrowFirstFlights.some(c => c.model === '76P');
       firstFlightHistory[tomorrowDateStr].previousNight = {
         updatedAtIso: new Date().toISOString(), candidates: tomorrowFirstFlights,
+        hasConfirmed76P,
         trialCandidates: rankFirstCandidates(tomorrowFirstRaw, 'shadowScore'),
         trialApplicable: Boolean(tomorrowArrival)
       };
