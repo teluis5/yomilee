@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026年12月31日 15:45",
-  "updatedAtIso": "2026-12-31T06:45:12.740Z",
+  "updatedAt": "2026年12月31日 16:00",
+  "updatedAtIso": "2026-12-31T07:00:23.371Z",
   "aircraft": {
     "model": "ボーイング 767-300ER",
     "reg": "JA609A",
     "nickname": "ANA ちいかわジェット",
-    "currentLocation": "飛行中 (札幌(新千歳) ➔ 大阪(伊丹))",
+    "currentLocation": "大阪(伊丹)",
     "currentLocationCode": "ITM",
     "currentSpot": null,
     "spotConfidenceNote": null,
     "groundSighting": null,
-    "isAirborne": true,
+    "isAirborne": false,
     "nightStay": "鹿児島(69%) / 宮崎(21%)",
     "nightStayCode": "KOJ",
     "isNightStayConfirmed": false,
@@ -4665,7 +4665,7 @@
           "route": "東京(羽田) ➔ 大阪(伊丹)"
         }
       },
-      "currentAirport": "飛行中 (札幌(新千歳) ➔ 大阪(伊丹))",
+      "currentAirport": "大阪(伊丹)",
       "nightStay": "鹿児島(69%) / 宮崎(21%)",
       "isNightStayConfirmed": false,
       "pendingNightStayNote": "現在 NH984 (札幌(新千歳) ➔ 大阪(伊丹)) まで確定。ODPTリアルタイム76P枠とマルコフ遷移確率・実到着見込み時刻から、今夜の最終着陸地は 鹿児島 69% / 宮崎 21% / 長崎 5% / 東京(羽田) 5% と推定されます。",
@@ -4726,7 +4726,7 @@
               "dest": "ITM",
               "route": "札幌(新千歳) ➔ 大阪(伊丹)",
               "time": "13:45発 - 15:45着",
-              "tag": "飛行中",
+              "tag": "運航完了",
               "step": "③ 第3便"
             },
             {
@@ -4782,7 +4782,7 @@
               "dest": "ITM",
               "route": "札幌(新千歳) ➔ 大阪(伊丹)",
               "time": "13:45発 - 15:45着",
-              "tag": "飛行中",
+              "tag": "運航完了",
               "step": "③ 第3便"
             },
             {
@@ -4838,7 +4838,7 @@
               "dest": "ITM",
               "route": "札幌(新千歳) ➔ 大阪(伊丹)",
               "time": "13:45発 - 15:45着",
-              "tag": "飛行中",
+              "tag": "運航完了",
               "step": "③ 第3便"
             },
             {
@@ -4958,10 +4958,10 @@
           "actual": {
             "flightNo": "NH984",
             "route": "札幌(新千歳) ➔ 大阪(伊丹)",
-            "time": "14:03離陸",
-            "status": "飛行中",
-            "isLanded": false,
-            "isLive": true
+            "time": "14:03離陸 / 15:47着陸",
+            "status": "着陸済",
+            "isLanded": true,
+            "isLive": false
           }
         },
         {
@@ -5050,9 +5050,9 @@
           "time": "13:45発 - 15:45着",
           "depGate": null,
           "arrGate": null,
-          "status": "到着予定 (15:48)",
-          "isLanded": false,
-          "isLive": true,
+          "status": "着陸済 (15:47)",
+          "isLanded": true,
+          "isLive": false,
           "isPredicted": false
         },
         {
@@ -5166,7 +5166,131 @@
       "pendingNightStayNote": "現在 NH984 (札幌(新千歳) ➔ 大阪(伊丹)) まで確定。ODPTリアルタイム76P枠とマルコフ遷移確率・実到着見込み時刻から、今夜の最終着陸地は 鹿児島 69% / 宮崎 21% / 長崎 5% / 東京(羽田) 5% と推定されます。",
       "idleResumeNote": null,
       "idleResumeAnalysis": null,
-      "peerFleetAnalysis": null,
+      "peerFleetAnalysis": {
+        "mode": "normal_day",
+        "dateStr": "2026-12-31",
+        "tomorrowDateStr": "2027-01-01",
+        "myNightStay": "KOJ",
+        "myLastFlightNo": "NH984",
+        "activePeerCount": 8,
+        "inactivePeerCount": 1,
+        "estimatedPeerHndStays": 5,
+        "confirmedPeerHndStays": 0,
+        "totalHndStaysInclSelf": 5,
+        "hasEveningConfirmation": false,
+        "tomorrowMorningHndDemand": 0,
+        "tomorrowMorningFlights": [],
+        "balanceLabel": "鹿児島泊（同空港の他76P: 0機）",
+        "standbyRiskLevel": "low",
+        "standbyRiskLabel": "地方泊のため稼働濃厚",
+        "probabilitySmoothingAlpha": 1,
+        "empiricalRepeatStats": {
+          "totalHndStarts": 181,
+          "samplePairs": 158,
+          "expectedRandomRepeatPct": 11.3,
+          "actualRepeatPct": 24.1,
+          "empiricalRatio": 2.137,
+          "repeatMultiplier": 1.08,
+          "recentTargetFirstFlights": [
+            {
+              "date": "2026-12-21",
+              "fn": "NH603"
+            },
+            {
+              "date": "2026-12-25",
+              "fn": "NH15"
+            },
+            {
+              "date": "2026-12-27",
+              "fn": "NH243"
+            },
+            {
+              "date": "2026-12-29",
+              "fn": "NH13"
+            },
+            {
+              "date": "2026-12-31",
+              "fn": "NH15"
+            }
+          ]
+        },
+        "peerCompetitionMultipliers": {},
+        "peerSummaries": [
+          {
+            "reg": "JA608A",
+            "lastFlightNo": "NH796",
+            "lastDest": "HND",
+            "lastDestName": "羽田",
+            "lastArrTime": "14:50",
+            "isEveningFinal": false,
+            "statusLabel": "運航中（現在→羽田）"
+          },
+          {
+            "reg": "JA610A",
+            "lastFlightNo": "NH614",
+            "lastDest": "HND",
+            "lastDestName": "羽田",
+            "lastArrTime": "17:15",
+            "isEveningFinal": false,
+            "statusLabel": "運航中（現在→羽田）"
+          },
+          {
+            "reg": "JA611A",
+            "lastFlightNo": "NH624",
+            "lastDest": "HND",
+            "lastDestName": "羽田",
+            "lastArrTime": "13:50",
+            "isEveningFinal": false,
+            "statusLabel": "運航中（現在→羽田）"
+          },
+          {
+            "reg": "JA612A",
+            "lastFlightNo": "NH25",
+            "lastDest": "CTS",
+            "lastDestName": "新千歳",
+            "lastArrTime": "15:25",
+            "isEveningFinal": false,
+            "statusLabel": "運航中（現在→新千歳）"
+          },
+          {
+            "reg": "JA614A",
+            "lastFlightNo": "NH261",
+            "lastDest": "FUK",
+            "lastDestName": "福岡",
+            "lastArrTime": "17:45",
+            "isEveningFinal": false,
+            "statusLabel": "運航中（現在→福岡）"
+          },
+          {
+            "reg": "JA615A",
+            "lastFlightNo": "NH565",
+            "lastDest": "KCZ",
+            "lastDestName": "KCZ",
+            "lastArrTime": "15:40",
+            "isEveningFinal": false,
+            "statusLabel": "運航中（現在→KCZ）"
+          },
+          {
+            "reg": "JA617A",
+            "lastFlightNo": "NH681",
+            "lastDest": "HIJ",
+            "lastDestName": "広島",
+            "lastArrTime": "16:30",
+            "isEveningFinal": false,
+            "statusLabel": "運航中（現在→広島）"
+          },
+          {
+            "reg": "JA618A",
+            "lastFlightNo": "NH679",
+            "lastDest": "HIJ",
+            "lastDestName": "広島",
+            "lastArrTime": "15:30",
+            "isEveningFinal": false,
+            "statusLabel": "運航中（現在→広島）"
+          }
+        ],
+        "summaryNote": "同型機(76P)フリート分析：ちいかわジェットは鹿児島泊予定（同空港の他76P: 0機）。本日稼働中の他76Pは 8機です。"
+      },
       "isRegionalNightStay": false,
       "confirmedFirstFlight": null,
       "plans": [
