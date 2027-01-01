@@ -1,12 +1,32 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, extname, join } from 'node:path';
 import BlogPost from '../../layouts/BlogPost.astro';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('blog', ({ data }) => !data.draft);
+	// Identical fallback photos recur across unrelated store announcements.
+	// Retain card thumbnails but do not present them as photos of a particular shop.
+	const fingerprints = new Map<string, string>();
+	const seen = new Set<string>();
+	const repeated = new Set<string>();
+	for (const post of posts) {
+		const opening = post.data.categories?.includes('新店・オープン') || /(?:^|-)open(?:-|$)/.test(post.id);
+		if (!opening || !post.data.heroImage || !post.filePath) continue;
+		const filename = join(dirname(post.filePath), 'hero' + extname(post.data.heroImage.src));
+		if (!existsSync(filename)) continue;
+		const key = createHash('sha256').update(readFileSync(filename)).digest('hex');
+		fingerprints.set(post.id, key);
+		if (seen.has(key)) repeated.add(key);
+		seen.add(key);
+	}
 	return posts.map((post) => ({
 		params: { slug: post.id },
-		props: post,
+		props: repeated.has(fingerprints.get(post.id) ?? '')
+			? { ...post, data: { ...post.data, heroImage: undefined } }
+			: post,
 	}));
 }
 type Props = CollectionEntry<'blog'>;
