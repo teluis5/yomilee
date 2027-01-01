@@ -72,10 +72,14 @@ const isBeforeFirstFlight =
 
 // 朝から未充当（A/B/C全外れ）時は、本日これからの現在地発 B767(76P) 予定便をODPTから抽出
 const AIRPORT_CODE_NAMES: Record<string, string> = {
-	HND: '東京(羽田)', ITM: '大阪(伊丹)', KIX: '大阪(関空)', CTS: '札幌(新千歳)',
-	FUK: '福岡', NGO: '名古屋(中部)', OKA: '沖縄(那覇)', HIJ: '広島', NGS: '長崎',
-	MYJ: '松山', KOJ: '鹿児島', KMJ: '熊本', TAK: '高松', OKJ: '岡山',
-	KMI: '宮崎', OIT: '大分', HKD: '函館', AKJ: '旭川', MMY: '宮古', ISG: '石垣',
+	HND: '東京(羽田)', NRT: '東京(成田)', ITM: '大阪(伊丹)', KIX: '大阪(関空)', UKB: '神戸',
+	CTS: '札幌(新千歳)', FUK: '福岡', NGO: '名古屋(中部)', OKA: '沖縄(那覇)', HIJ: '広島',
+	NGS: '長崎', MYJ: '松山', KOJ: '鹿児島', KMJ: '熊本', TAK: '高松', KCZ: '高知',
+	OKJ: '岡山', UBJ: '山口宇部', YGJ: '米子', TTJ: '鳥取', IWJ: '石見', TKS: '徳島',
+	KMI: '宮崎', OIT: '大分', HKD: '函館', AKJ: '旭川', MMB: '女満別', KUH: '釧路',
+	OBO: '帯広', WKJ: '稚内', SHB: '中標津', MMY: '宮古', ISG: '石垣', KMQ: '小松',
+	TOY: '富山', NTQ: '能登', HSG: '佐賀', SDJ: '仙台', AXT: '秋田', AOJ: '青森',
+	SYO: '庄内', HAC: '八丈島', FSZ: '静岡', ASJ: '奄美',
 };
 let laterToday76PFlights: Array<{ flightNo: string; depTime: string; arrTime: string; destName: string; depGate: string | null }> = [];
 if (allMorningPlansMissed && todayData?.dateStr) {
