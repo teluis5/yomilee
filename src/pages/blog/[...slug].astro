@@ -13,7 +13,8 @@ export async function getStaticPaths() {
 	const seen = new Set<string>();
 	const repeated = new Set<string>();
 	for (const post of posts) {
-		if (!post.id.includes('-open-') || !post.data.heroImage || !post.filePath) continue;
+		const opening = post.data.categories?.includes('新店・オープン') || /(?:^|-)open(?:-|$)/.test(post.id);
+		if (!opening || !post.data.heroImage || !post.filePath) continue;
 		const filename = join(dirname(post.filePath), 'hero' + extname(post.data.heroImage.src));
 		if (!existsSync(filename)) continue;
 		const key = createHash('sha256').update(readFileSync(filename)).digest('hex');
