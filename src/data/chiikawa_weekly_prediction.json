@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027年1月2日 18:00",
-  "updatedAtIso": "2027-01-02T09:00:20.331Z",
+  "updatedAt": "2027年1月2日 18:15",
+  "updatedAtIso": "2027-01-02T09:15:13.686Z",
   "aircraft": {
     "model": "ボーイング 767-300ER",
     "reg": "JA609A",
@@ -13,7 +13,7 @@
     "isAirborne": false,
     "nightStay": "東京(羽田) (100%)",
     "nightStayCode": "HND",
-    "isNightStayConfirmed": false,
+    "isNightStayConfirmed": true,
     "nightStayProbabilities": [
       {
         "airport": "東京(羽田)",
@@ -4538,7 +4538,7 @@
       },
       "currentAirport": "東京(羽田)",
       "nightStay": "東京(羽田) (100%)",
-      "isNightStayConfirmed": false,
+      "isNightStayConfirmed": true,
       "pendingNightStayNote": "現在 NH624 (鹿児島 ➔ 東京(羽田)) まで確定。ODPTリアルタイム76P枠とマルコフ遷移確率・実到着見込み時刻から、今夜の最終着陸地は 東京(羽田) 100% と推定されます。",
       "todayOutlook": "現在 NH624 (鹿児島 ➔ 東京(羽田)) まで確定。ODPTリアルタイム76P枠とマルコフ遷移確率・実到着見込み時刻から、今夜の最終着陸地は 東京(羽田) 100% と推定されます。",
       "nightStayProbabilities": [
@@ -4555,8 +4555,8 @@
           "stayCode": "HND",
           "rank": "本命 ◎",
           "probability": 100,
-          "title": "【今夜羽田泊シナリオ】米子 ➔ 羽田 ➔ 鹿児島 ➔ 羽田 ➔ 関空 ➔ 羽田(泊)",
-          "routeSummary": "米子 ➔ 羽田 ➔ 鹿児島 ➔ 羽田 ➔ 関空 ➔ 羽田(泊)",
+          "title": "【今夜羽田泊シナリオ】米子 ➔ 羽田 ➔ 鹿児島 ➔ 羽田(泊)",
+          "routeSummary": "米子 ➔ 羽田 ➔ 鹿児島 ➔ 羽田(泊)",
           "flights": [
             {
               "flightNo": "NH382",
@@ -4584,24 +4584,6 @@
               "time": "12:15発 - 13:50着",
               "tag": "運航完了",
               "step": "③ 第3便"
-            },
-            {
-              "flightNo": "NH95",
-              "orig": "HND",
-              "dest": "KIX",
-              "route": "東京(羽田) ➔ 大阪(関空)",
-              "time": "18:05発 - 19:30着",
-              "tag": "予想接続(76P)",
-              "step": "④ 第4便"
-            },
-            {
-              "flightNo": "NH98",
-              "orig": "KIX",
-              "dest": "HND",
-              "route": "大阪(関空) ➔ 東京(羽田)",
-              "time": "21:00発 - 22:15着",
-              "tag": "🌙羽田泊候補",
-              "step": "⑤ 第5便"
             }
           ]
         }
@@ -4798,40 +4780,6 @@
           "isLanded": true,
           "isLive": false,
           "isPredicted": false
-        },
-        {
-          "flightNo": "NH95",
-          "origCode": "HND",
-          "destCode": "KIX",
-          "route": "東京(羽田) ➔ 大阪(関空)",
-          "depTime": "18:05",
-          "arrTime": "19:30",
-          "time": "18:05発 - 19:30着 (予想)",
-          "status": "後続便候補",
-          "isPierLocked": false,
-          "pierLockReason": null,
-          "isLanded": false,
-          "isLive": false,
-          "isPredicted": true,
-          "depGate": "502",
-          "arrGate": null
-        },
-        {
-          "flightNo": "NH98",
-          "origCode": "KIX",
-          "destCode": "HND",
-          "route": "大阪(関空) ➔ 東京(羽田)",
-          "depTime": "21:00",
-          "arrTime": "22:15",
-          "time": "21:00発 - 22:15着 (予想)",
-          "status": "本命予想 (100%・羽田帰還候補)",
-          "isPierLocked": false,
-          "pierLockReason": null,
-          "isLanded": false,
-          "isLive": false,
-          "isPredicted": true,
-          "depGate": null,
-          "arrGate": "1,2,3"
         }
       ]
     },
@@ -4856,18 +4804,6 @@
           "modelObservedAt": "2027-01-02T08:30:12.966Z"
         },
         {
-          "flightNo": "NH243",
-          "orig": "HND",
-          "dest": "FUK",
-          "route": "東京(羽田) ➔ 福岡",
-          "depTime": "08:30",
-          "arrTime": "10:30",
-          "depGate": "62",
-          "model": "76P",
-          "modelSource": "ANA運航状況",
-          "modelObservedAt": "2027-01-02T08:30:12.861Z"
-        },
-        {
           "flightNo": "NH561",
           "orig": "HND",
           "dest": "KCZ",
@@ -4878,6 +4814,18 @@
           "model": "76P",
           "modelSource": "ANA運航状況",
           "modelObservedAt": "2027-01-02T08:30:13.000Z"
+        },
+        {
+          "flightNo": "NH243",
+          "orig": "HND",
+          "dest": "FUK",
+          "route": "東京(羽田) ➔ 福岡",
+          "depTime": "08:30",
+          "arrTime": "10:30",
+          "depGate": "62",
+          "model": "76P",
+          "modelSource": "ANA運航状況",
+          "modelObservedAt": "2027-01-02T08:30:12.861Z"
         },
         {
           "flightNo": "NH621",
@@ -4904,183 +4852,13 @@
           "modelObservedAt": "2027-01-02T08:30:12.861Z"
         }
       ],
-      "statusLabel": "明日（今夜の宿泊地確率に連動した3大シナリオ予測）",
+      "statusLabel": "明日（ナイトステイ確定・マルコフ連鎖予測）",
       "expectedStart": "羽田発 (NH561)",
-      "isNightStayConfirmed": false,
+      "isNightStayConfirmed": true,
       "pendingNightStayNote": "現在 NH624 (鹿児島 ➔ 東京(羽田)) まで確定。ODPTリアルタイム76P枠とマルコフ遷移確率・実到着見込み時刻から、今夜の最終着陸地は 東京(羽田) 100% と推定されます。",
       "idleResumeNote": null,
       "idleResumeAnalysis": null,
-      "peerFleetAnalysis": {
-        "mode": "normal_day",
-        "dateStr": "2027-01-02",
-        "tomorrowDateStr": "2027-01-03",
-        "myNightStay": "HND",
-        "myLastFlightNo": "NH624",
-        "activePeerCount": 9,
-        "inactivePeerCount": 0,
-        "estimatedPeerHndStays": 3,
-        "confirmedPeerHndStays": 1,
-        "totalHndStaysInclSelf": 4,
-        "hasEveningConfirmation": false,
-        "tomorrowMorningHndDemand": 5,
-        "tomorrowMorningFlights": [
-          {
-            "flightNo": "NH15",
-            "depTime": "08:15",
-            "dest": "ITM",
-            "destName": "伊丹"
-          },
-          {
-            "flightNo": "NH561",
-            "depTime": "08:15",
-            "dest": "KCZ",
-            "destName": "KCZ"
-          },
-          {
-            "flightNo": "NH243",
-            "depTime": "08:30",
-            "dest": "FUK",
-            "destName": "福岡"
-          },
-          {
-            "flightNo": "NH245",
-            "depTime": "08:55",
-            "dest": "FUK",
-            "destName": "福岡"
-          },
-          {
-            "flightNo": "NH621",
-            "depTime": "09:25",
-            "dest": "KOJ",
-            "destName": "鹿児島"
-          }
-        ],
-        "balanceLabel": "羽田機体不足（羽田泊計4機 ＜ 明朝5枠）",
-        "standbyRiskLevel": "low",
-        "standbyRiskLabel": "稼働濃厚（枠に対して機体タイト）",
-        "probabilitySmoothingAlpha": 0.92,
-        "empiricalRepeatStats": {
-          "totalHndStarts": 192,
-          "samplePairs": 169,
-          "expectedRandomRepeatPct": 11.1,
-          "actualRepeatPct": 24.9,
-          "empiricalRatio": 2.247,
-          "repeatMultiplier": 1.08,
-          "recentTargetFirstFlights": [
-            {
-              "date": "2026-12-21",
-              "fn": "NH603"
-            },
-            {
-              "date": "2026-12-25",
-              "fn": "NH15"
-            },
-            {
-              "date": "2026-12-27",
-              "fn": "NH243"
-            },
-            {
-              "date": "2026-12-29",
-              "fn": "NH13"
-            },
-            {
-              "date": "2026-12-31",
-              "fn": "NH15"
-            }
-          ]
-        },
-        "peerCompetitionMultipliers": {
-          "NH15": 1.08,
-          "NH561": 1,
-          "NH243": 1,
-          "NH245": 1,
-          "NH621": 1
-        },
-        "peerSummaries": [
-          {
-            "reg": "JA608A",
-            "lastFlightNo": "NH612",
-            "lastDest": "HND",
-            "lastDestName": "羽田",
-            "lastArrTime": "14:40",
-            "isEveningFinal": false,
-            "statusLabel": "運航中（現在→羽田）"
-          },
-          {
-            "reg": "JA610A",
-            "lastFlightNo": "NH614",
-            "lastDest": "HND",
-            "lastDestName": "羽田",
-            "lastArrTime": "17:15",
-            "isEveningFinal": false,
-            "statusLabel": "運航中（現在→羽田）"
-          },
-          {
-            "reg": "JA611A",
-            "lastFlightNo": "NH681",
-            "lastDest": "HIJ",
-            "lastDestName": "広島",
-            "lastArrTime": "16:30",
-            "isEveningFinal": false,
-            "statusLabel": "運航中（現在→広島）"
-          },
-          {
-            "reg": "JA612A",
-            "lastFlightNo": "NH84",
-            "lastDest": "HND",
-            "lastDestName": "羽田",
-            "lastArrTime": "16:15",
-            "isEveningFinal": false,
-            "statusLabel": "運航中（現在→羽田）"
-          },
-          {
-            "reg": "JA614A",
-            "lastFlightNo": "NH261",
-            "lastDest": "FUK",
-            "lastDestName": "福岡",
-            "lastArrTime": "17:45",
-            "isEveningFinal": false,
-            "statusLabel": "運航中（現在→福岡）"
-          },
-          {
-            "reg": "JA615A",
-            "lastFlightNo": "NH680",
-            "lastDest": "HND",
-            "lastDestName": "羽田",
-            "lastArrTime": "17:40",
-            "isEveningFinal": false,
-            "statusLabel": "運航中（現在→羽田）"
-          },
-          {
-            "reg": "JA616A",
-            "lastFlightNo": "NH697",
-            "lastDest": "UBJ",
-            "lastDestName": "UBJ",
-            "lastArrTime": "17:45",
-            "isEveningFinal": false,
-            "statusLabel": "運航中（現在→UBJ）"
-          },
-          {
-            "reg": "JA617A",
-            "lastFlightNo": "NH568",
-            "lastDest": "HND",
-            "lastDestName": "羽田",
-            "lastArrTime": "17:40",
-            "isEveningFinal": false,
-            "statusLabel": "運航中（現在→羽田）"
-          },
-          {
-            "reg": "JA618A",
-            "lastFlightNo": "NH34",
-            "lastDest": "HND",
-            "lastDestName": "羽田",
-            "lastArrTime": "18:05",
-            "isEveningFinal": true,
-            "statusLabel": "羽田泊確定"
-          }
-        ],
-        "summaryNote": "同型機(76P)フリート分析：本日稼働中の他機体 9機 / 今夜羽田泊はちいかわジェット含め計 4機見込（他3機）に対し、明朝羽田発76Pは 5枠（08:15 NH15・08:15 NH561・08:30 NH243・08:55 NH245・09:25 NH621）。羽田機体不足（羽田泊計4機 ＜ 明朝5枠）のため「稼働濃厚（枠に対して機体タイト）」。"
-      },
+      "peerFleetAnalysis": null,
       "isRegionalNightStay": false,
       "confirmedFirstFlight": null,
       "plans": [
@@ -5090,7 +4868,7 @@
           "stayCode": "HND",
           "startAirportCode": "HND",
           "rank": "本命 ◎",
-          "probability": 60,
+          "probability": 63,
           "title": "【前夜羽田泊(NH561始発)】羽田 ➔ 高知 ➔ 羽田 ➔ 宮崎 ➔ 羽田 ➔ 福岡 ➔ 羽田(泊)",
           "routeSummary": "羽田 ➔ 高知 ➔ 羽田 ➔ 宮崎 ➔ 羽田 ➔ 福岡 ➔ 羽田(泊)",
           "airports": [
@@ -5200,7 +4978,7 @@
           "stayCode": "NGO",
           "startAirportCode": "HND",
           "rank": "有力 ◯",
-          "probability": 21,
+          "probability": 20,
           "title": "【前夜羽田泊(NH243始発)】羽田 ➔ 福岡 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
           "routeSummary": "羽田 ➔ 福岡 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
           "airports": [
@@ -5297,7 +5075,7 @@
           "stayCode": "NGS",
           "startAirportCode": "HND",
           "rank": "対抗 ▲",
-          "probability": 19,
+          "probability": 17,
           "title": "【前夜羽田泊(NH15始発)】羽田 ➔ 伊丹 ➔ 新千歳 ➔ 伊丹 ➔ 羽田 ➔ 長崎(泊)",
           "routeSummary": "羽田 ➔ 伊丹 ➔ 新千歳 ➔ 伊丹 ➔ 羽田 ➔ 長崎(泊)",
           "airports": [
@@ -5393,42 +5171,42 @@
           "flightNo": "NH561",
           "route": "東京(羽田) ➔ 高知",
           "time": "08:15発 - 09:45着",
-          "confidence": "60%",
+          "confidence": "63%",
           "reason": "今夜の最有力駐機先(羽田)からの朝一始発便"
         },
         {
           "flightNo": "NH564",
           "route": "高知 ➔ 東京(羽田)",
           "time": "10:25発 - 11:40着",
-          "confidence": "60%",
+          "confidence": "63%",
           "reason": "マルコフ遷移・ODPTダイヤ連動便"
         },
         {
           "flightNo": "NH609",
           "route": "東京(羽田) ➔ 宮崎",
           "time": "13:05発 - 14:55着",
-          "confidence": "60%",
+          "confidence": "63%",
           "reason": "マルコフ遷移・ODPTダイヤ連動便"
         },
         {
           "flightNo": "NH614",
           "route": "宮崎 ➔ 東京(羽田)",
           "time": "15:40発 - 17:15着",
-          "confidence": "60%",
+          "confidence": "63%",
           "reason": "マルコフ遷移・ODPTダイヤ連動便"
         },
         {
           "flightNo": "NH267",
           "route": "東京(羽田) ➔ 福岡",
           "time": "18:00発 - 20:00着",
-          "confidence": "60%",
+          "confidence": "63%",
           "reason": "マルコフ遷移・ODPTダイヤ連動便"
         },
         {
           "flightNo": "NH272",
           "route": "福岡 ➔ 東京(羽田)",
           "time": "20:50発 - 22:25着",
-          "confidence": "60%",
+          "confidence": "63%",
           "reason": "マルコフ遷移・ODPTダイヤ連動便"
         }
       ]
