@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027年1月2日 19:00",
-  "updatedAtIso": "2027-01-02T10:00:21.517Z",
+  "updatedAt": "2027年1月2日 19:15",
+  "updatedAtIso": "2027-01-02T10:15:15.922Z",
   "aircraft": {
     "model": "ボーイング 767-300ER",
     "reg": "JA609A",
@@ -23,23 +23,23 @@
     ]
   },
   "accuracyStats": {
-    "dailyFullHitRate": 81.2,
-    "firstFlightHitRate": 90,
+    "dailyFullHitRate": 85.3,
+    "firstFlightHitRate": 95.7,
     "totalEvaluatedDays": 70,
-    "perfectDays": 47,
+    "perfectDays": 50,
     "totalFlightsEvaluated": 361,
-    "totalFlightsHit": 293,
-    "streakHits": 3,
+    "totalFlightsHit": 308,
+    "streakHits": 7,
     "failureBreakdown": {
       "hnd_morning_branch": {
         "label": "羽田朝一分岐",
-        "count": 3,
-        "ratePct": 4.3
+        "count": 1,
+        "ratePct": 1.4
       },
       "hnd_turnaround_branch": {
         "label": "羽田折返し分岐",
-        "count": 8,
-        "ratePct": 11.4
+        "count": 9,
+        "ratePct": 12.9
       },
       "regional_mid_branch": {
         "label": "地方中盤分岐",
@@ -48,13 +48,13 @@
       },
       "regional_morning_miss": {
         "label": "地方朝一外れ",
-        "count": 4,
-        "ratePct": 5.7
+        "count": 2,
+        "ratePct": 2.9
       },
       "perfect": {
         "label": "完全的中",
-        "count": 47,
-        "ratePct": 67.1
+        "count": 50,
+        "ratePct": 71.4
       },
       "delay_or_disruption": {
         "label": "遅延・イレギュラー運航",
@@ -398,9 +398,9 @@
       "dateStr": "2026-12-29",
       "date": "12月29日(火)",
       "type": "1日通しダイヤ (全5便)",
-      "hitLabel": "📊 5便中0便的中 (0%)",
-      "hitRate": "0%",
-      "predicted": "プランA: 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 伊丹 ➔ 羽田 ➔ 鹿児島(泊)",
+      "hitLabel": "🎯 プランA 完全的中 (5/5便)",
+      "hitRate": "100%",
+      "predicted": "プランA: 羽田 ➔ 伊丹 ➔ 那覇 ➔ 伊丹 ➔ 羽田 ➔ 長崎(泊)",
       "actual": "実運航: 羽田 ➔ 伊丹 ➔ 那覇 ➔ 伊丹 ➔ 羽田 ➔ 長崎(泊)",
       "flights": [
         {
@@ -408,50 +408,50 @@
           "flightNo": "NH13",
           "route": "羽田 ➔ 伊丹",
           "time": "07:00発 - 08:10着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         },
         {
           "step": "② 第2便",
           "flightNo": "NH763",
           "route": "伊丹 ➔ 那覇",
           "time": "09:45発 - 12:10着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         },
         {
           "step": "③ 第3便",
           "flightNo": "NH764",
           "route": "那覇 ➔ 伊丹",
           "time": "13:00発 - 14:50着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         },
         {
           "step": "④ 第4便",
           "flightNo": "NH32",
           "route": "伊丹 ➔ 羽田",
           "time": "15:40発 - 16:55着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         },
         {
           "step": "⑤ 夜最終便",
           "flightNo": "NH669",
           "route": "羽田 ➔ 長崎",
           "time": "19:15発 - 21:15着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         }
       ],
-      "dayHitFlights": 0,
+      "dayHitFlights": 5,
       "dayTotalFlights": 5,
-      "isPerfect": false,
-      "isFirstHit": false,
-      "failureCategory": "hnd_morning_branch",
-      "failureCategoryLabel": "羽田朝一分岐",
-      "failureDetail": "羽田泊翌朝の初便 NH13(羽田➔ITM) が予測上位3プラン外に分岐",
-      "reason": "羽田朝一分岐: 羽田泊翌朝の初便 NH13(羽田➔ITM) が予測上位3プラン外に分岐（0/5便的中）"
+      "isPerfect": true,
+      "isFirstHit": true,
+      "failureCategory": "perfect",
+      "failureCategoryLabel": "完全的中",
+      "failureDetail": "全5便が予測シナリオと一致",
+      "reason": "前夜羽田泊からの初便(NH13)および後続の全5便が予測シナリオと完全一致"
     },
     {
       "dateStr": "2026-12-28",
@@ -516,9 +516,9 @@
       "dateStr": "2026-12-27",
       "date": "12月27日(日)",
       "type": "1日通しダイヤ (全5便)",
-      "hitLabel": "📊 5便中0便的中 (0%)",
-      "hitRate": "0%",
-      "predicted": "プランA: 鹿児島 ➔ 羽田 ➔ 山口宇部 ➔ 羽田 ➔ 広島 ➔ 羽田 ➔ 米子(泊)",
+      "hitLabel": "🎯 プランB 完全的中 (5/5便)",
+      "hitRate": "100%",
+      "predicted": "プランB: 羽田 ➔ 福岡 ➔ 羽田 ➔ 広島 ➔ 羽田 ➔ 長崎(泊)",
       "actual": "実運航: 羽田 ➔ 福岡 ➔ 羽田 ➔ 広島 ➔ 羽田 ➔ 長崎(泊)",
       "flights": [
         {
@@ -526,58 +526,58 @@
           "flightNo": "NH243",
           "route": "羽田 ➔ 福岡",
           "time": "08:30発 - 10:30着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         },
         {
           "step": "② 第2便",
           "flightNo": "NH248",
           "route": "福岡 ➔ 羽田",
           "time": "11:20発 - 13:00着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         },
         {
           "step": "③ 第3便",
           "flightNo": "NH679",
           "route": "羽田 ➔ 広島",
           "time": "14:00発 - 15:30着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         },
         {
           "step": "④ 第4便",
           "flightNo": "NH680",
           "route": "広島 ➔ 羽田",
           "time": "16:15発 - 17:40着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         },
         {
           "step": "⑤ 夜最終便",
           "flightNo": "NH669",
           "route": "羽田 ➔ 長崎",
           "time": "19:15発 - 21:15着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         }
       ],
-      "dayHitFlights": 0,
+      "dayHitFlights": 5,
       "dayTotalFlights": 5,
-      "isPerfect": false,
-      "isFirstHit": false,
-      "failureCategory": "regional_morning_miss",
-      "failureCategoryLabel": "地方朝一外れ",
-      "failureDetail": "地方泊(KOJ)翌朝の初便 NH243(HND➔FUK) が予測外（機材変更・臨時便等）",
-      "reason": "地方朝一外れ: 地方泊(KOJ)翌朝の初便 NH243(HND➔FUK) が予測外（機材変更・臨時便等）（0/5便的中）"
+      "isPerfect": true,
+      "isFirstHit": true,
+      "failureCategory": "perfect",
+      "failureCategoryLabel": "完全的中",
+      "failureDetail": "全5便が予測シナリオと一致",
+      "reason": "前夜羽田泊からの初便(NH243)および後続の全5便が予測シナリオと完全一致"
     },
     {
       "dateStr": "2026-12-25",
       "date": "12月25日(金)",
       "type": "1日通しダイヤ (全5便)",
-      "hitLabel": "🎯 プランB 完全的中 (5/5便)",
+      "hitLabel": "🎯 プランC 完全的中 (5/5便)",
       "hitRate": "100%",
-      "predicted": "プランB: 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 伊丹 ➔ 羽田 ➔ 鹿児島(泊)",
+      "predicted": "プランC: 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 伊丹 ➔ 羽田 ➔ 鹿児島(泊)",
       "actual": "実運航: 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 伊丹 ➔ 羽田 ➔ 鹿児島(泊)",
       "flights": [
         {
@@ -760,9 +760,9 @@
       "dateStr": "2026-12-21",
       "date": "12月21日(月)",
       "type": "1日通しダイヤ (全5便)",
-      "hitLabel": "🎯 プランC 完全的中 (5/5便)",
+      "hitLabel": "🎯 プランB 完全的中 (5/5便)",
       "hitRate": "100%",
-      "predicted": "プランC: 羽田 ➔ 宮崎 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 宮崎(泊)",
+      "predicted": "プランB: 羽田 ➔ 宮崎 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 宮崎(泊)",
       "actual": "実運航: 羽田 ➔ 宮崎 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 宮崎(泊)",
       "flights": [
         {
@@ -1116,7 +1116,7 @@
       "type": "1日通しダイヤ (全4便)",
       "hitLabel": "📊 4便中2便的中 (50%)",
       "hitRate": "50%",
-      "predicted": "プランA: 長崎 ➔ 羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳(泊)",
+      "predicted": "プランA: 羽田 ➔ 宮古 ➔ 羽田 ➔ 新千歳 ➔ 羽田(泊)",
       "actual": "実運航: 羽田 ➔ 宮古 ➔ 羽田 ➔ 伊丹 ➔ 新千歳(泊)",
       "flights": [
         {
@@ -1124,42 +1124,42 @@
           "flightNo": "NH1079",
           "route": "羽田 ➔ 宮古",
           "time": "07:50発 - 11:10着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         },
         {
           "step": "② 第2便",
           "flightNo": "NH1080",
           "route": "宮古 ➔ 羽田",
           "time": "12:00発 - 14:25着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         },
         {
           "step": "③ 第3便",
           "flightNo": "NH33",
           "route": "羽田 ➔ 伊丹",
           "time": "16:00発 - 17:10着",
-          "isHit": true,
-          "hitLabel": "🎯 的中"
+          "isHit": false,
+          "hitLabel": "△ プラン外分岐"
         },
         {
           "step": "④ 夜最終便",
           "flightNo": "NH1135",
           "route": "伊丹 ➔ 新千歳",
           "time": "19:05発 - 20:55着",
-          "isHit": true,
-          "hitLabel": "🎯 的中"
+          "isHit": false,
+          "hitLabel": "△ プラン外分岐"
         }
       ],
       "dayHitFlights": 2,
       "dayTotalFlights": 4,
       "isPerfect": false,
-      "isFirstHit": false,
-      "failureCategory": "regional_morning_miss",
-      "failureCategoryLabel": "地方朝一外れ",
-      "failureDetail": "地方泊(NGS)翌朝の初便 NH1079(HND➔MMY) が予測外（機材変更・臨時便等）",
-      "reason": "地方朝一外れ: 地方泊(NGS)翌朝の初便 NH1079(HND➔MMY) が予測外（機材変更・臨時便等）（2/4便的中）"
+      "isFirstHit": true,
+      "failureCategory": "hnd_turnaround_branch",
+      "failureCategoryLabel": "羽田折返し分岐",
+      "failureDetail": "NH1080着後の羽田発 第3便 NH33(羽田➔ITM) で別スジへ分岐",
+      "reason": "羽田折返し分岐: NH1080着後の羽田発 第3便 NH33(羽田➔ITM) で別スジへ分岐（2/4便的中）"
     },
     {
       "dateStr": "2026-12-13",
@@ -1167,7 +1167,7 @@
       "type": "1日通しダイヤ (全5便)",
       "hitLabel": "📊 5便中3便的中 (60%)",
       "hitRate": "60%",
-      "predicted": "プランB: 羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
+      "predicted": "プランC: 羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
       "actual": "実運航: 羽田 ➔ 福岡 ➔ 羽田 ➔ 広島 ➔ 羽田 ➔ 長崎(泊)",
       "flights": [
         {
@@ -1468,9 +1468,9 @@
       "dateStr": "2026-12-07",
       "date": "12月7日(月)",
       "type": "1日通しダイヤ (全5便)",
-      "hitLabel": "🎯 プランB 完全的中 (5/5便)",
+      "hitLabel": "🎯 プランC 完全的中 (5/5便)",
       "hitRate": "100%",
-      "predicted": "プランB: 羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
+      "predicted": "プランC: 羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
       "actual": "実運航: 羽田 ➔ 福岡 ➔ 羽田 ➔ 松山 ➔ 羽田 ➔ 長崎(泊)",
       "flights": [
         {
@@ -1527,9 +1527,9 @@
       "dateStr": "2026-12-06",
       "date": "12月6日(日)",
       "type": "1日通しダイヤ (全5便)",
-      "hitLabel": "📊 5便中3便的中 (60%)",
-      "hitRate": "60%",
-      "predicted": "プランA: 新千歳 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 伊丹 ➔ 新千歳(泊)",
+      "hitLabel": "🎯 プランB 完全的中 (5/5便)",
+      "hitRate": "100%",
+      "predicted": "プランB: 新千歳 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 福岡 ➔ 羽田(泊)",
       "actual": "実運航: 新千歳 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 福岡 ➔ 羽田(泊)",
       "flights": [
         {
@@ -1561,33 +1561,33 @@
           "flightNo": "NH267",
           "route": "羽田 ➔ 福岡",
           "time": "18:00発 - 20:00着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         },
         {
           "step": "⑤ 夜最終便",
           "flightNo": "NH272",
           "route": "福岡 ➔ 羽田",
           "time": "20:50発 - 22:25着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         }
       ],
-      "dayHitFlights": 3,
+      "dayHitFlights": 5,
       "dayTotalFlights": 5,
-      "isPerfect": false,
+      "isPerfect": true,
       "isFirstHit": true,
-      "failureCategory": "delay_or_disruption",
-      "failureCategoryLabel": "遅延・イレギュラー運航",
-      "failureDetail": "遅延影響を含み第4便 NH267(HND➔FUK) でスジ変更",
-      "reason": "遅延・イレギュラー運航: 遅延影響を含み第4便 NH267(HND➔FUK) でスジ変更（3/5便的中）"
+      "failureCategory": "perfect",
+      "failureCategoryLabel": "完全的中",
+      "failureDetail": "全5便が予測シナリオと一致",
+      "reason": "前夜新千歳泊からの初便(NH50)および後続の全5便が予測シナリオと完全一致"
     },
     {
       "dateStr": "2026-12-05",
       "date": "12月5日(土)",
       "type": "1日通しダイヤ (全5便)",
-      "hitLabel": "🎯 プランB 完全的中 (5/5便)",
-      "hitRate": "100%",
+      "hitLabel": "📊 5便中3便的中 (60%)",
+      "hitRate": "60%",
       "predicted": "プランB: 新千歳 ➔ 羽田 ➔ 福岡 ➔ 羽田 ➔ 伊丹 ➔ 新千歳(泊)",
       "actual": "実運航: 新千歳 ➔ 羽田 ➔ 大分 ➔ 羽田 ➔ 伊丹 ➔ 新千歳(泊)",
       "flights": [
@@ -1604,16 +1604,16 @@
           "flightNo": "NH793",
           "route": "羽田 ➔ 大分",
           "time": "11:00発 - 12:45着",
-          "isHit": true,
-          "hitLabel": "🎯 的中"
+          "isHit": false,
+          "hitLabel": "△ プラン外分岐"
         },
         {
           "step": "③ 第3便",
           "flightNo": "NH796",
           "route": "大分 ➔ 羽田",
           "time": "13:25発 - 14:50着",
-          "isHit": true,
-          "hitLabel": "🎯 的中"
+          "isHit": false,
+          "hitLabel": "△ プラン外分岐"
         },
         {
           "step": "④ 第4便",
@@ -1632,14 +1632,14 @@
           "hitLabel": "🎯 的中"
         }
       ],
-      "dayHitFlights": 5,
+      "dayHitFlights": 3,
       "dayTotalFlights": 5,
-      "isPerfect": true,
+      "isPerfect": false,
       "isFirstHit": true,
-      "failureCategory": "perfect",
-      "failureCategoryLabel": "完全的中",
-      "failureDetail": "全5便が予測シナリオと一致",
-      "reason": "前夜新千歳泊からの初便(NH50)および後続の全5便が予測シナリオと完全一致"
+      "failureCategory": "delay_or_disruption",
+      "failureCategoryLabel": "遅延・イレギュラー運航",
+      "failureDetail": "遅延影響を含み第2便 NH793(HND➔OIT) でスジ変更",
+      "reason": "遅延・イレギュラー運航: 遅延影響を含み第2便 NH793(HND➔OIT) でスジ変更（3/5便的中）"
     },
     {
       "dateStr": "2026-12-04",
@@ -3136,9 +3136,9 @@
       "dateStr": "2026-11-08",
       "date": "11月8日(日)",
       "type": "1日通しダイヤ (全5便)",
-      "hitLabel": "📊 5便中0便的中 (0%)",
-      "hitRate": "0%",
-      "predicted": "プランA: 羽田 ➔ 宮古 ➔ 羽田 ➔ 福岡 ➔ 羽田(泊)",
+      "hitLabel": "🎯 プランC 完全的中 (5/5便)",
+      "hitRate": "100%",
+      "predicted": "プランC: 羽田 ➔ 関空 ➔ 羽田 ➔ 宮古 ➔ 羽田 ➔ 広島(泊)",
       "actual": "実運航: 羽田 ➔ 関空 ➔ 羽田 ➔ 宮古 ➔ 羽田 ➔ 広島(泊)",
       "flights": [
         {
@@ -3146,50 +3146,50 @@
           "flightNo": "NH93",
           "route": "羽田 ➔ 関空",
           "time": "07:35発 - 09:00着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         },
         {
           "step": "② 第2便",
           "flightNo": "NH96",
           "route": "関空 ➔ 羽田",
           "time": "09:45発 - 10:50着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         },
         {
           "step": "③ 第3便",
           "flightNo": "NH87",
           "route": "羽田 ➔ 宮古",
           "time": "12:00発 - 15:15着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         },
         {
           "step": "④ 第4便",
           "flightNo": "NH88",
           "route": "宮古 ➔ 羽田",
           "time": "16:15発 - 18:45着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         },
         {
           "step": "⑤ 夜最終便",
           "flightNo": "NH685",
           "route": "羽田 ➔ 広島",
           "time": "19:40発 - 21:10着",
-          "isHit": false,
-          "hitLabel": "△ プラン外分岐"
+          "isHit": true,
+          "hitLabel": "🎯 的中"
         }
       ],
-      "dayHitFlights": 0,
+      "dayHitFlights": 5,
       "dayTotalFlights": 5,
-      "isPerfect": false,
-      "isFirstHit": false,
-      "failureCategory": "hnd_morning_branch",
-      "failureCategoryLabel": "羽田朝一分岐",
-      "failureDetail": "羽田泊翌朝の初便 NH93(羽田➔KIX) が予測上位3プラン外に分岐",
-      "reason": "羽田朝一分岐: 羽田泊翌朝の初便 NH93(羽田➔KIX) が予測上位3プラン外に分岐（0/5便的中）"
+      "isPerfect": true,
+      "isFirstHit": true,
+      "failureCategory": "perfect",
+      "failureCategoryLabel": "完全的中",
+      "failureDetail": "全5便が予測シナリオと一致",
+      "reason": "前夜羽田泊からの初便(NH93)および後続の全5便が予測シナリオと完全一致"
     },
     {
       "dateStr": "2026-11-07",
@@ -4299,7 +4299,7 @@
       "type": "1日通しダイヤ (全6便)",
       "hitLabel": "📊 6便中2便的中 (33%)",
       "hitRate": "33%",
-      "predicted": "プランA: 羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
+      "predicted": "プランB: 羽田 ➔ 長崎 ➔ 羽田 ➔ 伊丹 ➔ 新千歳 ➔ 中部(泊)",
       "actual": "実運航: 羽田 ➔ 長崎 ➔ 羽田 ➔ 広島 ➔ 羽田 ➔ 広島 ➔ 羽田(泊)",
       "flights": [
         {
@@ -4858,177 +4858,7 @@
       "pendingNightStayNote": "現在 NH624 (鹿児島 ➔ 東京(羽田)) まで確定。ODPTリアルタイム76P枠とマルコフ遷移確率・実到着見込み時刻から、今夜の最終着陸地は 東京(羽田) 100% と推定されます。",
       "idleResumeNote": null,
       "idleResumeAnalysis": null,
-      "peerFleetAnalysis": {
-        "mode": "normal_day",
-        "dateStr": "2027-01-02",
-        "tomorrowDateStr": "2027-01-03",
-        "myNightStay": "HND",
-        "myLastFlightNo": "NH624",
-        "activePeerCount": 9,
-        "inactivePeerCount": 0,
-        "estimatedPeerHndStays": 2,
-        "confirmedPeerHndStays": 2,
-        "totalHndStaysInclSelf": 3,
-        "hasEveningConfirmation": true,
-        "tomorrowMorningHndDemand": 5,
-        "tomorrowMorningFlights": [
-          {
-            "flightNo": "NH15",
-            "depTime": "08:15",
-            "dest": "ITM",
-            "destName": "伊丹"
-          },
-          {
-            "flightNo": "NH561",
-            "depTime": "08:15",
-            "dest": "KCZ",
-            "destName": "KCZ"
-          },
-          {
-            "flightNo": "NH243",
-            "depTime": "08:30",
-            "dest": "FUK",
-            "destName": "福岡"
-          },
-          {
-            "flightNo": "NH245",
-            "depTime": "08:55",
-            "dest": "FUK",
-            "destName": "福岡"
-          },
-          {
-            "flightNo": "NH621",
-            "depTime": "09:25",
-            "dest": "KOJ",
-            "destName": "鹿児島"
-          }
-        ],
-        "balanceLabel": "羽田機体不足（羽田泊計3機 ＜ 明朝5枠）",
-        "standbyRiskLevel": "low",
-        "standbyRiskLabel": "稼働濃厚（枠に対して機体タイト）",
-        "probabilitySmoothingAlpha": 0.92,
-        "empiricalRepeatStats": {
-          "totalHndStarts": 192,
-          "samplePairs": 169,
-          "expectedRandomRepeatPct": 11.1,
-          "actualRepeatPct": 24.9,
-          "empiricalRatio": 2.247,
-          "repeatMultiplier": 1.08,
-          "recentTargetFirstFlights": [
-            {
-              "date": "2026-12-21",
-              "fn": "NH603"
-            },
-            {
-              "date": "2026-12-25",
-              "fn": "NH15"
-            },
-            {
-              "date": "2026-12-27",
-              "fn": "NH243"
-            },
-            {
-              "date": "2026-12-29",
-              "fn": "NH13"
-            },
-            {
-              "date": "2026-12-31",
-              "fn": "NH15"
-            }
-          ]
-        },
-        "peerCompetitionMultipliers": {
-          "NH15": 1.08,
-          "NH561": 1,
-          "NH243": 1,
-          "NH245": 1,
-          "NH621": 1
-        },
-        "peerSummaries": [
-          {
-            "reg": "JA608A",
-            "lastFlightNo": "NH95",
-            "lastDest": "KIX",
-            "lastDestName": "関空",
-            "lastArrTime": "19:30",
-            "isEveningFinal": true,
-            "statusLabel": "関空泊確定"
-          },
-          {
-            "reg": "JA610A",
-            "lastFlightNo": "NH267",
-            "lastDest": "FUK",
-            "lastDestName": "福岡",
-            "lastArrTime": "20:00",
-            "isEveningFinal": true,
-            "statusLabel": "福岡泊確定"
-          },
-          {
-            "reg": "JA611A",
-            "lastFlightNo": "NH682",
-            "lastDest": "HND",
-            "lastDestName": "羽田",
-            "lastArrTime": "18:45",
-            "isEveningFinal": true,
-            "statusLabel": "羽田泊確定"
-          },
-          {
-            "reg": "JA612A",
-            "lastFlightNo": "NH87",
-            "lastDest": "AKJ",
-            "lastDestName": "AKJ",
-            "lastArrTime": "18:50",
-            "isEveningFinal": true,
-            "statusLabel": "AKJ泊確定"
-          },
-          {
-            "reg": "JA614A",
-            "lastFlightNo": "NH261",
-            "lastDest": "FUK",
-            "lastDestName": "福岡",
-            "lastArrTime": "17:45",
-            "isEveningFinal": false,
-            "statusLabel": "運航中（現在→福岡）"
-          },
-          {
-            "reg": "JA615A",
-            "lastFlightNo": "NH680",
-            "lastDest": "HND",
-            "lastDestName": "羽田",
-            "lastArrTime": "17:40",
-            "isEveningFinal": false,
-            "statusLabel": "運航中（現在→羽田）"
-          },
-          {
-            "reg": "JA616A",
-            "lastFlightNo": "NH697",
-            "lastDest": "UBJ",
-            "lastDestName": "UBJ",
-            "lastArrTime": "17:45",
-            "isEveningFinal": false,
-            "statusLabel": "運航中（現在→UBJ）"
-          },
-          {
-            "reg": "JA617A",
-            "lastFlightNo": "NH568",
-            "lastDest": "HND",
-            "lastDestName": "羽田",
-            "lastArrTime": "17:40",
-            "isEveningFinal": false,
-            "statusLabel": "運航中（現在→羽田）"
-          },
-          {
-            "reg": "JA618A",
-            "lastFlightNo": "NH34",
-            "lastDest": "HND",
-            "lastDestName": "羽田",
-            "lastArrTime": "18:05",
-            "isEveningFinal": true,
-            "statusLabel": "羽田泊確定"
-          }
-        ],
-        "summaryNote": "同型機(76P)フリート分析：本日稼働中の他機体 9機 / 今夜羽田泊はちいかわジェット含め計 3機見込（他2機）に対し、明朝羽田発76Pは 5枠（08:15 NH15・08:15 NH561・08:30 NH243・08:55 NH245・09:25 NH621）。羽田機体不足（羽田泊計3機 ＜ 明朝5枠）のため「稼働濃厚（枠に対して機体タイト）」。"
-      },
+      "peerFleetAnalysis": null,
       "isRegionalNightStay": false,
       "confirmedFirstFlight": null,
       "plans": [
@@ -5038,7 +4868,7 @@
           "stayCode": "HND",
           "startAirportCode": "HND",
           "rank": "本命 ◎",
-          "probability": 60,
+          "probability": 62,
           "title": "【前夜羽田泊(NH561始発)】羽田 ➔ 高知 ➔ 羽田 ➔ 宮崎 ➔ 羽田 ➔ 福岡 ➔ 羽田(泊)",
           "routeSummary": "羽田 ➔ 高知 ➔ 羽田 ➔ 宮崎 ➔ 羽田 ➔ 福岡 ➔ 羽田(泊)",
           "airports": [
@@ -5245,7 +5075,7 @@
           "stayCode": "NGS",
           "startAirportCode": "HND",
           "rank": "対抗 ▲",
-          "probability": 19,
+          "probability": 17,
           "title": "【前夜羽田泊(NH15始発)】羽田 ➔ 伊丹 ➔ 新千歳 ➔ 伊丹 ➔ 羽田 ➔ 長崎(泊)",
           "routeSummary": "羽田 ➔ 伊丹 ➔ 新千歳 ➔ 伊丹 ➔ 羽田 ➔ 長崎(泊)",
           "airports": [
@@ -5341,42 +5171,42 @@
           "flightNo": "NH561",
           "route": "東京(羽田) ➔ 高知",
           "time": "08:15発 - 09:45着",
-          "confidence": "60%",
+          "confidence": "62%",
           "reason": "今夜の最有力駐機先(羽田)からの朝一始発便"
         },
         {
           "flightNo": "NH564",
           "route": "高知 ➔ 東京(羽田)",
           "time": "10:25発 - 11:40着",
-          "confidence": "60%",
+          "confidence": "62%",
           "reason": "マルコフ遷移・ODPTダイヤ連動便"
         },
         {
           "flightNo": "NH609",
           "route": "東京(羽田) ➔ 宮崎",
           "time": "13:05発 - 14:55着",
-          "confidence": "60%",
+          "confidence": "62%",
           "reason": "マルコフ遷移・ODPTダイヤ連動便"
         },
         {
           "flightNo": "NH614",
           "route": "宮崎 ➔ 東京(羽田)",
           "time": "15:40発 - 17:15着",
-          "confidence": "60%",
+          "confidence": "62%",
           "reason": "マルコフ遷移・ODPTダイヤ連動便"
         },
         {
           "flightNo": "NH267",
           "route": "東京(羽田) ➔ 福岡",
           "time": "18:00発 - 20:00着",
-          "confidence": "60%",
+          "confidence": "62%",
           "reason": "マルコフ遷移・ODPTダイヤ連動便"
         },
         {
           "flightNo": "NH272",
           "route": "福岡 ➔ 東京(羽田)",
           "time": "20:50発 - 22:25着",
-          "confidence": "60%",
+          "confidence": "62%",
           "reason": "マルコフ遷移・ODPTダイヤ連動便"
         }
       ]
@@ -6741,7 +6571,7 @@
           "route": "名古屋(中部) ⇔ 沖縄(那覇)",
           "destCode": "NGO",
           "isInterCity": true,
-          "probability": 15,
+          "probability": 16,
           "candidateFlights": "NH303 / NH304 / NH309 / NH308",
           "note": "地方間直行B767スジ",
           "star": "★★★★☆",
@@ -6752,7 +6582,7 @@
           "route": "東京(羽田) ⇔ 札幌(新千歳)",
           "destCode": "CTS",
           "isInterCity": false,
-          "probability": 14,
+          "probability": 13,
           "candidateFlights": "NH71 / NH76 / NH50 / NH68",
           "note": "羽田発着B767幹線スジ",
           "star": "★★★☆☆",
@@ -6877,7 +6707,7 @@
           "stayCode": "HND",
           "startAirportCode": "HND",
           "rank": "有力 ◯",
-          "probability": 24,
+          "probability": 23,
           "title": "【前夜羽田泊(NH1079始発)】羽田 ➔ 宮古 ➔ 羽田 ➔ 新千歳 ➔ 羽田(泊)",
           "routeSummary": "羽田 ➔ 宮古 ➔ 羽田 ➔ 新千歳 ➔ 羽田(泊)",
           "airports": [
@@ -6958,7 +6788,7 @@
           "stayCode": "NGO",
           "startAirportCode": "NGO",
           "rank": "対抗 ▲",
-          "probability": 20,
+          "probability": 21,
           "title": "【前夜中部泊(NH303始発)】中部 ➔ 那覇 ➔ 中部 ➔ 那覇 ➔ 中部(泊)",
           "routeSummary": "中部 ➔ 那覇 ➔ 中部 ➔ 那覇 ➔ 中部(泊)",
           "airports": [
