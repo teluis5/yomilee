@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027年1月2日 09:00",
-  "updatedAtIso": "2027-01-02T00:00:53.375Z",
+  "updatedAt": "2027年1月2日 10:01",
+  "updatedAtIso": "2027-01-02T01:01:55.755Z",
   "targetMode": "tomorrow",
   "regionalJets": [
     {
@@ -35,7 +35,7 @@
         "arrTime": "09:45",
         "timeRange": "08:15 - 09:45",
         "dateJst": "2027-01-02",
-        "status": "Estimated 09:41",
+        "status": "Delayed 10:12",
         "isLive": true,
         "isLanded": false,
         "isToday": true
@@ -55,7 +55,7 @@
           "arrTime": "09:45",
           "timeRange": "08:15 - 09:45",
           "dateJst": "2027-01-02",
-          "status": "Estimated 09:41",
+          "status": "Delayed 10:12",
           "isLive": true,
           "isLanded": false,
           "isToday": true
@@ -76,7 +76,7 @@
           "arrTime": "09:45",
           "timeRange": "08:15 - 09:45",
           "dateJst": "2027-01-02",
-          "status": "Estimated 09:41",
+          "status": "Delayed 10:12",
           "isLive": true,
           "isLanded": false,
           "isToday": true
@@ -589,36 +589,36 @@
           "isToday": false
         }
       ],
-      "nightStayName": "神戸 (45%)",
+      "nightStayName": "神戸 (39%)",
       "nightStayCode": "UKB",
       "isNightStayConfirmed": false,
       "nightStayProbabilities": [
         {
           "code": "UKB",
           "airport": "神戸",
-          "weight": 596.0944000000004,
-          "floored": 45,
-          "remainder": 0.7431519290852364,
+          "weight": 478.6584000000002,
+          "floored": 39,
+          "remainder": 0.8158223376697578,
           "originalIndex": 0,
-          "probability": 45
+          "probability": 39
         },
         {
           "code": "HND",
           "airport": "羽田",
-          "weight": 399.68720000000013,
-          "floored": 30,
-          "remainder": 0.0007265857734459757,
+          "weight": 410.90280000000007,
+          "floored": 33,
+          "remainder": 0.3213207641421221,
           "originalIndex": 1,
-          "probability": 30
+          "probability": 33
         },
         {
           "code": "NGO",
           "airport": "中部",
-          "weight": 336.47680000000014,
-          "floored": 25,
-          "remainder": 0.25612148514132116,
+          "weight": 343.5916,
+          "floored": 28,
+          "remainder": 0.8628568981881202,
           "originalIndex": 2,
-          "probability": 25
+          "probability": 28
         }
       ],
       "targetMode": "tomorrow",
@@ -628,10 +628,75 @@
         {
           "planId": "tomorrow-plan-1",
           "planName": "プランA",
-          "stayCode": "UKB",
+          "stayCode": "HND",
           "rank": "本命",
           "probability": 34,
-          "rawScore": 0.895537,
+          "rawScore": 0.891304,
+          "routeSummary": "中部 ➔ 那覇 ➔ 下地島 ➔ 那覇 ➔ 羽田 ➔ 那覇 ➔ 羽田",
+          "flights": [
+            {
+              "step": "第1便",
+              "flightNo": "BC553",
+              "orig": "NGO",
+              "dest": "OKA",
+              "route": "名古屋(中部) ➔ 沖縄(那覇)",
+              "time": "08:00発 - 10:35着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第2便",
+              "flightNo": "BC541",
+              "orig": "OKA",
+              "dest": "SHI",
+              "route": "沖縄(那覇) ➔ 下地島",
+              "time": "11:10発 - 12:05着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第3便",
+              "flightNo": "BC542",
+              "orig": "SHI",
+              "dest": "OKA",
+              "route": "下地島 ➔ 沖縄(那覇)",
+              "time": "12:45発 - 13:35着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第4便",
+              "flightNo": "BC516",
+              "orig": "OKA",
+              "dest": "HND",
+              "route": "沖縄(那覇) ➔ 東京(羽田)",
+              "time": "14:10発 - 16:25着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第5便",
+              "flightNo": "BC521",
+              "orig": "HND",
+              "dest": "OKA",
+              "route": "東京(羽田) ➔ 沖縄(那覇)",
+              "time": "17:05発 - 20:05着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第6便",
+              "flightNo": "BC522",
+              "orig": "OKA",
+              "dest": "HND",
+              "route": "沖縄(那覇) ➔ 東京(羽田)",
+              "time": "20:45発 - 22:55着",
+              "tag": "FR24履歴予想"
+            }
+          ]
+        },
+        {
+          "planId": "tomorrow-plan-2",
+          "planName": "プランB",
+          "stayCode": "UKB",
+          "rank": "候補",
+          "probability": 33,
+          "rawScore": 0.877415,
           "routeSummary": "神戸 ➔ 鹿児島 ➔ 神戸 ➔ 下地島 ➔ 神戸 ➔ 羽田 ➔ 鹿児島 ➔ 神戸",
           "flights": [
             {
@@ -700,12 +765,12 @@
           ]
         },
         {
-          "planId": "tomorrow-plan-2",
-          "planName": "プランB",
+          "planId": "tomorrow-plan-3",
+          "planName": "プランC",
           "stayCode": "UKB",
           "rank": "候補",
           "probability": 33,
-          "rawScore": 0.894474,
+          "rawScore": 0.873393,
           "routeSummary": "神戸 ➔ 那覇 ➔ 中部 ➔ 新千歳 ➔ 神戸 ➔ 那覇 ➔ 神戸",
           "flights": [
             {
@@ -763,71 +828,6 @@
               "tag": "FR24履歴予想"
             }
           ]
-        },
-        {
-          "planId": "tomorrow-plan-3",
-          "planName": "プランC",
-          "stayCode": "HND",
-          "rank": "候補",
-          "probability": 33,
-          "rawScore": 0.874627,
-          "routeSummary": "中部 ➔ 那覇 ➔ 下地島 ➔ 那覇 ➔ 羽田 ➔ 那覇 ➔ 羽田",
-          "flights": [
-            {
-              "step": "第1便",
-              "flightNo": "BC553",
-              "orig": "NGO",
-              "dest": "OKA",
-              "route": "名古屋(中部) ➔ 沖縄(那覇)",
-              "time": "08:00発 - 10:35着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第2便",
-              "flightNo": "BC541",
-              "orig": "OKA",
-              "dest": "SHI",
-              "route": "沖縄(那覇) ➔ 下地島",
-              "time": "11:10発 - 12:05着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第3便",
-              "flightNo": "BC542",
-              "orig": "SHI",
-              "dest": "OKA",
-              "route": "下地島 ➔ 沖縄(那覇)",
-              "time": "12:45発 - 13:35着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第4便",
-              "flightNo": "BC516",
-              "orig": "OKA",
-              "dest": "HND",
-              "route": "沖縄(那覇) ➔ 東京(羽田)",
-              "time": "14:10発 - 16:25着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第5便",
-              "flightNo": "BC521",
-              "orig": "HND",
-              "dest": "OKA",
-              "route": "東京(羽田) ➔ 沖縄(那覇)",
-              "time": "17:05発 - 20:05着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第6便",
-              "flightNo": "BC522",
-              "orig": "OKA",
-              "dest": "HND",
-              "route": "沖縄(那覇) ➔ 東京(羽田)",
-              "time": "20:45発 - 22:55着",
-              "tag": "FR24履歴予想"
-            }
-          ]
         }
       ]
     },
@@ -861,27 +861,9 @@
         "UKB",
         "FUK"
       ],
-      "flightState": "飛行中 🟢",
-      "currentLocation": "茨城 (IBR) ➔ 神戸 (UKB)",
-      "currentFlight": {
-        "reg": "JA73NG",
-        "flightNo": "BC183",
-        "origin": "IBR",
-        "dest": "UKB",
-        "origCode": "IBR",
-        "destCode": "UKB",
-        "originName": "茨城 (IBR)",
-        "destinationName": "神戸 (UKB)",
-        "route": "茨城 ➔ 神戸",
-        "depTime": "08:05",
-        "arrTime": "09:25",
-        "timeRange": "08:05 - 09:25",
-        "dateJst": "2027-01-02",
-        "status": "Estimated 09:33",
-        "isLive": true,
-        "isLanded": false,
-        "isToday": true
-      },
+      "flightState": "着陸済・駐機中 🟡",
+      "currentLocation": "神戸 (UKB)",
+      "currentFlight": null,
       "todayFlights": [
         {
           "reg": "JA73NG",
@@ -897,9 +879,9 @@
           "arrTime": "09:25",
           "timeRange": "08:05 - 09:25",
           "dateJst": "2027-01-02",
-          "status": "Estimated 09:33",
-          "isLive": true,
-          "isLanded": false,
+          "status": "Landed 09:43",
+          "isLive": false,
+          "isLanded": true,
           "isToday": true
         }
       ],
@@ -918,9 +900,9 @@
           "arrTime": "09:25",
           "timeRange": "08:05 - 09:25",
           "dateJst": "2027-01-02",
-          "status": "Estimated 09:33",
-          "isLive": true,
-          "isLanded": false,
+          "status": "Landed 09:43",
+          "isLive": false,
+          "isLanded": true,
           "isToday": true
         },
         {
@@ -1019,36 +1001,36 @@
           "isToday": false
         }
       ],
-      "nightStayName": "神戸 (50%)",
+      "nightStayName": "神戸 (42%)",
       "nightStayCode": "UKB",
       "isNightStayConfirmed": false,
       "nightStayProbabilities": [
         {
           "code": "UKB",
           "airport": "神戸",
-          "weight": 393.3952000000003,
-          "floored": 50,
-          "remainder": 0.8650306748466363,
+          "weight": 531.6256000000003,
+          "floored": 42,
+          "remainder": 0.3438704703161193,
           "originalIndex": 0,
-          "probability": 50
-        },
-        {
-          "code": "NGO",
-          "airport": "中部",
-          "weight": 201.24720000000005,
-          "floored": 25,
-          "remainder": 0.5092024539877293,
-          "originalIndex": 1,
-          "probability": 25
+          "probability": 42
         },
         {
           "code": "HND",
           "airport": "羽田",
-          "weight": 194.27760000000006,
-          "floored": 25,
-          "remainder": 0.625766871165645,
+          "weight": 391.6528000000001,
+          "floored": 31,
+          "remainder": 0.1950655358519633,
+          "originalIndex": 1,
+          "probability": 31
+        },
+        {
+          "code": "NGO",
+          "airport": "中部",
+          "weight": 332.2176000000001,
+          "floored": 27,
+          "remainder": 0.46106399383191743,
           "originalIndex": 2,
-          "probability": 25
+          "probability": 27
         }
       ],
       "targetMode": "tomorrow",
@@ -1060,138 +1042,8 @@
           "planName": "プランA",
           "stayCode": "UKB",
           "rank": "本命",
-          "probability": 35,
-          "rawScore": 0.957518,
-          "routeSummary": "神戸 ➔ 那覇 ➔ 中部 ➔ 新千歳 ➔ 神戸 ➔ 那覇 ➔ 神戸",
-          "flights": [
-            {
-              "step": "第1便",
-              "flightNo": "BC591",
-              "orig": "UKB",
-              "dest": "OKA",
-              "route": "神戸 ➔ 沖縄(那覇)",
-              "time": "07:05発 - 09:20着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第2便",
-              "flightNo": "BC552",
-              "orig": "OKA",
-              "dest": "NGO",
-              "route": "沖縄(那覇) ➔ 名古屋(中部)",
-              "time": "09:55発 - 11:50着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第3便",
-              "flightNo": "BC765",
-              "orig": "NGO",
-              "dest": "CTS",
-              "route": "名古屋(中部) ➔ 札幌(新千歳)",
-              "time": "12:35発 - 14:20着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第4便",
-              "flightNo": "BC174",
-              "orig": "CTS",
-              "dest": "UKB",
-              "route": "札幌(新千歳) ➔ 神戸",
-              "time": "14:55発 - 16:55着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第5便",
-              "flightNo": "BC595",
-              "orig": "UKB",
-              "dest": "OKA",
-              "route": "神戸 ➔ 沖縄(那覇)",
-              "time": "17:30発 - 19:45着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第6便",
-              "flightNo": "BC598",
-              "orig": "OKA",
-              "dest": "UKB",
-              "route": "沖縄(那覇) ➔ 神戸",
-              "time": "20:20発 - 22:10着",
-              "tag": "FR24履歴予想"
-            }
-          ]
-        },
-        {
-          "planId": "tomorrow-plan-2",
-          "planName": "プランB",
-          "stayCode": "HND",
-          "rank": "候補",
-          "probability": 33,
-          "rawScore": 0.88138,
-          "routeSummary": "中部 ➔ 那覇 ➔ 下地島 ➔ 那覇 ➔ 羽田 ➔ 那覇 ➔ 羽田",
-          "flights": [
-            {
-              "step": "第1便",
-              "flightNo": "BC553",
-              "orig": "NGO",
-              "dest": "OKA",
-              "route": "名古屋(中部) ➔ 沖縄(那覇)",
-              "time": "08:00発 - 10:35着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第2便",
-              "flightNo": "BC541",
-              "orig": "OKA",
-              "dest": "SHI",
-              "route": "沖縄(那覇) ➔ 下地島",
-              "time": "11:10発 - 12:05着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第3便",
-              "flightNo": "BC542",
-              "orig": "SHI",
-              "dest": "OKA",
-              "route": "下地島 ➔ 沖縄(那覇)",
-              "time": "12:45発 - 13:35着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第4便",
-              "flightNo": "BC516",
-              "orig": "OKA",
-              "dest": "HND",
-              "route": "沖縄(那覇) ➔ 東京(羽田)",
-              "time": "14:10発 - 16:25着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第5便",
-              "flightNo": "BC521",
-              "orig": "HND",
-              "dest": "OKA",
-              "route": "東京(羽田) ➔ 沖縄(那覇)",
-              "time": "17:05発 - 20:05着",
-              "tag": "FR24履歴予想"
-            },
-            {
-              "step": "第6便",
-              "flightNo": "BC522",
-              "orig": "OKA",
-              "dest": "HND",
-              "route": "沖縄(那覇) ➔ 東京(羽田)",
-              "time": "20:45発 - 22:55着",
-              "tag": "FR24履歴予想"
-            }
-          ]
-        },
-        {
-          "planId": "tomorrow-plan-3",
-          "planName": "プランC",
-          "stayCode": "UKB",
-          "rank": "候補",
-          "probability": 32,
-          "rawScore": 0.854471,
+          "probability": 34,
+          "rawScore": 0.915557,
           "routeSummary": "中部 ➔ 鹿児島 ➔ 羽田 ➔ 新千歳 ➔ 羽田 ➔ 神戸 ➔ 新千歳 ➔ 神戸",
           "flights": [
             {
@@ -1258,6 +1110,145 @@
               "tag": "FR24履歴予想"
             }
           ]
+        },
+        {
+          "planId": "tomorrow-plan-2",
+          "planName": "プランB",
+          "stayCode": "UKB",
+          "rank": "候補",
+          "probability": 33,
+          "rawScore": 0.905275,
+          "routeSummary": "神戸 ➔ 那覇 ➔ 中部 ➔ 新千歳 ➔ 神戸 ➔ 那覇 ➔ 神戸",
+          "flights": [
+            {
+              "step": "第1便",
+              "flightNo": "BC591",
+              "orig": "UKB",
+              "dest": "OKA",
+              "route": "神戸 ➔ 沖縄(那覇)",
+              "time": "07:05発 - 09:20着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第2便",
+              "flightNo": "BC552",
+              "orig": "OKA",
+              "dest": "NGO",
+              "route": "沖縄(那覇) ➔ 名古屋(中部)",
+              "time": "09:55発 - 11:50着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第3便",
+              "flightNo": "BC765",
+              "orig": "NGO",
+              "dest": "CTS",
+              "route": "名古屋(中部) ➔ 札幌(新千歳)",
+              "time": "12:35発 - 14:20着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第4便",
+              "flightNo": "BC174",
+              "orig": "CTS",
+              "dest": "UKB",
+              "route": "札幌(新千歳) ➔ 神戸",
+              "time": "14:55発 - 16:55着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第5便",
+              "flightNo": "BC595",
+              "orig": "UKB",
+              "dest": "OKA",
+              "route": "神戸 ➔ 沖縄(那覇)",
+              "time": "17:30発 - 19:45着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第6便",
+              "flightNo": "BC598",
+              "orig": "OKA",
+              "dest": "UKB",
+              "route": "沖縄(那覇) ➔ 神戸",
+              "time": "20:20発 - 22:10着",
+              "tag": "FR24履歴予想"
+            }
+          ]
+        },
+        {
+          "planId": "tomorrow-plan-3",
+          "planName": "プランC",
+          "stayCode": "UKB",
+          "rank": "候補",
+          "probability": 33,
+          "rawScore": 0.878948,
+          "routeSummary": "神戸 ➔ 鹿児島 ➔ 神戸 ➔ 下地島 ➔ 神戸 ➔ 羽田 ➔ 鹿児島 ➔ 神戸",
+          "flights": [
+            {
+              "step": "第1便",
+              "flightNo": "BC131",
+              "orig": "UKB",
+              "dest": "KOJ",
+              "route": "神戸 ➔ 鹿児島",
+              "time": "07:15発 - 08:25着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第2便",
+              "flightNo": "BC132",
+              "orig": "KOJ",
+              "dest": "UKB",
+              "route": "鹿児島 ➔ 神戸",
+              "time": "09:00発 - 10:05着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第3便",
+              "flightNo": "BC163",
+              "orig": "UKB",
+              "dest": "SHI",
+              "route": "神戸 ➔ 下地島",
+              "time": "10:40発 - 13:15着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第4便",
+              "flightNo": "BC164",
+              "orig": "SHI",
+              "dest": "UKB",
+              "route": "下地島 ➔ 神戸",
+              "time": "13:55発 - 15:55着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第5便",
+              "flightNo": "BC112",
+              "orig": "UKB",
+              "dest": "HND",
+              "route": "神戸 ➔ 東京(羽田)",
+              "time": "16:30発 - 17:40着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第6便",
+              "flightNo": "BC309",
+              "orig": "HND",
+              "dest": "KOJ",
+              "route": "東京(羽田) ➔ 鹿児島",
+              "time": "18:25発 - 20:25着",
+              "tag": "FR24履歴予想"
+            },
+            {
+              "step": "第7便",
+              "flightNo": "BC138",
+              "orig": "KOJ",
+              "dest": "UKB",
+              "route": "鹿児島 ➔ 神戸",
+              "time": "21:00発 - 22:05着",
+              "tag": "FR24履歴予想"
+            }
+          ]
         }
       ]
     },
@@ -1278,9 +1269,27 @@
         "KMI",
         "OKA"
       ],
-      "flightState": "着陸済・駐機中 🟡",
-      "currentLocation": "宮崎 (KMI)",
-      "currentFlight": null,
+      "flightState": "飛行中 🟢",
+      "currentLocation": "宮崎 (KMI) ➔ 沖縄(那覇) (OKA)",
+      "currentFlight": {
+        "reg": "JA803X",
+        "flightNo": "6J67",
+        "origin": "KMI",
+        "dest": "OKA",
+        "origCode": "KMI",
+        "destCode": "OKA",
+        "originName": "宮崎 (KMI)",
+        "destinationName": "沖縄(那覇) (OKA)",
+        "route": "宮崎 ➔ 沖縄(那覇)",
+        "depTime": "09:10",
+        "arrTime": "10:55",
+        "timeRange": "09:10 - 10:55",
+        "dateJst": "2027-01-02",
+        "status": "Estimated 10:52",
+        "isLive": true,
+        "isLanded": false,
+        "isToday": true
+      },
       "todayFlights": [
         {
           "reg": "JA803X",
@@ -1300,9 +1309,47 @@
           "isLive": false,
           "isLanded": true,
           "isToday": true
+        },
+        {
+          "reg": "JA803X",
+          "flightNo": "6J67",
+          "origin": "KMI",
+          "dest": "OKA",
+          "origCode": "KMI",
+          "destCode": "OKA",
+          "originName": "宮崎 (KMI)",
+          "destinationName": "沖縄(那覇) (OKA)",
+          "route": "宮崎 ➔ 沖縄(那覇)",
+          "depTime": "09:10",
+          "arrTime": "10:55",
+          "timeRange": "09:10 - 10:55",
+          "dateJst": "2027-01-02",
+          "status": "Estimated 10:52",
+          "isLive": true,
+          "isLanded": false,
+          "isToday": true
         }
       ],
       "recentFlights": [
+        {
+          "reg": "JA803X",
+          "flightNo": "6J67",
+          "origin": "KMI",
+          "dest": "OKA",
+          "origCode": "KMI",
+          "destCode": "OKA",
+          "originName": "宮崎 (KMI)",
+          "destinationName": "沖縄(那覇) (OKA)",
+          "route": "宮崎 ➔ 沖縄(那覇)",
+          "depTime": "09:10",
+          "arrTime": "10:55",
+          "timeRange": "09:10 - 10:55",
+          "dateJst": "2027-01-02",
+          "status": "Estimated 10:52",
+          "isLive": true,
+          "isLanded": false,
+          "isToday": true
+        },
         {
           "reg": "JA803X",
           "flightNo": "6J51",
@@ -1397,57 +1444,38 @@
           "isLive": false,
           "isLanded": true,
           "isToday": false
-        },
-        {
-          "reg": "JA803X",
-          "flightNo": "6J56",
-          "origin": "KMI",
-          "dest": "HND",
-          "origCode": "KMI",
-          "destCode": "HND",
-          "originName": "宮崎 (KMI)",
-          "destinationName": "東京(羽田) (HND)",
-          "route": "宮崎 ➔ 東京(羽田)",
-          "depTime": "11:30",
-          "arrTime": "13:00",
-          "timeRange": "11:30 - 13:00",
-          "dateJst": "2027-01-01",
-          "status": "Landed 12:58",
-          "isLive": false,
-          "isLanded": true,
-          "isToday": false
         }
       ],
-      "nightStayName": "羽田 (35%)",
-      "nightStayCode": "HND",
+      "nightStayName": "那覇 (57%)",
+      "nightStayCode": "OKA",
       "isNightStayConfirmed": false,
       "nightStayProbabilities": [
         {
-          "code": "HND",
-          "airport": "羽田",
-          "weight": 94.76720000000003,
-          "floored": 35,
-          "remainder": 0.9019607843137223,
+          "code": "OKA",
+          "airport": "那覇",
+          "weight": 93.70240000000004,
+          "floored": 57,
+          "remainder": 0.1428571428571388,
           "originalIndex": 0,
-          "probability": 35
+          "probability": 57
         },
         {
           "code": "KMI",
           "airport": "宮崎",
-          "weight": 93.70240000000004,
-          "floored": 34,
-          "remainder": 0.5098039215686256,
+          "weight": 46.85120000000002,
+          "floored": 29,
+          "remainder": 0.5714285714285694,
           "originalIndex": 1,
-          "probability": 34
+          "probability": 29
         },
         {
-          "code": "OKA",
-          "airport": "那覇",
-          "weight": 83.05440000000004,
-          "floored": 31,
-          "remainder": 0.5882352941176485,
+          "code": "HND",
+          "airport": "羽田",
+          "weight": 23.42560000000001,
+          "floored": 14,
+          "remainder": 0.2857142857142847,
           "originalIndex": 2,
-          "probability": 31
+          "probability": 14
         }
       ],
       "targetMode": "tomorrow",
@@ -1459,8 +1487,8 @@
           "planName": "プランA",
           "stayCode": "HND",
           "rank": "本命",
-          "probability": 37,
-          "rawScore": 1.024658,
+          "probability": 36,
+          "rawScore": 1.001562,
           "routeSummary": "宮崎 ➔ 中部 ➔ 宮崎 ➔ 羽田 ➔ 那覇 ➔ 石垣 ➔ 那覇 ➔ 羽田",
           "flights": [
             {
@@ -1533,8 +1561,8 @@
           "planName": "プランB",
           "stayCode": "UKB",
           "rank": "候補",
-          "probability": 32,
-          "rawScore": 0.867534,
+          "probability": 34,
+          "rawScore": 0.958854,
           "routeSummary": "那覇 ➔ 鹿児島 ➔ 那覇 ➔ 石垣 ➔ 那覇 ➔ 神戸 ➔ 那覇 ➔ 神戸",
           "flights": [
             {
@@ -1607,8 +1635,8 @@
           "planName": "プランC",
           "stayCode": "OKA",
           "rank": "候補",
-          "probability": 31,
-          "rawScore": 0.848078,
+          "probability": 30,
+          "rawScore": 0.825818,
           "routeSummary": "宮崎 ➔ 羽田 ➔ 大分 ➔ 羽田 ➔ 大分 ➔ 羽田 ➔ 那覇",
           "flights": [
             {
@@ -1678,30 +1706,67 @@
       "aircraftType": "B787-9",
       "color": "#16a34a",
       "source": "FR24",
-      "currentFlight": null,
+      "currentFlight": {
+        "reg": "JA923A",
+        "flightNo": "NH806",
+        "origin": "BKK",
+        "dest": "NRT",
+        "origCode": "BKK",
+        "destCode": "NRT",
+        "originName": "バンコク (BKK)",
+        "destinationName": "東京(成田) (NRT)",
+        "route": "バンコク ➔ 東京(成田)",
+        "depTime": "09:10",
+        "arrTime": "15:05",
+        "timeRange": "09:10 - 15:05",
+        "dateJst": "2027-01-02",
+        "status": "Estimated 14:47",
+        "isLive": true,
+        "isLanded": false,
+        "isToday": true
+      },
       "latestFlight": {
         "reg": "JA923A",
-        "flightNo": "NH849",
-        "origin": "HND",
-        "dest": "BKK",
-        "origCode": "HND",
-        "destCode": "BKK",
-        "originName": "東京(羽田) (HND)",
-        "destinationName": "バンコク (BKK)",
-        "route": "東京(羽田) ➔ バンコク",
-        "depTime": "00:05",
-        "arrTime": "07:10",
-        "timeRange": "00:05 - 07:10",
+        "flightNo": "NH806",
+        "origin": "BKK",
+        "dest": "NRT",
+        "origCode": "BKK",
+        "destCode": "NRT",
+        "originName": "バンコク (BKK)",
+        "destinationName": "東京(成田) (NRT)",
+        "route": "バンコク ➔ 東京(成田)",
+        "depTime": "09:10",
+        "arrTime": "15:05",
+        "timeRange": "09:10 - 15:05",
         "dateJst": "2027-01-02",
-        "status": "Landed 05:22",
-        "isLive": false,
-        "isLanded": true,
+        "status": "Estimated 14:47",
+        "isLive": true,
+        "isLanded": false,
         "isToday": true
       },
       "rareDomesticAlert": false,
       "todayRareDomesticFlights": [],
       "recentRareDomesticFlights": [],
       "recentFlights": [
+        {
+          "reg": "JA923A",
+          "flightNo": "NH806",
+          "origin": "BKK",
+          "dest": "NRT",
+          "origCode": "BKK",
+          "destCode": "NRT",
+          "originName": "バンコク (BKK)",
+          "destinationName": "東京(成田) (NRT)",
+          "route": "バンコク ➔ 東京(成田)",
+          "depTime": "09:10",
+          "arrTime": "15:05",
+          "timeRange": "09:10 - 15:05",
+          "dateJst": "2027-01-02",
+          "status": "Estimated 14:47",
+          "isLive": true,
+          "isLanded": false,
+          "isToday": true
+        },
         {
           "reg": "JA923A",
           "flightNo": "NH849",
@@ -1720,50 +1785,9 @@
           "isLive": false,
           "isLanded": true,
           "isToday": true
-        },
-        {
-          "reg": "JA923A",
-          "flightNo": "NH185",
-          "origin": "HNL",
-          "dest": "HND",
-          "origCode": "HNL",
-          "destCode": "HND",
-          "originName": "ホノルル (HNL)",
-          "destinationName": "東京(羽田) (HND)",
-          "route": "ホノルル ➔ 東京(羽田)",
-          "depTime": "08:05",
-          "arrTime": "17:20",
-          "timeRange": "08:05 - 17:20",
-          "dateJst": "2027-01-01",
-          "status": "Landed 17:31",
-          "isLive": false,
-          "isLanded": true,
-          "isToday": false
         }
       ],
       "predictedNextFlights": [
-        {
-          "reg": "JA923A",
-          "flightNo": "NH806",
-          "origin": "BKK",
-          "dest": "NRT",
-          "origCode": "BKK",
-          "destCode": "NRT",
-          "originName": "バンコク (BKK)",
-          "destinationName": "東京(成田) (NRT)",
-          "route": "バンコク ➔ 東京(成田)",
-          "depTime": "09:10",
-          "arrTime": "15:05",
-          "timeRange": "09:10 - 15:05",
-          "dateJst": "2027-01-02",
-          "status": "Landed 14:21",
-          "isLive": false,
-          "isLanded": false,
-          "isToday": false,
-          "count": 1,
-          "isPredicted": true,
-          "predTag": "ローテ予想"
-        },
         {
           "reg": "JA923A",
           "flightNo": "NH803",
@@ -1779,6 +1803,28 @@
           "timeRange": "17:00 - 00:40",
           "dateJst": "2027-01-02",
           "status": "Landed 23:44",
+          "isLive": false,
+          "isLanded": false,
+          "isToday": false,
+          "count": 1,
+          "isPredicted": true,
+          "predTag": "ローテ予想"
+        },
+        {
+          "reg": "JA923A",
+          "flightNo": "NH804",
+          "origin": "SIN",
+          "dest": "NRT",
+          "origCode": "SIN",
+          "destCode": "NRT",
+          "originName": "シンガポール (SIN)",
+          "destinationName": "東京(成田) (NRT)",
+          "route": "シンガポール ➔ 東京(成田)",
+          "depTime": "01:55",
+          "arrTime": "08:40",
+          "timeRange": "01:55 - 08:40",
+          "dateJst": "2027-01-03",
+          "status": "Landed 08:43",
           "isLive": false,
           "isLanded": false,
           "isToday": false,
@@ -1925,7 +1971,7 @@
         "arrTime": "21:10",
         "timeRange": "07:25 - 21:10",
         "dateJst": "2027-01-02",
-        "status": "Estimated 20:36",
+        "status": "Estimated 20:43",
         "isLive": true,
         "isLanded": false,
         "isToday": true
@@ -1944,7 +1990,7 @@
         "arrTime": "21:10",
         "timeRange": "07:25 - 21:10",
         "dateJst": "2027-01-02",
-        "status": "Estimated 20:36",
+        "status": "Estimated 20:43",
         "isLive": true,
         "isLanded": false,
         "isToday": true
@@ -1967,7 +2013,7 @@
           "arrTime": "21:10",
           "timeRange": "07:25 - 21:10",
           "dateJst": "2027-01-02",
-          "status": "Estimated 20:36",
+          "status": "Estimated 20:43",
           "isLive": true,
           "isLanded": false,
           "isToday": true
